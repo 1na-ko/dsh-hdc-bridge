@@ -1,12 +1,29 @@
 # @ohos.notificationManager (NotificationManager模块)
 <!--Kit: Notification Kit-->
 <!--Subsystem: Notification-->
-<!--Owner: @michael_woo888-->
-<!--Designer: @dongqingran; @wulong158-->
+<!--Owner: @HuYueRong-->
+<!--Designer: @wangsen1994-->
 <!--Tester: @wanghong1997-->
 <!--Adviser: @fang-jinxu-->
 
-本模块提供通知管理的能力，包括发布、更新、取消通知，创建、获取、移除通知渠道，获取发布通知应用的使能状态，获取通知的相关信息等。
+本模块提供通知管理的能力，应用可使用本模块完成通知的完整生命周期管理。其中涉及通知的发布、更新与取消，[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)的创建与查询、通知能力授权状态的查询与申请、应用角标的设置、[通知中心](../../notification/notification-glossary.md#notification-center通知中心)存量通知的查询等操作。
+
+**API组合使用关系说明**：
+
+本模块的接口围绕通知的“授权→发布→取消→渠道管理”的完整流程展开，各接口间存在明确的组合使用关系：
+
+1. **授权查询与申请流程**：发布通知前，先通过isNotificationEnabled查询通知能力的授权状态。如果通知能力未授权，通过requestEnableNotification引导用户开启通知权限。
+
+2. **通知发布与更新流程**：通过publish发布通知，[通知内容](../../notification/notification-glossary.md#notification-content通知内容)通过NotificationRequest指定。如果新发布通知与已有通知的ID和标签相同，将自动更新已有通知。如果新发布通知与已有通知的ID或标签不相同，将创建新的通知。
+
+3. **通知取消流程**：通过cancel取消指定ID的通知，通过cancelAll取消本应用所有通知，通过cancelGroup取消指定分组下的通知。
+
+4. **通知渠道管理流程**：通过addSlot创建通知渠道，通过getSlot/getSlots查询通知渠道配置，通过removeSlot/removeAllSlots删除通知渠道。建议在发布通知前先创建对应类型的通知渠道。除了可以使用addSlot创建通知渠道，还可以在发布通知的[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)中携带notificationSlotType字段，如果对应类型的渠道不存在，会自动创建。
+
+5. **角标管理流程**：通过setBadgeNumber设置角标数字，或者通过publish接口发布通知时，在[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的badgeNumber字段里携带需要增加的角标数量。
+
+6. **存量通知查询流程**：通过getActiveNotificationCount获取通知中心本应用存量通知数量，通过getActiveNotifications获取通知中心本应用存量通知详情。
+
 
 > **说明：**
 >
@@ -24,7 +41,7 @@ publish(request: NotificationRequest, callback: AsyncCallback\<void\>): void
 
 发布通知。使用callback异步回调。
 
-如果新发布通知与已发布通知的ID和标签都相同，则新通知将取代原有通知。
+发布通知后，通知将以[通知卡片](../../notification/notification-glossary.md#notification-card通知卡片)的形式展示在设备的[通知中心](../../notification/notification-glossary.md#notification-center通知中心)、状态栏等位置。如果新发布通知与已发布通知的ID和标签都相同，则新通知将取代原有通知，实现通知的更新效果。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -37,24 +54,25 @@ publish(request: NotificationRequest, callback: AsyncCallback\<void\>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[通知错误码](errorcode-notification.md)、[HTTP错误码](../apis-network-kit/errorcode-net-http.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[通知错误码](errorcode-notification.md)和[HTTP错误码](../apis-network-kit/errorcode-net-http.md)。
 
 | 错误码ID | 错误信息                                              |
 | -------- | ---------------------------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.    | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.    | 
 | 1600001  | Internal error.                                      |
 | 1600002  | Marshalling or unmarshalling error.                  |
 | 1600003  | Failed to connect to the service.                    |
 | 1600004  | Notification disabled.                               |
 | 1600005  | Notification slot disabled.                          |
-| 1600007  | The notification does not exist.                     |
-| 1600009  | The notification sending frequency reaches the upper limit.            |
-| 1600012  | No memory space.                                     |
-| 1600014  | No permission.                                       |
-| 1600015  | The current notification status does not support duplicate configurations. |
-| 1600016  | The notification version for this update is too low. |
-| 1600020  | The application is not allowed to send notifications due to permission settings. |
-| 2300007  | Network unreachable.                                 |
+| 1600007  | The notification does not exist.<br> 适用版本：11+                                                 |
+| 1600009  | The notification sending frequency reaches the upper limit.                                       |
+| 1600012  | No memory space.                                                                                  |
+| 1600014  | No permission.<br> 适用版本：11+                                                                   |
+| 1600015  | The current notification status does not support duplicate configurations.<br> 适用版本：11+       |
+| 1600016  | The notification version for this update is too low.<br> 适用版本：11+                             |
+| 1600020  | The application is not allowed to send notifications due to permission settings.<br> 适用版本：12+ |
+| 1600029  | The system failed to find the ExtensionAbility instance for the custom Live View widget template.<br> 适用版本：26.0.0+ |
+| 2300007  | Network unreachable.<br> 适用版本：11+                                                             |
 
 **示例：**
 
@@ -75,9 +93,9 @@ let notificationRequest: notificationManager.NotificationRequest = {
   content: {
     notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
     normal: {
-      title: "test_title",
-      text: "test_text",
-      additionalText: "test_additionalText"
+      title: 'test_title',
+      text: 'test_text',
+      additionalText: 'test_additionalText'
     }
   }
 };
@@ -90,7 +108,7 @@ publish(request: NotificationRequest): Promise\<void\>
 
 发布通知。使用Promise异步回调。
 
-如果新发布通知与已发布通知的ID和标签都相同，则新通知将取代原有通知。
+发布通知后，通知将以[通知卡片](../../notification/notification-glossary.md#notification-card通知卡片)的形式展示在设备的[通知中心](../../notification/notification-glossary.md#notification-center通知中心)、状态栏等位置。如果新发布通知与已发布通知的ID和标签都相同，则新通知将取代原有通知，实现通知的更新效果。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -108,24 +126,25 @@ publish(request: NotificationRequest): Promise\<void\>
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[通知错误码](errorcode-notification.md)、[HTTP错误码](../apis-network-kit/errorcode-net-http.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[通知错误码](errorcode-notification.md)和[HTTP错误码](../apis-network-kit/errorcode-net-http.md)。
 
 | 错误码ID | 错误信息                                              |
 | -------- | ---------------------------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.    | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.    | 
 | 1600001  | Internal error.                                      |
 | 1600002  | Marshalling or unmarshalling error.                  |
 | 1600003  | Failed to connect to the service.                    |
 | 1600004  | Notification disabled.                               |
 | 1600005  | Notification slot disabled.                          |
-| 1600007  | The notification does not exist.                     |
-| 1600009  | The notification sending frequency reaches the upper limit.            |
-| 1600012  | No memory space.                                     |
-| 1600014  | No permission.                                       |
-| 1600015  | The current notification status does not support duplicate configurations. |
-| 1600016  | The notification version for this update is too low. |
-| 1600020  | The application is not allowed to send notifications due to permission settings. |
-| 2300007  | Network unreachable.                                 |
+| 1600007  | The notification does not exist.<br> 适用版本：11+                                                 |
+| 1600009  | The notification sending frequency reaches the upper limit.                                       |
+| 1600012  | No memory space.                                                                                  |
+| 1600014  | No permission.<br> 适用版本：11+                                                                   |
+| 1600015  | The current notification status does not support duplicate configurations.<br> 适用版本：11+       |
+| 1600016  | The notification version for this update is too low.<br> 适用版本：11+                             |
+| 1600020  | The application is not allowed to send notifications due to permission settings.<br> 适用版本：12+ |
+| 1600029  | The system failed to find the ExtensionAbility instance for the custom Live View widget template.<br> 适用版本：26.0.0+ |
+| 2300007  | Network unreachable.<br> 适用版本：11+                                                             |
 
 **示例：**
 
@@ -138,9 +157,9 @@ let notificationRequest: notificationManager.NotificationRequest = {
   content: {
     notificationContentType: notificationManager.ContentType.NOTIFICATION_CONTENT_BASIC_TEXT,
     normal: {
-      title: "test_title",
-      text: "test_text",
-      additionalText: "test_additionalText"
+      title: 'test_title',
+      text: 'test_text',
+      additionalText: 'test_additionalText'
     }
   }
 };
@@ -156,7 +175,11 @@ notificationManager.publish(notificationRequest).then(() => {
 
 cancel(id: number, label: string, callback: AsyncCallback\<void\>): void
 
-根据通知ID和标签取消已发布的通知。使用callback异步回调。
+根据通知ID和标签label取消已发布的通知。使用callback异步回调。
+
+取消后，对应的通知将从[通知中心](../../notification/notification-glossary.md#notification-center通知中心)、状态栏等位置移除，用户不再可见。适用于需要精确取消某一条带有特定标签的通知的场景。
+
+与仅传入通知ID的[notificationManager.cancel(id, callback)](#notificationmanagercancel-2)相比，此接口额外传入label参数，可精确取消同一ID，不同标签的通知。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -164,8 +187,8 @@ cancel(id: number, label: string, callback: AsyncCallback\<void\>): void
 
 | 参数名     | 类型                  | 必填 | 说明                 |
 | -------- | --------------------- | ---- | -------------------- |
-| id       | number                | 是   | 通知ID。               |
-| label    | string                | 是   | 通知标签。             |
+| id       | number                | 是   | 通知ID，用于标识目标通知。该值由发布通知时[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的id字段指定。               |
+| label    | string                | 是   | 通知标签。该值由发布通知时[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的label字段指定。<br> - 若标签为空，则取消与指定通知ID匹配，标签为空的已发布通知。<br> - 若标签不为空，则取消与指定通知ID和标签同时匹配的已发布通知。             |
 | callback | AsyncCallback\<void\> | 是   | 回调函数。根据通知ID和标签取消已发布的通知成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
@@ -174,11 +197,11 @@ cancel(id: number, label: string, callback: AsyncCallback\<void\>): void
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
-| 1600007  | The notification does not exist.      |
+| 1600003  | Failed to connect to the service.   |
+| 1600007  | The notification does not exist.    |
 
 **示例：**
 
@@ -193,14 +216,16 @@ let cancelCallback = (err: BusinessError): void => {
     console.info(`Succeeded in canceling notification.`);
   } 
 }
-notificationManager.cancel(0, "label", cancelCallback);
+notificationManager.cancel(0, 'label', cancelCallback);
 ```
 
 ## notificationManager.cancel
 
 cancel(id: number, label?: string): Promise\<void\>
 
-根据通知ID和标签取消已发布的通知，若标签为空，则取消与指定通知ID匹配的已发布通知。使用Promise异步回调。
+根据通知ID和标签label取消已发布的通知。使用Promise异步回调。
+
+取消后，对应的通知将从[通知中心](../../notification/notification-glossary.md#notification-center通知中心)、状态栏等位置移除，用户不再可见。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -208,8 +233,8 @@ cancel(id: number, label?: string): Promise\<void\>
 
 | 参数名  | 类型   | 必填 | 说明     |
 | ----- | ------ | ---- | -------- |
-| id    | number | 是   | 通知ID。   |
-| label | string | 否   | 通知标签，默认为空。 |
+| id    | number | 是   | 通知ID，用于标识目标通知。该值由发布通知时[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的id字段指定。   |
+| label | string | 否   | 通知标签，默认为空。该值由发布通知时[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的label字段指定。<br> - 若标签为空，则取消与指定通知ID匹配，标签为空的已发布通知。<br> - 若标签不为空，则取消与指定通知ID和标签同时匹配的已发布通知。 |
 
 **返回值：**
 
@@ -223,11 +248,11 @@ cancel(id: number, label?: string): Promise\<void\>
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
-| 1600007  | The notification does not exist.      |
+| 1600003  | Failed to connect to the service.   |
+| 1600007  | The notification does not exist.    |
 
 **示例：**
 
@@ -247,13 +272,17 @@ cancel(id: number, callback: AsyncCallback\<void\>): void
 
 根据指定的通知ID取消已发布的通知。使用callback异步回调。
 
+取消后，对应的通知将从[通知中心](../../notification/notification-glossary.md#notification-center通知中心)、状态栏等位置移除，用户不再可见。
+
+与带label参数的[notificationManager.cancel(id, label, callback)](#notificationmanagercancel)相比，此接口不传入label，将取消与指定ID匹配的通知。当发布通知，label不为空时，则需使用接口`notificationManager.cancel(id, label, callback)`取消通知。
+
 **系统能力**：SystemCapability.Notification.Notification
 
 **参数：**
 
-| 参数名     | 类型                  | 必填 | 说明                 |
+| 参数名    | 类型                  | 必填 | 说明                  |
 | -------- | --------------------- | ---- | -------------------- |
-| id       | number                | 是   | 通知ID。               |
+| id       | number                | 是   | 通知ID，用于标识目标通知。该值由发布通知时[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的id字段指定。               |
 | callback | AsyncCallback\<void\> | 是   | 回调函数。当取消已发布的通知成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
@@ -262,11 +291,11 @@ cancel(id: number, callback: AsyncCallback\<void\>): void
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
-| 1600007  | The notification does not exist.      |
+| 1600003  | Failed to connect to the service.   |
+| 1600007  | The notification does not exist.    |
 
 **示例：**
 
@@ -290,6 +319,8 @@ cancelAll(callback: AsyncCallback\<void\>): void
 
 取消当前应用所有已发布的通知。使用callback异步回调。
 
+取消后，当前应用的所有通知将从[通知中心](../../notification/notification-glossary.md#notification-center通知中心)、状态栏等位置移除，用户不再可见。适用于应用退出或用户手动清除全部通知的场景。
+
 **系统能力**：SystemCapability.Notification.Notification
 
 **参数：**
@@ -304,17 +335,17 @@ cancelAll(callback: AsyncCallback\<void\>): void
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 
 **示例：**
 
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-// cancel回调
+// cancelAll回调
 let cancelAllCallback = (err: BusinessError): void => {
   if (err) {
     console.error(`Failed to cancel all notification. Code is ${err.code}, message is ${err.message}`);
@@ -330,6 +361,8 @@ notificationManager.cancelAll(cancelAllCallback);
 cancelAll(): Promise\<void\>
 
 取消当前应用所有已发布的通知。使用Promise异步回调。
+
+取消后，当前应用的所有通知将从[通知中心](../../notification/notification-glossary.md#notification-center通知中心)、状态栏等位置移除，用户不再可见。适用于应用退出或用户手动清除全部通知的场景。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -347,7 +380,7 @@ cancelAll(): Promise\<void\>
 | -------- | ----------------------------------- |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 
 **示例：**
 
@@ -365,27 +398,29 @@ notificationManager.cancelAll().then(() => {
 
 addSlot(type: SlotType, callback: AsyncCallback\<void\>): void
 
-创建指定类型的通知渠道。使用callback异步回调。
+创建指定类型的[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用callback异步回调。
+
+通知渠道[NotificationSlot](js-apis-inner-notification-notificationSlot.md#notificationslot-1)定义了通知的提醒方式（如提示音、振动、横幅等）和级别。发布通知前，应用需先创建对应类型的通知渠道，或者发布通知时系统将自动创建对应类型的通知渠道。同一类型的通知渠道只能创建一个。
 
 **系统能力**：SystemCapability.Notification.Notification
 
 **参数：**
 
-| 参数名     | 类型                  | 必填 | 说明                   |
+| 参数名    | 类型                  | 必填 | 说明                   |
 | -------- | --------------------- | ---- | ---------------------- |
-| type     | [SlotType](#slottype)              | 是   | 要创建的通知渠道的类型。 |
+| type     | [SlotType](#slottype) | 是   | 要创建的通知渠道的类型。不同的渠道类型对应不同的默认[SlotLevel](#slotlevel)，影响通知的提醒方式。例如`SOCIAL_COMMUNICATION`对应`LEVEL_HIGH`（状态栏图标+横幅+提示音），`CONTENT_INFORMATION`对应`LEVEL_MIN`（状态栏不显示图标+无横幅+无提示音）。 |
 | callback | AsyncCallback\<void\> | 是   | 回调函数。当创建指定类型的通知渠道成功，err为undefined，否则为错误对象。   |
 
 **错误码：**
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 | 1600012  | No memory space.                    |
 
 **示例：**
@@ -394,21 +429,23 @@ addSlot(type: SlotType, callback: AsyncCallback\<void\>): void
 import { BusinessError } from '@kit.BasicServicesKit';
 
 // addSlot回调
-let addSlotCallBack = (err: BusinessError): void => {
+let addSlotCallback = (err: BusinessError): void => {
   if (err) {
     console.error(`Failed to add slot. Code is ${err.code}, message is ${err.message}`);
   } else {
     console.info(`Succeeded in adding slot.`);
   }
 }
-notificationManager.addSlot(notificationManager.SlotType.SOCIAL_COMMUNICATION, addSlotCallBack);
+notificationManager.addSlot(notificationManager.SlotType.SOCIAL_COMMUNICATION, addSlotCallback);
 ```
 
 ## notificationManager.addSlot
 
 addSlot(type: SlotType): Promise\<void\>
 
-创建指定类型的通知渠道。使用Promise异步回调。
+创建指定类型的[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用Promise异步回调。
+
+通知渠道[NotificationSlot](js-apis-inner-notification-notificationSlot.md#notificationslot-1)定义了通知的提醒方式（如提示音、振动、横幅等）和级别。发布通知前，应用需先创建对应类型的通知渠道，或者发布通知时系统将自动创建对应类型的通知渠道。同一类型的通知渠道只能创建一个。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -416,7 +453,7 @@ addSlot(type: SlotType): Promise\<void\>
 
 | 参数名 | 类型     | 必填 | 说明                   |
 | ---- | -------- | ---- | ---------------------- |
-| type | [SlotType](#slottype) | 是   | 要创建的通知渠道的类型。 |
+| type | [SlotType](#slottype) | 是   | 要创建的通知渠道的类型。不同的渠道类型对应不同的默认[SlotLevel](#slotlevel)，影响通知的提醒方式。例如`SOCIAL_COMMUNICATION`对应`LEVEL_HIGH`（状态栏图标+横幅+提示音），`CONTENT_INFORMATION`对应`LEVEL_MIN`（状态栏不显示图标+无横幅+无提示音）。 |
 
 **返回值：**
 
@@ -428,12 +465,12 @@ addSlot(type: SlotType): Promise\<void\>
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 | 1600012  | No memory space.                    |
 
 **示例：**
@@ -452,7 +489,9 @@ notificationManager.addSlot(notificationManager.SlotType.SOCIAL_COMMUNICATION).t
 
 getSlot(slotType: SlotType, callback: AsyncCallback\<NotificationSlot\>): void
 
-获取指定类型的通知渠道。使用callback异步回调。
+获取指定类型的[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用callback异步回调。
+
+用于查询已创建的通知渠道的详细配置信息，包括提醒方式、级别、锁屏显示等设置。需先通过[addSlot](#notificationmanageraddslot)创建对应类型的通知渠道，否则获取结果为空。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -461,18 +500,18 @@ getSlot(slotType: SlotType, callback: AsyncCallback\<NotificationSlot\>): void
 | 参数名     | 类型                              | 必填 | 说明                                                        |
 | -------- | --------------------------------- | ---- | ----------------------------------------------------------- |
 | slotType | [SlotType](#slottype)                          | 是   | 通知渠道类型，例如社交通信、服务提醒、内容咨询等类型。 |
-| callback | AsyncCallback\<[NotificationSlot](js-apis-inner-notification-notificationSlot.md)\> | 是   | 回调函数。当获取通知渠道成功，err为undefined，data为获取到的NotificationSlot，否则为错误对象。                                        |
+| callback | AsyncCallback\<[NotificationSlot](js-apis-inner-notification-notificationSlot.md)\> | 是   | 回调函数。当获取通知渠道成功，err为undefined，data为获取到的`NotificationSlot`，否则为错误对象。                                        |
 
 **错误码：**
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 
 **示例：**
 
@@ -495,7 +534,9 @@ notificationManager.getSlot(slotType, getSlotCallback);
 
 getSlot(slotType: SlotType): Promise\<NotificationSlot\>
 
-获取指定类型的通知渠道。使用Promise异步回调。
+获取指定类型的[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用Promise异步回调。
+
+用于查询已创建的通知渠道的详细配置信息，包括提醒方式、级别、锁屏显示等设置。需先通过[addSlot](#notificationmanageraddslot)创建对应类型的通知渠道，否则获取结果为空。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -515,12 +556,12 @@ getSlot(slotType: SlotType): Promise\<NotificationSlot\>
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 
 **示例：**
 
@@ -539,7 +580,9 @@ notificationManager.getSlot(slotType).then((data: notificationManager.Notificati
 
 getSlots(callback: AsyncCallback\<Array\<NotificationSlot>>): void
 
-获取当前应用的所有通知渠道。使用callback异步回调。
+获取当前应用的所有[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用callback异步回调。
+
+用于批量查询当前应用已创建的所有通知渠道的配置信息，包括各渠道的类型、提醒方式、级别等设置。适用于需要查看所有渠道配置的场景。需先通过[addSlot](#notificationmanageraddslot)创建对应类型的通知渠道，否则获取结果为空。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -547,7 +590,7 @@ getSlots(callback: AsyncCallback\<Array\<NotificationSlot>>): void
 
 | 参数名     | 类型                              | 必填 | 说明                 |
 | -------- | --------------------------------- | ---- | -------------------- |
-| callback | AsyncCallback\<Array\<[NotificationSlot](js-apis-inner-notification-notificationSlot.md)\>\> | 是   | 回调函数。当获取通知渠道成功，err为undefined，data为获取到的NotificationSlot数组，否则为错误对象。 |
+| callback | AsyncCallback\<Array\<[NotificationSlot](js-apis-inner-notification-notificationSlot.md)\>\> | 是   | 回调函数。当获取通知渠道成功，err为undefined，data为获取到的`NotificationSlot`数组，否则为错误对象。 |
 
 **错误码：**
 
@@ -556,7 +599,7 @@ getSlots(callback: AsyncCallback\<Array\<NotificationSlot>>): void
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -581,7 +624,9 @@ notificationManager.getSlots(getSlotsCallback);
 
 getSlots(): Promise\<Array\<NotificationSlot>>
 
-获取当前应用的所有通知渠道。使用Promise异步回调。
+获取当前应用的所有[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用Promise异步回调。
+
+用于批量查询当前应用已创建的所有通知渠道的配置信息，包括各渠道的类型、提醒方式、级别等设置。适用于需要查看所有渠道配置的场景。需先通过[addSlot](#notificationmanageraddslot)创建对应类型的通知渠道，否则获取结果为空。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -589,17 +634,17 @@ getSlots(): Promise\<Array\<NotificationSlot>>
 
 | 类型                                                        | 说明                                                         |
 | ----------------------------------------------------------- | ------------------------------------------------------------ |
-| Promise\<Array\<[NotificationSlot](js-apis-inner-notification-notificationSlot.md)\>\> | Promise对象，返回通知渠道对象。 |
+| Promise\<Array\<[NotificationSlot](js-apis-inner-notification-notificationSlot.md)\>\> | Promise对象，返回通知渠道对象数组。 |
 
 **错误码：**
 
 以下错误码的详细介绍请参见[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 
 **示例：**
 
@@ -617,7 +662,9 @@ notificationManager.getSlots().then((data: Array<notificationManager.Notificatio
 
 removeSlot(slotType: SlotType, callback: AsyncCallback\<void\>): void
 
-删除当前应用指定类型的通知渠道。使用callback异步回调。
+删除当前应用指定类型的[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用callback异步回调。
+
+删除后，对应类型的通知渠道及其配置将被永久移除，后续发布该类型通知时系统将自动创建默认渠道。已通过该渠道发布的通知不受影响，仍可在[通知中心](../../notification/notification-glossary.md#notification-center通知中心)查看。适用于需要重新配置渠道时先删除再创建的场景。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -632,12 +679,12 @@ removeSlot(slotType: SlotType, callback: AsyncCallback\<void\>): void
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 
 **示例：**
 
@@ -660,7 +707,9 @@ notificationManager.removeSlot(slotType, removeSlotCallback);
 
 removeSlot(slotType: SlotType): Promise\<void\>
 
-删除当前应用指定类型的通知渠道。使用Promise异步回调。
+删除当前应用指定类型的[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用Promise异步回调。
+
+删除后，对应类型的通知渠道及其配置将被永久移除，后续发布该类型通知时系统将自动创建默认渠道。已通过该渠道发布的通知不受影响，仍可在[通知中心](../../notification/notification-glossary.md#notification-center通知中心)查看。适用于需要重新配置渠道时先删除再创建的场景。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -668,7 +717,7 @@ removeSlot(slotType: SlotType): Promise\<void\>
 
 | 参数名     | 类型     | 必填 | 说明                                                        |
 | -------- | -------- | ---- | ----------------------------------------------------------- |
-| slotType | [SlotType](#slottype) | 是   | 通知渠道类型，例如社交通信、服务提醒、内容咨询等类型。 |
+| slotType | [SlotType](#slottype) | 是   | 通知渠道类型，例如社交通信、服务提醒、内容咨询等类型。需传入已创建的渠道类型，否则删除操作无效。 |
 
 **返回值：**
 
@@ -680,12 +729,12 @@ removeSlot(slotType: SlotType): Promise\<void\>
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 
 **示例：**
 
@@ -704,7 +753,9 @@ notificationManager.removeSlot(slotType).then(() => {
 
 removeAllSlots(callback: AsyncCallback\<void\>): void
 
-删除当前应用所有通知渠道。使用callback异步回调。
+删除当前应用所有[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用callback异步回调。
+
+删除后，当前应用的所有通知渠道及其配置将被永久移除，后续发布通知时系统将自动创建对应类型的渠道。已通过这些渠道发布的通知不受影响，仍可在[通知中心](../../notification/notification-glossary.md#notification-center通知中心)查看。适用于需要一次性清除所有渠道配置的场景。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -718,12 +769,12 @@ removeAllSlots(callback: AsyncCallback\<void\>): void
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      | 
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 
 **示例：**
 
@@ -744,7 +795,9 @@ notificationManager.removeAllSlots(removeAllSlotsCallback);
 
 removeAllSlots(): Promise\<void\>
 
-删除当前应用所有通知渠道。使用Promise异步回调。
+删除当前应用所有[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。使用Promise异步回调。
+
+删除后，当前应用的所有通知渠道及其配置将被永久移除，后续发布通知时系统将自动创建对应类型的渠道。已通过这些渠道发布的通知不受影响，仍可在[通知中心](../../notification/notification-glossary.md#notification-center通知中心)查看。适用于需要一次性清除所有渠道配置的场景。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -758,11 +811,11 @@ removeAllSlots(): Promise\<void\>
 
 以下错误码的详细介绍请参见[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
+| 1600003  | Failed to connect to the service.   |
 
 **示例：**
 
@@ -780,7 +833,9 @@ notificationManager.removeAllSlots().then(() => {
 
 isNotificationEnabled(callback: AsyncCallback\<boolean\>): void
 
-查询当前应用通知使能状态。使用callback异步回调。
+查询当前应用[通知授权](../../notification/notification-glossary.md#notification-authorization通知授权)状态。使用callback异步回调。
+
+用于在发布通知前检查当前应用是否被允许发送通知，避免在通知授权关闭时发布导致失败。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -792,15 +847,15 @@ isNotificationEnabled(callback: AsyncCallback\<boolean\>): void
 
 **错误码：**
 
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[通知错误码](errorcode-notification.md)、[包管理子系统通用错误码](../../reference/apis-ability-kit/errorcode-bundle.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)、[通知错误码](errorcode-notification.md)和[包管理子系统通用错误码](../../reference/apis-ability-kit/errorcode-bundle.md)。
 
 | 错误码ID | 错误信息                                  |
 | -------- | ---------------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      |
+| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.     |
 | 1600001  | Internal error.                          |
 | 1600002  | Marshalling or unmarshalling error.      |
-| 1600003  | Failed to connect to the service.               |
-| 1600008  | The user does not exist.                   |
+| 1600003  | Failed to connect to the service.        |
+| 1600008  | The user does not exist.                 |
 | 17700001 | The specified bundle name was not found. |
 
 **示例：**
@@ -823,7 +878,9 @@ notificationManager.isNotificationEnabled(isNotificationEnabledCallback);
 
 isNotificationEnabled(): Promise\<boolean\>
 
-查询当前应用通知使能状态。使用Promise异步回调。
+查询当前应用[通知授权](../../notification/notification-glossary.md#notification-authorization通知授权)状态。使用Promise异步回调。
+
+用于在发布通知前检查当前应用是否被允许发送通知，避免在通知授权关闭时发布导致失败。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -837,12 +894,12 @@ isNotificationEnabled(): Promise\<boolean\>
 
 以下错误码的详细介绍请参见[通知错误码](errorcode-notification.md)、[包管理子系统通用错误码](../../reference/apis-ability-kit/errorcode-bundle.md)。
 
-| 错误码ID | 错误信息                                 |
+| 错误码ID | 错误信息                                  |
 | -------- | ---------------------------------------- |
 | 1600001  | Internal error.                          |
 | 1600002  | Marshalling or unmarshalling error.      |
-| 1600003  | Failed to connect to the service.               |
-| 1600008  | The user does not exist.                   |
+| 1600003  | Failed to connect to the service.        |
+| 1600008  | The user does not exist.                 |
 | 17700001 | The specified bundle name was not found. |
 
 **示例：**
@@ -861,7 +918,9 @@ notificationManager.isNotificationEnabled().then((data: boolean) => {
 
 isNotificationEnabledSync(): boolean
 
-同步查询当前应用通知使能状态。
+同步查询当前应用[通知授权](../../notification/notification-glossary.md#notification-authorization通知授权)状态。
+
+用于在发布通知前快速检查当前应用是否被允许发送通知。此接口为同步接口，调用后立即返回结果，适用于需要在同步代码流程中获取通知授权状态的场景。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -869,17 +928,17 @@ isNotificationEnabledSync(): boolean
 
 | 类型                                                        | 说明                                                     |
 | ----------------------------------------------------------- |--------------------------------------------------------- |
-| boolean | 返回查询通知使能状态的结果。返回true，表示允许发布通知；返回false，表示禁止发布通知。 |
+| boolean | 返回查询通知授权状态的结果。返回true，表示允许发布通知；返回false，表示禁止发布通知。 |
 
 **错误码：**
 
 以下错误码的详细介绍请参见[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                                 |
+| 错误码ID | 错误信息                                  |
 | -------- | ---------------------------------------- |
 | 1600001  | Internal error.                          |
 | 1600002  | Marshalling or unmarshalling error.      |
-| 1600003  | Failed to connect to the service.               |
+| 1600003  | Failed to connect to the service.        |
 
 **示例：**
 
@@ -894,15 +953,15 @@ setBadgeNumber(badgeNumber: number): Promise\<void\>
 
 设定角标个数，在应用的桌面图标上呈现。使用Promise异步回调。
 
-**系统能力**：SystemCapability.Notification.Notification
+角标是应用桌面图标右上角显示的数字标识，用于提示用户有未处理的通知数量。设定后，桌面图标将显示对应角标数字。适用于需要在桌面图标上提示用户待处理消息数量的场景，如未读消息数、待办事项数等。
 
-**设备行为差异**：该接口在Wearable中返回801错误码，在其他设备类型中可正常调用。
+**系统能力**：SystemCapability.Notification.Notification
 
 **参数：**
 
 | 参数名      | 类型   | 必填 | 说明       |
 | ----------- | ------ | ---- | ---------- |
-| badgeNumber | number | 是   | 角标个数。当角标设定个数取值小于或等于0时，清除角标。取值大于99时，通知角标将显示99+。 |
+| badgeNumber | number | 是   | 角标个数。当角标设定个数取值小于或等于0时，清除角标。取值大于99时，[通知角标](../../notification/notification-glossary.md#notification-badge通知角标)将显示99+。 |
 
 **返回值：**
 
@@ -914,14 +973,14 @@ setBadgeNumber(badgeNumber: number): Promise\<void\>
 
 以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)和[通知错误码](errorcode-notification.md)。
 
-| 错误码ID | 错误信息                            |
+| 错误码ID | 错误信息                             |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
-| 801 | Capability not supported. |
-| 1600001  | Internal error.                     |
-| 1600002  | Marshalling or unmarshalling error. |
-| 1600003  | Failed to connect to the service.          |
-| 1600012  | No memory space.                          |
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
+| 801 | Capability not supported.<br> 适用版本：18+ |
+| 1600001  | Internal error.                       |
+| 1600002  | Marshalling or unmarshalling error.   |
+| 1600003  | Failed to connect to the service.     |
+| 1600012  | No memory space.                      |
 
 **示例：**
 
@@ -942,15 +1001,15 @@ setBadgeNumber(badgeNumber: number, callback: AsyncCallback\<void\>): void
 
 设定角标个数，在应用的桌面图标上呈现。使用callback异步回调。
 
-**系统能力**：SystemCapability.Notification.Notification
+角标是应用桌面图标右上角显示的数字标识，用于提示用户有未处理的通知数量。设定后，桌面图标将显示对应角标数字。适用于需要在桌面图标上提示用户待处理消息数量的场景，如未读消息数、待办事项数等。
 
-**设备行为差异**：该接口在Wearable中返回801错误码，在其他设备类型中可正常调用。
+**系统能力**：SystemCapability.Notification.Notification
 
 **参数：**
 
 | 参数名      | 类型                  | 必填 | 说明               |
 | ----------- | --------------------- | ---- | ------------------ |
-| badgeNumber | number                | 是   | 角标个数。当角标设定个数取值小于或等于0时，清除角标。取值大于99时，通知角标将显示99+。         |
+| badgeNumber | number                | 是   | 角标个数。当角标设定个数取值小于或等于0时，清除角标。取值大于99时，[通知角标](../../notification/notification-glossary.md#notification-badge通知角标)将显示99+。         |
 | callback    | AsyncCallback\<void\> | 是   | 回调函数。当设定角标个数成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
@@ -959,8 +1018,8 @@ setBadgeNumber(badgeNumber: number, callback: AsyncCallback\<void\>): void
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
-| 801 | Capability not supported. |
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
+| 801 | Capability not supported.<br> 适用版本：18+ |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -987,6 +1046,8 @@ notificationManager.setBadgeNumber(badgeNumber, setBadgeNumberCallback);
 getBadgeNumber(): Promise\<number\>
 
 获取当前应用角标数量。使用Promise异步回调。
+
+用于查询当前应用桌面图标上显示的角标数字。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1022,7 +1083,9 @@ notificationManager.getBadgeNumber().then((badgeNumber: number) => {
 
 getActiveNotificationCount(callback: AsyncCallback\<number\>): void
 
-获取当前应用未删除的通知数。使用callback异步回调。
+获取当前应用的通知数量。使用callback异步回调。
+
+用于查询当前应用在[通知中心](../../notification/notification-glossary.md#notification-center通知中心)中已发布的存量通知数量。适用于需要展示未读通知数量提示的场景。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1038,7 +1101,7 @@ getActiveNotificationCount(callback: AsyncCallback\<number\>): void
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -1063,7 +1126,9 @@ notificationManager.getActiveNotificationCount(getActiveNotificationCountCallbac
 
 getActiveNotificationCount(): Promise\<number\>
 
-获取当前应用未删除的通知数。使用Promise异步回调。
+获取当前应用的通知数量。使用Promise异步回调。
+
+用于查询当前应用在[通知中心](../../notification/notification-glossary.md#notification-center通知中心)中已发布的存量通知数量。适用于需要展示未读通知数量提示的场景。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1071,7 +1136,7 @@ getActiveNotificationCount(): Promise\<number\>
 
 | 类型              | 说明                                        |
 | ----------------- | ------------------------------------------- |
-| Promise\<number\> | Promise对象，返回当前应用未删除通知数。 |
+| Promise\<number\> | Promise对象，返回当前应用在通知中心的存量通知数量。 |
 
 **错误码：**
 
@@ -1101,6 +1166,8 @@ getActiveNotifications(callback: AsyncCallback\<Array\<NotificationRequest>>): v
 
 获取当前应用未删除的通知列表。使用callback异步回调。
 
+用于查询当前应用在[通知中心](../../notification/notification-glossary.md#notification-center通知中心)中所有存量通知的详细信息列表，包括每条通知的ID、标签、内容、创建时间等。
+
 **系统能力**：SystemCapability.Notification.Notification
 
 **参数：**
@@ -1115,7 +1182,7 @@ getActiveNotifications(callback: AsyncCallback\<Array\<NotificationRequest>>): v
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -1141,13 +1208,15 @@ getActiveNotifications(): Promise\<Array\<NotificationRequest\>\>
 
 获取当前应用未删除的通知列表。使用Promise异步回调。
 
+用于查询当前应用在[通知中心](../../notification/notification-glossary.md#notification-center通知中心)中所有存量通知的详细信息列表，包括每条通知的ID、标签、内容、创建时间等。
+
 **系统能力**：SystemCapability.Notification.Notification
 
 **返回值：**
 
 | 类型                                                         | 说明                                    |
 | ------------------------------------------------------------ | --------------------------------------- |
-| Promise\<Array\<[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)\>\> | Promise对象，返回当前应用的通知列表。 |
+| Promise\<Array\<[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)\>\> | Promise对象，返回当前应用未删除的通知列表，包含每条通知的详细信息。 |
 
 **错误码：**
 
@@ -1185,8 +1254,8 @@ getNotificationParameters(id: number, label?: string): Promise\<NotificationPara
 
 | 参数名  | 类型   | 必填 | 说明     |
 | ----- | ------ | ---- | -------- |
-| id    | number | 是   | 通知ID。   |
-| label | string | 否   | 通知标签，默认为空。 |
+| id    | number | 是   | 通知ID，用于标识目标通知。该值由发布通知时[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的id字段指定。   |
+| label | string | 否   | 通知标签，默认为空。该值由发布通知时[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的label字段指定。<br> - 若标签为空，则获取与指定通知ID匹配，标签为空的已发布通知的部分信息。<br> - 若标签不为空，则获取与指定通知ID和标签同时匹配的已发布通知的部分信息。 |
 
 **返回值：**
 
@@ -1211,7 +1280,7 @@ getNotificationParameters(id: number, label?: string): Promise\<NotificationPara
 import { BusinessError } from '@kit.BasicServicesKit';
 
 let id: number = 0;
-let label: string = "";
+let label: string = '';
 notificationManager.getNotificationParameters(id, label).then((data: notificationManager.NotificationParameters) => {
   console.info(`Succeeded in getting notification parameters, data is ${JSON.stringify(data)}`);
 }).catch((err: BusinessError) => {
@@ -1225,13 +1294,15 @@ cancelGroup(groupName: string, callback: AsyncCallback\<void\>): void
 
 取消当前应用指定组下的通知。使用callback异步回调。
 
+通知组`groupName`是在发布通知时通过[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的`groupName`字段指定的分组标识。取消后，该组下所有通知将从[通知中心](../../notification/notification-glossary.md#notification-center通知中心)移除。适用于需要按业务分组批量取消通知的场景。
+
 **系统能力**：SystemCapability.Notification.Notification
 
 **参数：**
 
 | 参数名      | 类型                  | 必填 | 说明                         |
 | --------- | --------------------- | ---- | ---------------------------- |
-| groupName | string                | 是   | 通知组名称，此名称需要在发布通知时通过[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)对象指定。 |
+| groupName | string                | 是   | 通知组名称，此名称需要在发布通知时通过[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)对象指定。<br>大小不超过202字节，超出部分会被截断。 |
 | callback  | AsyncCallback\<void\> | 是   | 回调函数。当取消当前应用指定组下的通知成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
@@ -1240,7 +1311,7 @@ cancelGroup(groupName: string, callback: AsyncCallback\<void\>): void
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -1257,7 +1328,7 @@ let cancelGroupCallback = (err: BusinessError): void => {
     console.info(`Succeeded in canceling group.`);
   }
 }
-let groupName: string = "GroupName";
+let groupName: string = 'GroupName';
 notificationManager.cancelGroup(groupName, cancelGroupCallback);
 ```
 
@@ -1267,13 +1338,15 @@ cancelGroup(groupName: string): Promise\<void\>
 
 取消当前应用指定组下的通知。使用Promise异步回调。
 
+通知组`groupName`是在发布通知时通过[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)的`groupName`字段指定的分组标识。取消后，该组下所有通知将从[通知中心](../../notification/notification-glossary.md#notification-center通知中心)移除。适用于需要按业务分组批量取消通知的场景。
+
 **系统能力**：SystemCapability.Notification.Notification
 
 **参数：**
 
 | 参数名      | 类型   | 必填 | 说明           |
 | --------- | ------ | ---- | -------------- |
-| groupName | string | 是   | 通知组名称，此名称需要在发布通知时通过[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)对象指定。 |
+| groupName | string | 是   | 通知组名称，此名称需要在发布通知时通过[NotificationRequest](js-apis-inner-notification-notificationRequest.md#notificationrequest-1)对象指定。<br>大小不超过202字节，超出部分会被截断。 |
 
 **返回值：**
 
@@ -1287,7 +1360,7 @@ cancelGroup(groupName: string): Promise\<void\>
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -1297,7 +1370,7 @@ cancelGroup(groupName: string): Promise\<void\>
 ```ts
 import { BusinessError } from '@kit.BasicServicesKit';
 
-let groupName: string = "GroupName";
+let groupName: string = 'GroupName';
 notificationManager.cancelGroup(groupName).then(() => {
   console.info(`Succeeded in canceling group.`);
 }).catch((err: BusinessError) => {
@@ -1309,7 +1382,7 @@ notificationManager.cancelGroup(groupName).then(() => {
 
 isSupportTemplate(templateName: string, callback: AsyncCallback\<boolean\>): void
 
-在使用[通知模板](js-apis-inner-notification-notificationTemplate.md)发布通知前，可以通过该接口查询是否支持对应的通知模板。使用callback异步回调。
+在使用[NotificationTemplate](js-apis-inner-notification-notificationTemplate.md)发布通知前，可以通过该接口查询是否支持对应的通知模板。使用callback异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1326,7 +1399,7 @@ isSupportTemplate(templateName: string, callback: AsyncCallback\<boolean\>): voi
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -1351,7 +1424,7 @@ notificationManager.isSupportTemplate(templateName, isSupportTemplateCallback);
 
 isSupportTemplate(templateName: string): Promise\<boolean\>
 
-在使用[通知模板](js-apis-inner-notification-notificationTemplate.md)发布通知前，可以通过该接口查询是否支持对应的通知模板。使用Promise异步回调。
+在使用[NotificationTemplate](js-apis-inner-notification-notificationTemplate.md)发布通知前，可以通过该接口查询是否支持对应的通知模板。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1373,7 +1446,7 @@ isSupportTemplate(templateName: string): Promise\<boolean\>
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -1395,7 +1468,7 @@ notificationManager.isSupportTemplate(templateName).then((data: boolean) => {
 
 requestEnableNotification(context: UIAbilityContext, callback: AsyncCallback\<void\>): void
 
-应用需要获取用户授权才能发送通知。在通知发布前调用该接口，可以拉起通知授权弹窗，让用户选择是否允许发送通知。使用callback异步回调。
+应用需要获取用户授权才能发送通知。在通知发布前调用该接口，可以拉起[通知授权](../../notification/notification-glossary.md#notification-authorization通知授权)弹窗，让用户选择是否允许发送通知。使用callback异步回调。
 
 > **说明：**
 >
@@ -1410,7 +1483,7 @@ requestEnableNotification(context: UIAbilityContext, callback: AsyncCallback\<vo
 
 | 参数名   | 类型                     | 必填 | 说明                 |
 | -------- | ------------------------ | ---- |--------------------|
-| context | [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) | 是   | 通知弹窗绑定Ability的上下文。 |
+| context | [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) | 是 | 通知弹窗绑定Ability的上下文。 |
 | callback | AsyncCallback\<void\> | 是   | 回调函数。当应用通过弹窗获取用户授权成功，err为undefined，否则为错误对象。     |
 
 **错误码：**
@@ -1419,12 +1492,12 @@ requestEnableNotification(context: UIAbilityContext, callback: AsyncCallback\<vo
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      |
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
-| 1600004  | Notification disabled.          |
-| 1600013  | A notification dialog box is already displayed.           |
+| 1600004  | Notification disabled.<br> 适用版本：11+         |
+| 1600013  | A notification dialog box is already displayed.<br> 适用版本：11+           |
 
 **示例：**
 
@@ -1460,7 +1533,7 @@ class MyAbility extends UIAbility {
 
 requestEnableNotification(context: UIAbilityContext): Promise\<void\>
 
-应用需要获取用户授权才能发送通知。在通知发布前调用该接口，可以拉起通知授权弹窗，让用户选择是否允许发送通知。使用Promise异步回调。
+应用需要获取用户授权才能发送通知。在通知发布前调用该接口，可以拉起[通知授权](../../notification/notification-glossary.md#notification-authorization通知授权)弹窗，让用户选择是否允许发送通知。使用Promise异步回调。
 
 > **说明：**
 >
@@ -1475,7 +1548,7 @@ requestEnableNotification(context: UIAbilityContext): Promise\<void\>
 
 | 参数名   | 类型                     | 必填 | 说明                 |
 | -------- | ------------------------ | ---- |--------------------|
-| context | [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) | 是   | 通知弹窗绑定的Ability上下文。 |
+| context | [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) | 是 | 通知弹窗绑定的Ability上下文。 |
 
 **返回值：**
 
@@ -1489,12 +1562,12 @@ requestEnableNotification(context: UIAbilityContext): Promise\<void\>
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      |
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
-| 1600004  | Notification disabled.          |
-| 1600013  | A notification dialog box is already displayed.           |
+| 1600004  | Notification disabled.<br> 适用版本：11+          |
+| 1600013  | A notification dialog box is already displayed.<br> 适用版本：11+           |
 
 **示例：**
 
@@ -1527,7 +1600,7 @@ class MyAbility extends UIAbility {
 
 requestEnableNotification(callback: AsyncCallback\<void\>): void
 
-当前应用请求通知使能。使用callback异步回调。
+当前应用请求通知授权。使用callback异步回调。
 
 > **说明：**
 >
@@ -1539,7 +1612,7 @@ requestEnableNotification(callback: AsyncCallback\<void\>): void
 
 | 参数名   | 类型                     | 必填 | 说明                       |
 | -------- | ------------------------ | ---- | -------------------------- |
-| callback | AsyncCallback\<void\> | 是   | 回调函数。当应用请求通知使能成功，err为undefined，否则为错误对象。 |
+| callback | AsyncCallback\<void\> | 是   | 回调函数。当应用请求通知授权成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -1547,12 +1620,12 @@ requestEnableNotification(callback: AsyncCallback\<void\>): void
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      |
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
-| 1600004  | Notification disabled.          |
-| 1600013  | A notification dialog box is already displayed.           |
+| 1600004  | Notification disabled.<br> 适用版本：11+          |
+| 1600013  | A notification dialog box is already displayed.<br> 适用版本：11+           |
 
 **示例：**
 
@@ -1563,7 +1636,7 @@ let requestEnableNotificationCallback = (err: BusinessError): void => {
   if (err) {
     console.error(`requestEnableNotification failed, code is ${err.code}, message is ${err.message}`);
   } else {
-    console.info("requestEnableNotification success");
+    console.info(`requestEnableNotification success`);
   }
 };
 notificationManager.requestEnableNotification(requestEnableNotificationCallback);
@@ -1573,7 +1646,7 @@ notificationManager.requestEnableNotification(requestEnableNotificationCallback)
 
 requestEnableNotification(): Promise\<void\>
 
-当前应用请求通知使能。使用Promise异步回调。
+当前应用请求通知授权。使用Promise异步回调。
 
 > **说明：**
 >
@@ -1596,8 +1669,8 @@ requestEnableNotification(): Promise\<void\>
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
-| 1600004  | Notification disabled.          |
-| 1600013  | A notification dialog box is already displayed.           |
+| 1600004  | Notification disabled.<br> 适用版本：11+          |
+| 1600013  | A notification dialog box is already displayed.<br> 适用版本：11+           |
 
 **示例：**
 
@@ -1605,19 +1678,21 @@ requestEnableNotification(): Promise\<void\>
 import { BusinessError } from '@kit.BasicServicesKit';
 
 notificationManager.requestEnableNotification().then(() => {
-  console.info("requestEnableNotification success");
+  console.info(`requestEnableNotification success`);
 }).catch((err: BusinessError) => {
   console.error(`requestEnableNotification failed, code is ${err.code}, message is ${err.message}`);
 });
 ```
 
-## notificationManager.isDistributedEnabled   
+## notificationManager.isDistributedEnabled<sup>(deprecated)</sup>
 
 isDistributedEnabled(callback: AsyncCallback\<boolean>): void
 
-查询设备是否支持跨设备协同通知。使用callback异步回调。
+查询设备是否支持[跨设备协同](../../notification/notification-glossary.md#cross-device-collaboration跨设备协同)通知。使用callback异步回调。
 
-**设备行为差异**：该接口在Wearable/TV中回调返回恒为false，在其他设备类型中回调正常。
+> **说明：**
+>
+> 从API version 9开始支持，从API版本26.0.0开始废弃<!--Del-->，建议使用有deviceType入参的[isDistributedEnabled](js-apis-notificationManager-sys.md#notificationmanagerisdistributedenabled20)替代<!--DelEnd-->。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1633,7 +1708,8 @@ isDistributedEnabled(callback: AsyncCallback\<boolean>): void
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3.Parameter verification failed.      | 
+| 401     | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified. 2. Incorrect parameter types. 3. Parameter verification failed.      |
+| 801      | Capability not supported.<br> 适用版本：26.0.0+                 |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -1654,13 +1730,15 @@ let isDistributedEnabledCallback = (err: BusinessError, data: boolean): void => 
 notificationManager.isDistributedEnabled(isDistributedEnabledCallback);
 ```
 
-## notificationManager.isDistributedEnabled
+## notificationManager.isDistributedEnabled<sup>(deprecated)</sup>
 
 isDistributedEnabled(): Promise\<boolean>
 
-查询设备是否支持跨设备协同通知。使用Promise异步回调。
+查询设备是否支持[跨设备协同](../../notification/notification-glossary.md#cross-device-collaboration跨设备协同)通知。使用Promise异步回调。
 
-**设备行为差异**：该接口在Wearable/TV中回调返回恒为false，在其他设备类型中回调正常。
+> **说明：**
+>
+> 从API version 9开始支持，从API版本26.0.0开始废弃<!--Del-->，建议使用有deviceType入参的[isDistributedEnabled](js-apis-notificationManager-sys.md#notificationmanagerisdistributedenabled20)替代<!--DelEnd-->。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1676,6 +1754,7 @@ isDistributedEnabled(): Promise\<boolean>
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
+| 801      | Capability not supported.<br> 适用版本：26.0.0+                 |
 | 1600001  | Internal error.                     |
 | 1600002  | Marshalling or unmarshalling error. |
 | 1600003  | Failed to connect to the service.          |
@@ -1697,7 +1776,9 @@ notificationManager.isDistributedEnabled().then((data: boolean) => {
 
 openNotificationSettings(context: UIAbilityContext): Promise\<void\>
 
-拉起应用的通知设置界面，该页面以半模态形式呈现，可用于设置通知开关、通知提醒方式等。使用Promise异步回调。
+拉起应用的[通知设置](../../notification/notification-glossary.md#notification-setting通知设置)界面，该页面以半模态形式呈现，可用于设置通知开关、[通知提醒方式](../../notification/notification-glossary.md#notification-reminder-mode通知提醒方式)等。使用Promise异步回调。
+
+适用于用户需要手动修改通知设置的场景，如用户拒绝授权后二次申请，或需要修改通知提醒方式（振动、铃声等）。当[requestEnableNotification](#notificationmanagerrequestenablenotification10)弹窗被用户拒绝后，开发者可调用此接口引导用户前往通知设置页面手动开启。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
@@ -1707,7 +1788,7 @@ openNotificationSettings(context: UIAbilityContext): Promise\<void\>
 
 | 参数名   | 类型                     | 必填 | 说明                 |
 | -------- | ------------------------ | ---- |--------------------|
-| context | [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) | 是   | 通知设置页面绑定Ability的上下文。 |
+| context | [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) | 是 | 通知设置页面绑定Ability的上下文。 |
 
 **返回值：**
 
@@ -1721,7 +1802,7 @@ openNotificationSettings(context: UIAbilityContext): Promise\<void\>
 
 | 错误码ID | 错误信息                            |
 | -------- | ----------------------------------- |
-| 801 | Capability not supported. |
+| 801 | Capability not supported.<br> 适用版本：18+ |
 | 1600001  | Internal error.                     |
 | 1600003  | Failed to connect to the service.          |
 | 1600018  | The notification settings window is already displayed.           |
@@ -1757,7 +1838,9 @@ class MyAbility extends UIAbility {
 
 openNotificationSettingsWithResult(context: UIAbilityContext): Promise\<NotificationSetting\>
 
-拉起应用的通知设置界面，该页面以半模态形式呈现，可用于设置通知开关、通知提醒方式等。使用Promise异步回调, 当半模态窗口关闭时返回用户设置的状态。
+拉起应用的[通知设置](../../notification/notification-glossary.md#notification-setting通知设置)界面，该页面以半模态形式呈现，可用于设置通知开关、[通知提醒方式](../../notification/notification-glossary.md#notification-reminder-mode通知提醒方式)等。使用Promise异步回调，当半模态窗口关闭时返回用户设置的状态。
+
+与[openNotificationSettings](#notificationmanageropennotificationsettings13)相比，此接口在半模态窗口关闭时返回[NotificationSetting](#notificationsetting20)对象，开发者可根据返回结果判断用户是否开启了通知权限，从而决定后续逻辑。
 
 **起始版本**：26.0.0
 
@@ -1769,13 +1852,13 @@ openNotificationSettingsWithResult(context: UIAbilityContext): Promise\<Notifica
 
 | 参数名   | 类型                     | 必填 | 说明                 |
 | -------- | ------------------------ | ---- |--------------------|
-| context | [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) | 是   | 通知设置页面绑定Ability的上下文。 |
+| context | [UIAbilityContext](../../reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md) | 是 | 通知设置页面绑定Ability的上下文。 |
 
 **返回值：**
 
 | 类型      | 说明        | 
 |---------|-----------|
-| Promise\<[NotificationSetting](#notificationsetting20)\> | Promise对象，返回此应用程序的通知设置。 | 
+| Promise\<[NotificationSetting](#notificationsetting20)\> | Promise对象，返回此应用的通知设置。 | 
 
 **错误码：**
 
@@ -1819,7 +1902,7 @@ class MyAbility extends UIAbility {
 
 getNotificationSetting(): Promise\<NotificationSetting\>
 
-获取应用程序的通知设置。使用Promise异步回调。
+获取应用的[通知设置](../../notification/notification-glossary.md#notification-setting通知设置)，包括锁屏通知、横幅通知、桌面角标、振动、铃声等开关状态。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1827,7 +1910,7 @@ getNotificationSetting(): Promise\<NotificationSetting\>
 
 | 类型               | 说明            |
 | ------------------ | --------------- |
-| Promise\<[NotificationSetting](#notificationsetting20)\> | Promise对象，返回此应用程序的通知设置。 |
+| Promise\<[NotificationSetting](#notificationsetting20)\> | Promise对象，返回此应用的通知设置。 |
 
 **错误码：**
 
@@ -1855,7 +1938,7 @@ notificationManager.getNotificationSetting().then((data: notificationManager.Not
 
 isGeofenceEnabled(): Promise\<boolean\>
 
-检查地理围栏功能是否已启用。使用Promise异步回调。
+检查[地理围栏](../../notification/notification-glossary.md#geofence地理围栏)功能是否已启用。使用Promise异步回调。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1891,7 +1974,7 @@ notificationManager.isGeofenceEnabled().then((data: boolean) => {
 
 ## ContentType
 
-通知内容类型。
+[通知内容类型](../../notification/notification-glossary.md#content-type通知内容类型)。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1902,14 +1985,16 @@ notificationManager.isGeofenceEnabled().then((data: boolean) => {
 | NOTIFICATION_CONTENT_BASIC_TEXT   | 0          | 普通文本类型通知。          |
 | NOTIFICATION_CONTENT_LONG_TEXT    | 1          | 长文本类型通知。         |
 | NOTIFICATION_CONTENT_PICTURE      | 2          | 图片类型通知。          |
-| NOTIFICATION_CONTENT_CONVERSATION | 3          | 社交类型通知。预留能力，暂未支持。|
+| NOTIFICATION_CONTENT_CONVERSATION | 3          | 社交类型通知。 |
 | NOTIFICATION_CONTENT_MULTILINE    | 4          | 多行文本类型通知。        |
-| NOTIFICATION_CONTENT_SYSTEM_LIVE_VIEW<sup>11+</sup>    | 5 | 系统实况窗类型通知。不支持三方应用直接创建该类型通知。系统代理创建系统实况窗类型通知后，三方应用可以通过发布相同ID的通知来更新指定内容。|
+| NOTIFICATION_CONTENT_SYSTEM_LIVE_VIEW<sup>11+</sup>    | 5 | [系统实况窗](../../notification/notification-glossary.md#system-live-view系统实况窗)类型通知。不支持三方应用直接创建该类型通知。系统代理创建系统实况窗类型通知后，三方应用可以通过发布相同ID的通知来更新指定内容。|
 | NOTIFICATION_CONTENT_LIVE_VIEW<sup>11+</sup>    | 6 | 普通实况窗类型通知。仅系统应用可用。  |
 
 ## SlotLevel
 
 通知级别。
+
+用于定义[NotificationSlot](js-apis-inner-notification-notificationSlot.md)的通知提醒行为级别，影响通知在状态栏的显示方式，是否展示横幅和提示音等。
 
 **系统能力**：SystemCapability.Notification.Notification
 
@@ -1924,7 +2009,9 @@ notificationManager.isGeofenceEnabled().then((data: boolean) => {
 
 ## SlotType
 
-通知渠道类型。
+[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)类型。
+
+不同类型对应不同的[SlotLevel](#slotlevel)，决定通知的提醒行为。
 
 **原子化服务API：** 从API version 12开始，该接口支持在原子化服务中使用。
 
@@ -1933,7 +2020,7 @@ notificationManager.isGeofenceEnabled().then((data: boolean) => {
 | 名称                 | 值       | 说明       |
 | -------------------- | -------- | ---------- |
 | UNKNOWN_TYPE         | 0 | 未知类型。该类型对应[SlotLevel](#slotlevel)为LEVEL_MIN。 |
-| SOCIAL_COMMUNICATION | 1 | 社交通信。该类型对应[SlotLevel](#slotlevel)为LEVEL_HIGH。 |
+| SOCIAL_COMMUNICATION | 1 | 社交通讯。该类型对应[SlotLevel](#slotlevel)为LEVEL_HIGH。 |
 | SERVICE_INFORMATION  | 2 | 服务提醒。该类型对应[SlotLevel](#slotlevel)为LEVEL_HIGH。|
 | CONTENT_INFORMATION  | 3 | 内容资讯。该类型对应[SlotLevel](#slotlevel)为LEVEL_MIN。 |
 | LIVE_VIEW<sup>11+</sup>            | 4 | 实况窗。不支持三方应用直接创建该渠道类型通知，可以由系统代理创建后，三方应用发布同ID的通知来更新指定内容<!--RP1--><!--RP1End-->。该类型对应[SlotLevel](#slotlevel)为LEVEL_DEFAULT。 |
@@ -1942,18 +2029,32 @@ notificationManager.isGeofenceEnabled().then((data: boolean) => {
 
 ## NotificationSetting<sup>20+</sup>
 
-通知提醒方式开关的设置状态。
+[通知提醒方式](../../notification/notification-glossary.md#notification-reminder-mode通知提醒方式)开关的设置状态。
 
 **系统能力**：SystemCapability.Notification.Notification
 
 | 名称             | 类型     | 只读 | 可选 | 说明                                         |
 | ---------------- | ------- | ---- | ---- | ------------------------------------------- |
 | vibrationEnabled | boolean | 否   |  否  | 表示是否开启振动。<br/> - true：开启。<br/> - false：关闭。 |
-| soundEnabled     | boolean | 否   |  否  | 表示是否开启响铃。<br/> - true：开启。<br/> - false：关闭。 |
+| soundEnabled     | boolean | 否   |  否  | 表示是否开启铃声。<br/> - true：开启。<br/> - false：关闭。 |
 | lockScreenEnabled     | boolean | 否   |  是  | 表示是否开启锁屏通知。<br/>**模型约束**: 此接口仅可在Stage模型下使用。<br/>**起始版本**：26.0.0<br/> - true：开启。<br/> - false：关闭。 |
 | bannerEnabled     | boolean | 否   |  是  | 表示是否开启横幅通知。<br/>**模型约束**: 此接口仅可在Stage模型下使用。<br/>**起始版本**：26.0.0<br/> - true：开启。<br/> - false：关闭。 |
-| badgeNumberEnabled     | boolean | 否   |  是  | 表示是否开启通知角标数字展示。<br/>**模型约束**: 此接口仅可在Stage模型下使用。<br/>**起始版本**：26.0.0<br/> - true：开启。<br/> - false：关闭。 |
-| notificationEnabled     | boolean | 否   |  是  | 表示应用通知使能状态。<br/>**模型约束**: 此接口仅可在Stage模型下使用。<br/>**起始版本**：26.0.0<br/> - true：开启。<br/> - false：关闭。 |
+| badgeNumberEnabled     | boolean | 否   |  是  | 表示是否开启[通知角标](../../notification/notification-glossary.md#notification-badge通知角标)数字展示。<br/>**模型约束**: 此接口仅可在Stage模型下使用。<br/>**起始版本**：26.0.0<br/> - true：开启。<br/> - false：关闭。 |
+| notificationEnabled     | boolean | 否   |  是  | 表示应用通知授权状态。<br/>**模型约束**: 此接口仅可在Stage模型下使用。<br/>**起始版本**：26.0.0<br/> - true：开启。<br/> - false：关闭。 |
+
+## PriorityNotificationType<sup>23+</sup>
+
+描述通知的优先级类型。
+
+**系统能力**：SystemCapability.Notification.Notification
+
+| 名称                 | 值  | 说明                               |
+| --------------------| --- | --------------------------------- |
+| OTHER   | 'OTHER'   | 表示通知优先级类型为默认。            |
+| PRIMARY_CONTACT    | 'PRIMARY_CONTACT'   | 表示通知优先级类型为重要联系人。                 |
+| AT_ME  | 'AT_ME'   | 表示通知优先级类型为@我。            |
+| URGENT_MESSAGE   | 'URGENT_MESSAGE'   | 表示通知优先级类型为加急消息。                 |
+| SCHEDULE_REMINDER   | 'SCHEDULE_REMINDER'   | 表示通知优先级类型为日程待办。                 |
 
 ## BundleOption
 
@@ -1961,7 +2062,7 @@ type BundleOption = _BundleOption
 
 指定应用的包信息。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -1973,7 +2074,7 @@ type NotificationActionButton = _NotificationActionButton
 
 通知中显示的操作按钮。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -1985,7 +2086,7 @@ type NotificationBasicContent = _NotificationBasicContent
 
 普通文本通知。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -1995,9 +2096,9 @@ type NotificationBasicContent = _NotificationBasicContent
 
 type NotificationContent = _NotificationContent
 
-通知内容。
+[通知内容](../../notification/notification-glossary.md#notification-content通知内容)。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2009,7 +2110,7 @@ type NotificationLongTextContent = _NotificationLongTextContent
 
 长文本通知。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2021,7 +2122,7 @@ type NotificationMultiLineContent = _NotificationMultiLineContent
 
 多行文本通知。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2033,7 +2134,7 @@ type NotificationPictureContent = _NotificationPictureContent
 
 附有图片的通知。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2043,9 +2144,9 @@ type NotificationPictureContent = _NotificationPictureContent
 
 type NotificationSystemLiveViewContent = _NotificationSystemLiveViewContent
 
-系统实况窗通知内容。
+[系统实况窗](../../notification/notification-glossary.md#system-live-view系统实况窗)[通知内容](../../notification/notification-glossary.md#notification-content通知内容)。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2055,9 +2156,9 @@ type NotificationSystemLiveViewContent = _NotificationSystemLiveViewContent
 
 type NotificationRequest = _NotificationRequest
 
-通知请求。
+[通知请求](../../notification/notification-glossary.md#notification-request通知请求)。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2067,11 +2168,11 @@ type NotificationRequest = _NotificationRequest
 
 type NotificationParameters = _NotificationParameters
 
-描述通知请求中wantAgent的部分信息。
+描述[通知请求](../../notification/notification-glossary.md#notification-request通知请求)中wantAgent的部分信息。
 
 **模型约束**：此接口仅可在Stage模型下使用。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2083,7 +2184,7 @@ type DistributedOptions = _DistributedOptions
 
 分布式选项。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2093,9 +2194,9 @@ type DistributedOptions = _DistributedOptions
 
 type NotificationSlot = _NotificationSlot
 
-通知渠道。
+[通知渠道](../../notification/notification-glossary.md#notification-slot通知渠道)。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2107,7 +2208,7 @@ type NotificationTemplate = _NotificationTemplate
 
 通知模板。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2119,7 +2220,7 @@ type NotificationUserInput = _NotificationUserInput
 
 保存用户输入的通知消息。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2129,9 +2230,9 @@ type NotificationUserInput = _NotificationUserInput
 
 type NotificationCapsule = _NotificationCapsule
 
-通知胶囊。
+[通知胶囊](../../notification/notification-glossary.md#notification-capsule通知胶囊)。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2141,9 +2242,9 @@ type NotificationCapsule = _NotificationCapsule
 
 type NotificationButton = _NotificationButton
 
-通知按钮。
+[通知按钮](../../notification/notification-glossary.md#notification-button通知按钮)。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2155,7 +2256,7 @@ type NotificationTime = _NotificationTime
 
 通知计时信息。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
@@ -2165,24 +2266,10 @@ type NotificationTime = _NotificationTime
 
 type NotificationProgress = _NotificationProgress
 
-通知进度。
+[通知进度](../../notification/notification-glossary.md#notification-progress通知进度)。
 
-**系统能力**： SystemCapability.Notification.Notification
+**系统能力**：SystemCapability.Notification.Notification
 
 | 类型 | 说明 |
 | --- | --- |
 | [_NotificationProgress](js-apis-inner-notification-notificationContent.md#notificationprogress11) | 描述通知进度。 |
-
-## PriorityNotificationType<sup>23+</sup>
-
-描述通知的优先级类型。
-
-**系统能力**：SystemCapability.Notification.Notification
-
-| 名称                 | 值  | 说明                               |
-| --------------------| --- | --------------------------------- |
-| OTHER   | "OTHER"   | 表示通知优先级类型为默认。            |
-| PRIMARY_CONTACT    | "PRIMARY_CONTACT"   | 表示通知优先级类型为重要联系人。                 |
-| AT_ME  | "AT_ME"   | 表示通知优先级类型为@我。            |
-| URGENT_MESSAGE   | "URGENT_MESSAGE"   | 表示通知优先级类型为加急消息。                 |
-| SCHEDULE_REMINDER   | "SCHEDULE_REMINDER"   | 表示通知优先级类型为日程待办。                 |

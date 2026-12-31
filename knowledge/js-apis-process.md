@@ -4,13 +4,13 @@
 <!--Owner: @wang_zhaoyong-->
 <!--Designer: @Malzahar-->
 <!--Tester: @kirl75; @zsw_zhushiwei-->
-<!--Adviser: @ge-yafang-->
+<!--Adviser: @k1ngqaquuu-->
 
 获取进程相关的信息，提供进程管理的相关功能。
 
 > **说明：**
 >
-> 本模块首批接口从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
+> - 本模块首批接口从API version 7开始支持。后续版本的新增接口，采用上角标单独标记接口的起始版本。
 
 
 ## 导入模块
@@ -24,13 +24,12 @@ import { process } from '@kit.ArkTS';
 
 **系统能力：** SystemCapability.Utils.Lang
 
-**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
-
 | 名称             | 类型   | 只读 | 可选 | 说明             |
 | ---------------- | ------ | ---- | ---- | ---------------- |
-| uid              | number | 是   | 否   | 进程的用户标识。 |
-| pid              | number | 是   | 否   | 当前进程的pid。  |
-| tid<sup>8+</sup> | number | 是   | 否   | 当前线程的tid。  |
+| uid              | number | 是   | 否   | 进程的用户标识。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| pid              | number | 是   | 否   | 当前进程的pid。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| tid<sup>8+</sup> | number | 是   | 否   | 当前线程的tid。<br>**原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。 |
+| appuid            | number | 是   | 否   | 进程的应用标识（AppUid）。<br>**起始版本：** 26.1.0<br>**模型约束：** 此接口仅可在Stage模型下使用。<br>**原子化服务API：** 从API版本26.1.0开始，该接口支持在原子化服务中使用。|
 
 
 ## EventListener
@@ -208,8 +207,8 @@ kill(signal: number, pid: number): boolean
 **示例：**
 
 ```js
-let pres = process.pid;
-let result = process.kill(28, pres);
+let pid = process.pid;
+let result = process.kill(28, pid);
 ```
 
 
@@ -219,7 +218,7 @@ exit(code: number): void
 
 终止程序。
 
-请谨慎使用此接口。调用此接口后应用将退出。如果输入参数非0，可能会导致数据丢失或出现异常。
+请谨慎使用此接口。调用此接口后应用将退出。如果输入参数非0，可能会导致数据丢失或出现未定义的运行异常。
 
 > **说明：**
 >
@@ -330,7 +329,9 @@ isAppUid(v: number): boolean
 **示例：**
 
 ```js
-let result = process.isAppUid(688);
+// uid通过process.uid获取
+let pres = process.uid;
+let result = process.isAppUid(pres);
 ```
 
 
@@ -370,7 +371,7 @@ let pres = process.getSystemConfig(_SC_ARG_MAX);
 
 getEnvironmentVar(name: string): string
 
-获取环境变量名对应的值。
+获取环境变量名对应的值。如果环境变量不存在，返回undefined。
 
 > **说明：**
 >
@@ -399,7 +400,7 @@ let pres = process.getEnvironmentVar("PATH");
 
 ## ProcessManager<sup>9+</sup>
 
-提供进程管理相关接口，包括进程UID判断、用户信息查询、线程优先级获取、环境变量获取、进程退出和信号发送等功能。
+提供进程管理相关接口，包括进程uid判断、用户信息查询、线程优先级获取、环境变量获取、进程退出和信号发送等功能。
 
 通过`new process.ProcessManager()`构造ProcessManager对象。
 
@@ -425,22 +426,16 @@ isAppUid(v: number): boolean
 | ------- | ------------------------------------------------------------ |
 | boolean | 返回判断结果。如果是应用程序的uid则返回true，否则返回false。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-
 **示例：**
 
 ```js
-let pro = new process.ProcessManager();
+// 创建ProcessManager实例
+let processManager = new process.ProcessManager();
 // uid通过process.uid获取
-let pres = process.uid;
-let result = pro.isAppUid(pres);
-console.info("result: " + result); // result: true
+let uid = process.uid;
+// 判断uid是否属于当前应用程序
+let result = processManager.isAppUid(uid);
+console.info("result:", result); // result: true
 ```
 
 
@@ -448,7 +443,7 @@ console.info("result: " + result); // result: true
 
 getUidForName(v: string): number
 
-根据指定的用户名，从系统的用户数据库中获取该用户uid。
+根据指定的用户名，从系统的用户数据库中获取该用户的uid。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -466,19 +461,14 @@ getUidForName(v: string): number
 | ------ | ------------- |
 | number | 获取用户uid，如果用户不存在则返回-1。|
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-
 **示例：**
 
 ```js
-let pro = new process.ProcessManager();
-let pres = pro.getUidForName("tool");
+// 创建ProcessManager实例
+let processManager = new process.ProcessManager();
+// 根据用户名获取uid，用户不存在时返回-1
+let uid = processManager.getUidForName("tool");
+console.info("uid:", uid);
 ```
 
 
@@ -496,7 +486,7 @@ getThreadPriority(v: number): number
 
 | 参数名 | 类型   | 必填 | 说明            |
 | ------ | ------ | ---- | --------------- |
-| v      | number | 是   | 指定的线程tid。 |
+| v      | number | 是   | 指定的线程tid。可通过process.tid获取。 |
 
 **返回值：**
 
@@ -504,20 +494,16 @@ getThreadPriority(v: number): number
 | ------ | ------------------------------------------------ |
 | number | 返回线程的优先级。优先级顺序取决于当前操作系统。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-
 **示例：**
 
 ```js
-let pro = new process.ProcessManager();
+// 创建ProcessManager实例
+let processManager = new process.ProcessManager();
+// 获取当前线程tid
 let tid = process.tid;
-let pres = pro.getThreadPriority(tid);
+// 根据tid获取线程优先级
+let priority = processManager.getThreadPriority(tid);
+console.info("thread priority:", priority);
 ```
 
 
@@ -543,20 +529,16 @@ getSystemConfig(name: number): number
 | ------ | ------------------ |
 | number | 返回系统配置信息。如果配置不存在，返回-1。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-
 **示例：**
 
 ```js
-let pro = new process.ProcessManager();
-let _SC_ARG_MAX = 0;
-let pres = pro.getSystemConfig(_SC_ARG_MAX);
+// 创建ProcessManager实例
+let processManager = new process.ProcessManager();
+// 定义系统配置参数名SC_ARG_MAX为0
+const SC_ARG_MAX = 0;
+// 获取系统配置信息，配置不存在时返回-1
+let argMax = processManager.getSystemConfig(SC_ARG_MAX);
+console.info("SC_ARG_MAX:", argMax);
 ```
 
 
@@ -582,19 +564,18 @@ getEnvironmentVar(name: string): string
 | ------ | ------------------------ |
 | string | 返回指定环境变量名对应的值。如果环境变量不存在，返回undefined。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-
 **示例：**
 
 ```js
-let pro = new process.ProcessManager();
-let pres = pro.getEnvironmentVar("PATH");
+// 创建ProcessManager实例
+let processManager = new process.ProcessManager();
+// 获取PATH环境变量的值，不存在时返回undefined
+let pathValue: string | undefined = processManager.getEnvironmentVar("PATH");
+if (pathValue === undefined) {
+  console.error("PATH environment variable not found");
+} else {
+  console.info("PATH:", pathValue);
+}
 ```
 
 
@@ -604,7 +585,7 @@ exit(code: number): void
 
 终止程序。
 
-请谨慎使用此接口，此接口调用后应用会退出，如果入参非0会产生数据丢失或者异常情况。
+请谨慎使用此接口，此接口调用后应用会退出，如果输入参数非0，可能会导致数据丢失或出现未定义的运行异常。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -616,19 +597,11 @@ exit(code: number): void
 | ------ | ------ | ---- | -------------- |
 | code   | number | 是   | 进程的退出码。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-
 **示例：**
 
 ```js
-let pro = new process.ProcessManager();
-pro.exit(0);
+let processManager = new process.ProcessManager();
+processManager.exit(0);
 ```
 
 
@@ -636,7 +609,7 @@ pro.exit(0);
 
 kill(signal: number, pid: number): boolean
 
-发送signal到指定的进程，结束指定进程（仅支持结束本进程）。
+发送信号到指定的进程，结束指定进程（仅支持结束本进程）。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -646,8 +619,8 @@ kill(signal: number, pid: number): boolean
 
 | 参数名 | 类型   | 必填 | 说明         |
 | ------ | ------ | ---- | ------------ |
-| signal | number | 是   | 发送特定的信号给目标进程。 取值范围：1 <= signal <= 64。|
-| pid    | number | 是   | 进程的id。   |
+| signal | number | 是   | 发送特定的信号给指定进程。 取值范围：1 <= signal <= 64。|
+| pid    | number | 是   | 进程的id。可通过process.pid获取。 |
 
 **返回值：**
 
@@ -655,18 +628,14 @@ kill(signal: number, pid: number): boolean
 | ------- | ------------------------------------------------------------ |
 | boolean | 信号是否发送成功。如果信号发送成功则返回true，否则返回false。 |
 
-**错误码：**
-
-以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 401      | Parameter error. Possible causes: 1. Mandatory parameters are left unspecified; 2. Incorrect parameter types. |
-
 **示例：**
 
 ```js
-let pro = new process.ProcessManager();
-let pres = process.pid;
-let result = pro.kill(28, pres);
+// 创建ProcessManager实例
+let processManager = new process.ProcessManager();
+// 获取当前进程pid
+let pid = process.pid;
+// 发送信号28结束当前进程（signal取值范围1~64）
+let result = processManager.kill(28, pid);
+console.info("kill result:", result);
 ```
