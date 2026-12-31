@@ -7,11 +7,11 @@
 <!--Tester: @tongxilin-->
 <!--Adviser: @zhang_yixin13-->
 
-给第三方应用提供webSocket客户端和服务端服务器，实现客户端与服务端的双向连接。
+给第三方应用提供webSocket客户端和服务端功能，实现客户端与服务端的双向连接与数据传输。
 
-客户端：使用WebSocket建立服务器与客户端的双向连接，需要先通过[createWebSocket](#websocketcreatewebsocket)方法创建[WebSocket](#websocket)对象，然后通过[connect](#connect)方法连接到服务器。当连接成功后，客户端会收到[open](#onopen)事件的回调，之后客户端就可以通过[send](#send)方法与服务器进行通信。当服务器发信息给客户端时，客户端会收到[message](#onmessage)事件的回调。当客户端想要取消此连接时，通过调用[close](#close)方法主动断开连接后，客户端会收到[close](#onclose)事件的回调。若在上述任一过程中发生错误，客户端会收到[error](#onerror)事件的回调。
+客户端：使用WebSocket建立服务器与客户端的双向连接，需要先通过[createWebSocket()](#websocketcreatewebsocket)方法创建[WebSocket](#websocket)对象，然后通过[connect()](#connect)方法连接到服务器。当连接成功后，客户端会收到[open](#onopen)事件的回调，之后客户端就可以通过[send()](#send)方法与服务器进行通信。当服务器发信息给客户端时，客户端会收到[message](#onmessage)事件的回调。当客户端想要取消此连接时，通过调用[close()](#close)方法主动断开连接后，客户端会收到[close](#onclose)事件的回调。若在上述任一过程中发生错误，客户端会收到[error](#onerror)事件的回调。
 
-服务端：（从API version 23开始支持全设备使用，之前仅支持TV设备使用）使用WebSocket建立服务器与客户端的双向连接，需要先通过[createWebSocketServer](#websocketcreatewebsocketserver19)方法创建[WebSocketServer](#websocketserver19)对象，然后通过[start](#start19)方法启动服务器，监听客户端的申请建链的消息。当连接成功后，服务端会收到[connect](#onconnect19)事件的回调，之后服务端可以通过[send](#send19)方法与客户端进行通信，或者通过[listAllConnections](#listallconnections19)方法列举出当前与服务端建链的所有客户端信息。当客户端给服务端发消息时，服务端会收到[messageReceive](#onmessagereceive19)事件回调。当服务端想断开与某个客户端的连接时，可以通过调用[close](#close19)方法主动断开与某个客户端的连接，之后服务端会收到[close](#onclose19)事件的回调。当服务端想停止service时，可以调用[stop](#stop19)方法。若在上述任一过程中发生错误，服务端会收到[error](#onerror19)事件的回调。
+服务端：（从API version 23开始支持全设备使用，之前仅支持TV设备使用）使用WebSocket建立服务器与客户端的双向连接，需要先通过[createWebSocketServer()](#websocketcreatewebsocketserver19)方法创建[WebSocketServer](#websocketserver19)对象，然后通过[start()](#start19)方法启动服务器，监听客户端的申请建链的消息。当连接成功后，服务端会收到[connect](#onconnect19)事件的回调，之后服务端可以通过[send()](#send19)方法与客户端进行通信，或者通过[listAllConnections()](#listallconnections19)方法列举出当前与服务端建链的所有客户端信息。当客户端给服务端发消息时，服务端会收到[messageReceive](#onmessagereceive19)事件回调。当服务端想断开与某个客户端的连接时，可以通过调用[close()](#close19)方法主动断开与某个客户端的连接，之后服务端会收到[close](#onclose19)事件的回调。当服务端想停止service时，可以调用[stop()](#stop19)方法。若在上述任一过程中发生错误，服务端会收到[error](#onerror19)事件的回调。
 
 
 > **说明：**
@@ -49,13 +49,13 @@ let ws: webSocket.WebSocket = webSocket.createWebSocket();
 
 ## WebSocket
 
-在调用WebSocket的方法前，需要先通过[webSocket.createWebSocket](#websocketcreatewebsocket)创建一个WebSocket。
+在调用WebSocket的方法前，需要先通过[webSocket.createWebSocket()](#websocketcreatewebsocket)创建一个WebSocket。
 
 ### connect
 
 connect(url: string, callback: AsyncCallback\<boolean\>): void
 
-根据URL地址，建立一个WebSocket连接，使用callback异步回调。
+根据URL地址，建立一个WebSocket连接。使用callback异步回调。
 
 > **说明：**
 >
@@ -77,21 +77,21 @@ connect(url: string, callback: AsyncCallback\<boolean\>): void
 | 参数名   | 类型                     | 必填 | 说明                         |
 | -------- | ------------------------ | ---- | ---------------------------- |
 | url      | string                   | 是   | 建立WebSocket连接的URL地址。 |
-| callback | AsyncCallback\<boolean\> | 是   | 回调函数。true:连接请求创建成功；false:连接请求创建失败。                   |
+| callback | AsyncCallback\<boolean\> | 是   | 回调函数。返回true表示连接请求创建成功；返回false表示连接请求创建失败。                   |
 
 **错误码：**
 
-以下错误码的详细介绍参见[webSocket错误码](errorcode-net-webSocket.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[webSocket错误码](errorcode-net-webSocket.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID              | 错误信息                                   |
 | --------------------- | ------------------------------------------ |
 | 401                   | Parameter error.                           |
 | 201                   | Permission denied.                         |
-| 2302001               | Websocket url error.                       |
-| 2302002               | Websocket certificate file does not exist. |
-| 2302003               | Websocket connection already exists.       |
-| 2302998               | It is not allowed to access this domain.   |
-| 2302999               | Internal error.             |
+| 2302001               | Websocket url error. <br>适用版本：12+                       |
+| 2302002               | Websocket certificate file does not exist. <br>适用版本：12+ |
+| 2302003               | Websocket connection already exists. <br>适用版本：12+       |
+| 2302998               | It is not allowed to access this domain. <br>适用版本：12+   |
+| 2302999               | Websocket other unknown error. <br>适用版本：10+             |
 
 
 **示例：**
@@ -115,7 +115,7 @@ ws.connect(url, (err: BusinessError, value: boolean) => {
 
 connect(url: string, options: WebSocketRequestOptions, callback: AsyncCallback\<boolean\>): void
 
-根据URL地址，建立一个WebSocket连接，使用callback异步回调。
+根据URL地址，建立一个WebSocket连接。使用callback异步回调。
 
 > **说明：**
 >
@@ -137,21 +137,21 @@ connect(url: string, options: WebSocketRequestOptions, callback: AsyncCallback\<
 | -------- | ------------------------ | ---- | ------------------------------------------------------- |
 | url      | string                   | 是   | 建立WebSocket连接的URL地址。                            |
 | options  | WebSocketRequestOptions  | 是   | 参考[WebSocketRequestOptions](#websocketrequestoptions)。 |
-| callback | AsyncCallback\<boolean\> | 是   | 回调函数。true:连接请求创建成功；false:连接请求创建失败。                                              |
+| callback | AsyncCallback\<boolean\> | 是   | 回调函数。返回true表示连接请求创建成功；返回false表示连接请求创建失败。                                              |
 
 **错误码：**
 
-以下错误码的详细介绍参见[webSocket错误码](errorcode-net-webSocket.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[webSocket错误码](errorcode-net-webSocket.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID              | 错误信息                                   |
 | --------------------- | ------------------------------------------ |
 | 401                   | Parameter error.                           |
 | 201                   | Permission denied.                         |
-| 2302001               | Websocket url error.                       |
-| 2302002               | Websocket certificate file does not exist. |
-| 2302003               | Websocket connection already exists.       |
-| 2302998               | It is not allowed to access this domain.   |
-| 2302999               | Internal error.             |
+| 2302001               | Websocket url error. <br>适用版本：12+                       |
+| 2302002               | Websocket certificate file does not exist. <br>适用版本：12+ |
+| 2302003               | Websocket connection already exists. <br>适用版本：12+       |
+| 2302998               | It is not allowed to access this domain. <br>适用版本：12+   |
+| 2302999               | Websocket other unknown error. <br>适用版本：10+             |
 
 **示例：**
 
@@ -226,21 +226,21 @@ connect(url: string, options?: WebSocketRequestOptions): Promise\<boolean\>
 
 | 类型               | 说明                              |
 | :----------------- | :-------------------------------- |
-| Promise\<boolean\> | 回调函数。true:连接请求创建成功；false:连接请求创建失败。 |
+| Promise\<boolean\> | Promise对象。返回true表示连接请求创建成功；返回false表示连接请求创建失败。 |
 
 **错误码：**
 
-以下错误码的详细介绍参见[webSocket错误码](errorcode-net-webSocket.md)和[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[webSocket错误码](errorcode-net-webSocket.md)和[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID              | 错误信息                                   |
 | --------------------- | ------------------------------------------ |
 | 401                   | Parameter error.                           |
 | 201                   | Permission denied.                         |
-| 2302001               | Websocket url error.                       |
-| 2302002               | Websocket certificate file does not exist. |
-| 2302003               | Websocket connection already exists.       |
-| 2302998               | It is not allowed to access this domain.   |
-| 2302999               | Internal error.             |
+| 2302001               | Websocket url error. <br>适用版本：12+                       |
+| 2302002               | Websocket certificate file does not exist. <br>适用版本：12+ |
+| 2302003               | Websocket connection already exists. <br>适用版本：12+       |
+| 2302998               | It is not allowed to access this domain. <br>适用版本：12+   |
+| 2302999               | Websocket other unknown error. <br>适用版本：10+             |
 
 **示例：**
 
@@ -261,7 +261,7 @@ promise.then((value: boolean) => {
 
 send(data: string | ArrayBuffer, callback: AsyncCallback\<boolean\>): void
 
-通过WebSocket连接发送数据，使用callback异步回调。
+通过WebSocket连接发送数据。使用callback异步回调。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -274,11 +274,11 @@ send(data: string | ArrayBuffer, callback: AsyncCallback\<boolean\>): void
 | 参数名   | 类型                     | 必填 | 说明         |
 | -------- | ------------------------ | ---- | ------------ |
 | data     | string \| ArrayBuffer | 是   | 发送的数据。<br>API 6及更早版本仅支持string类型。API 8起同时支持string和ArrayBuffer类型。最大支持发送5242864字节数据(即5 * 1024 * 1024 - 16)，超过该大小会返回401错误码。 |
-| callback | AsyncCallback\<boolean\> | 是   | 回调函数。true:发送请求创建成功；false:发送请求创建失败。   |
+| callback | AsyncCallback\<boolean\> | 是   | 回调函数。返回true表示发送请求创建成功；返回false表示发送请求创建失败。   |
 
 **错误码：**
 
-以下错误码的详细介绍参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息                 |
 | ------- | ----------------------- |
@@ -342,11 +342,11 @@ send(data: string | ArrayBuffer): Promise\<boolean\>
 
 | 类型               | 说明                              |
 | :----------------- | :-------------------------------- |
-| Promise\<boolean\> | 以Promise形式返回发送数据的结果。true:发送请求创建成功；false:发送请求创建失败。 |
+| Promise\<boolean\> | Promise对象。返回true表示发送请求创建成功；返回false表示发送请求创建失败。 |
 
 **错误码：**
 
-以下错误码的详细介绍参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息                 |
 | ------- | ----------------------- |
@@ -369,7 +369,7 @@ ws.connect(url, (err: BusinessError, value: boolean) => {
     if (!err) {
       console.info("connect success")
     } else {
-      console.error("connect fail. Code: ${err.code}, message: ${err.message}")
+      console.error(`connect fail. Code: ${err.code}, message: ${err.message}`)
     }
 });
 
@@ -392,7 +392,7 @@ ws.on('open', (err: BusinessError, value: Object) => {
 
 close(callback: AsyncCallback\<boolean\>): void
 
-关闭WebSocket连接，使用callback异步回调。
+关闭WebSocket连接。使用callback异步回调。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -404,11 +404,11 @@ close(callback: AsyncCallback\<boolean\>): void
 
 | 参数名   | 类型                     | 必填 | 说明       |
 | -------- | ------------------------ | ---- | ---------- |
-| callback | AsyncCallback\<boolean\> | 是   | 回调函数。true:关闭请求创建成功；false:关闭请求创建失败。 |
+| callback | AsyncCallback\<boolean\> | 是   | 回调函数。返回true表示关闭请求创建成功；返回false表示关闭请求创建失败。 |
 
 **错误码：**
 
-以下错误码的详细介绍参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息                 |
 | ------- | ----------------------- |
@@ -435,7 +435,7 @@ ws.close((err: BusinessError) => {
 
 close(options: WebSocketCloseOptions, callback: AsyncCallback\<boolean\>): void
 
-根据参数options，关闭WebSocket连接，使用callback异步回调。
+根据参数options，关闭WebSocket连接。使用callback异步回调。
 
 **需要权限**：ohos.permission.INTERNET
 
@@ -448,11 +448,11 @@ close(options: WebSocketCloseOptions, callback: AsyncCallback\<boolean\>): void
 | 参数名   | 类型                     | 必填 | 说明                                                  |
 | -------- | ------------------------ | ---- | ----------------------------------------------------- |
 | options  | WebSocketCloseOptions    | 是   | 参考[WebSocketCloseOptions](#websocketcloseoptions)。 |
-| callback | AsyncCallback\<boolean\> | 是   | 回调函数。true:关闭请求创建成功；false:关闭请求创建失败。                                            |
+| callback | AsyncCallback\<boolean\> | 是   | 回调函数。返回true表示关闭请求创建成功；返回false表示关闭请求创建失败。                                            |
 
 **错误码：**
 
-以下错误码的详细介绍参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息                 |
 | ------- | ----------------------- |
@@ -503,11 +503,11 @@ close(options?: WebSocketCloseOptions): Promise\<boolean\>
 
 | 类型               | 说明                              |
 | :----------------- | :-------------------------------- |
-| Promise\<boolean\> | 以Promise形式返回关闭连接的结果。true:关闭请求创建成功；false:关闭请求创建失败。 |
+| Promise\<boolean\> | Promise对象。返回true表示关闭请求创建成功；返回false表示关闭请求创建失败。 |
 
 **错误码：**
 
-以下错误码的详细介绍参见[通用错误码](../errorcode-universal.md)。
+以下错误码的详细介绍请参见[通用错误码](../errorcode-universal.md)。
 
 | 错误码ID | 错误信息                 |
 | ------- | ----------------------- |
@@ -537,7 +537,7 @@ promise.then((value: boolean) => {
 
 on(type: 'open', callback: AsyncCallback\<Object\>): void
 
-订阅WebSocket的打开事件，使用callback异步回调。该事件用于指示WebSocket是否连接成功。该接口需要在调用[connect](#connect)发起连接请求前调用。
+订阅WebSocket的打开事件。使用callback异步回调。该事件用于指示WebSocket是否连接成功。该接口需要在调用[connect()](#connect)发起连接请求前调用。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -570,7 +570,7 @@ ws.on('open', (err: BusinessError, value: Object) => {
 
 off(type: 'open', callback?: AsyncCallback\<Object\>): void
 
-取消订阅WebSocket的打开事件，使用callback异步回调。
+取消订阅WebSocket的打开事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -606,11 +606,88 @@ ws.on('open', callback1);
 ws.off('open', callback1);
 ```
 
+### on('openInfo')
+
+on(type: 'openInfo', callback: AsyncCallback\<WebSocketOpenInfo\>): void
+
+订阅WebSocket的打开信息事件。使用callback异步回调。该事件用于获取WebSocket连接成功后的详细信息。该接口需要在调用[connect()](#connect)发起连接请求前调用。
+
+**起始版本：** 26.0.0
+
+**系统能力：** SystemCapability.Communication.NetStack
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名   | 类型                    | 必填 | 说明                          |
+| -------- | ----------------------- | ---- | ----------------------------- |
+| type     | string                  | 是   | 订阅的事件类型。'openInfo'：WebSocket的打开信息事件。 |
+| callback | AsyncCallback\<[WebSocketOpenInfo](#websocketopeninfo)\> | 是   | 回调函数。返回WebSocket连接的详细信息。 |
+
+**示例：**
+
+```ts
+import { webSocket } from '@kit.NetworkKit';
+import { BusinessError, Callback } from '@kit.BasicServicesKit';
+
+let ws = webSocket.createWebSocket();
+ws.on('openInfo', (err: BusinessError, value: webSocket.WebSocketOpenInfo) => {
+  if (value?.protocol != undefined) {
+    console.info(`on openInfo exist protocol: status: ${value.status}, message: ${value.message}, protocol: ${value.protocol}`);
+  } else {
+    console.info(`on openInfo , status: ${value.status}, message: ${value.message}, protocol: ${value.protocol}`);
+  }
+});
+```
+
+### off('openInfo')
+
+off(type: 'openInfo', callback?: AsyncCallback\<WebSocketOpenInfo\>): void
+
+取消订阅WebSocket的打开信息事件。使用callback异步回调。
+
+> **说明：**
+>
+> 可以指定传入on中的callback取消一个订阅，也可以不指定callback清空所有订阅。
+
+**起始版本：** 26.0.0
+
+**系统能力：** SystemCapability.Communication.NetStack
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+**参数：**
+
+| 参数名   | 类型                    | 必填 | 说明                          |
+| -------- | ----------------------- | ---- | ----------------------------- |
+| type     | string                  | 是   | 取消订阅的事件类型。'openInfo'：WebSocket的打开信息事件。 |
+| callback | AsyncCallback\<[WebSocketOpenInfo](#websocketopeninfo)\> | 否   | 回调函数。 |
+
+**示例：**
+
+```ts
+import { webSocket } from '@kit.NetworkKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+let ws = webSocket.createWebSocket();
+let callback1 = (err: BusinessError, value: webSocket.WebSocketOpenInfo) => {
+  if (value?.protocol != undefined) {
+    console.info(`on openInfo exist protocol: status: ${value.status}, message: ${value.message}, protocol: ${value.protocol}`);
+  } else {
+    console.info(`on openInfo , status: ${value.status}, message: ${value.message}, protocol: ${value.protocol}`);
+  }
+}
+ws.on('openInfo', callback1);
+// 可以指定传入on中的callback取消一个订阅，也可以不指定callback清空所有订阅。
+ws.off('openInfo', callback1);
+```
+
 ### on('message')
 
 on(type: 'message', callback: AsyncCallback\<string | ArrayBuffer\>): void
 
-订阅WebSocket的接收服务器消息事件，使用callback异步回调。
+订阅WebSocket的接收服务器消息事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -643,7 +720,7 @@ ws.on('message', (err: BusinessError<void>, value: string | ArrayBuffer) => {
 
 off(type: 'message', callback?: AsyncCallback\<string | ArrayBuffer\>): void
 
-取消订阅WebSocket的接收服务器消息事件，使用callback异步回调。
+取消订阅WebSocket的接收服务器消息事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -674,7 +751,7 @@ ws.off('message');
 
 on(type: 'close', callback: AsyncCallback\<CloseResult\>): void
 
-订阅WebSocket的关闭事件，使用callback异步回调。
+订阅WebSocket的关闭事件。使用callback异步回调。
 
 **原子化服务API：** 从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -685,7 +762,7 @@ on(type: 'close', callback: AsyncCallback\<CloseResult\>): void
 | 参数名   | 类型                                            | 必填 | 说明                           |
 | -------- | ----------------------------------------------- | ---- | ------------------------------ |
 | type     | string                                          | 是   | 订阅的事件类型。'close'：WebSocket的关闭事件。 |
-| callback | AsyncCallback\<CloseResult\> | 是   | 回调函数。<br>close：close错误码，reason：错误码说明 |
+| callback | AsyncCallback\<[CloseResult](#closeresult10)\> | 是   | 回调函数。<br>close：close错误码，reason：错误码说明 |
 
 **示例：**
 
@@ -703,7 +780,7 @@ ws.on('close', (err: BusinessError, value: webSocket.CloseResult) => {
 
 off(type: 'close', callback?: AsyncCallback\<CloseResult\>): void
 
-取消订阅WebSocket的关闭事件，使用callback异步回调。
+取消订阅WebSocket的关闭事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -718,7 +795,7 @@ off(type: 'close', callback?: AsyncCallback\<CloseResult\>): void
 | 参数名   | 类型                                            | 必填 | 说明                           |
 | -------- | ----------------------------------------------- | ---- | ------------------------------ |
 | type     | string                                          | 是   | 取消订阅的事件类型。'close'：WebSocket的关闭事件。 |
-| callback | AsyncCallback\<CloseResult\> | 否   | 回调函数。<br>close：close错误码，reason：错误码说明 |
+| callback | AsyncCallback\<[CloseResult](#closeresult10)\> | 否   | 回调函数。<br>close：close错误码，reason：错误码说明 |
 
 **示例：**
 
@@ -733,7 +810,7 @@ ws.off('close');
 
 on(type: 'error', callback: ErrorCallback): void
 
-订阅WebSocket的Error事件，使用callback异步回调。
+订阅WebSocket的Error事件。使用callback异步回调。
 
 关于[error](#onerror)事件回调的错误码说明：WebSocket的本质是HTTP协议升级，若服务器同意升级，服务器会返回101。状态码表示协议从HTTP切换为WebSocket协议（触发open回调），而如果服务器拒绝了升级或出现其他异常，则返回200，表示服务器只是将请求当作普通的HTTP请求来处理。
 
@@ -746,7 +823,7 @@ on(type: 'error', callback: ErrorCallback): void
 | 参数名   | 类型          | 必填 | 说明                            |
 | -------- | ------------- | ---- | ------------------------------- |
 | type     | string        | 是   | 订阅的事件类型。'error'：WebSocket的Error事件。 |
-| callback | ErrorCallback | 是   | 回调函数。 |
+| callback | [ErrorCallback](../apis-basic-services-kit/js-apis-base.md#errorcallback) | 是   | 回调函数。 |
 
 **示例：**
 
@@ -764,7 +841,7 @@ ws.on('error', (err: BusinessError) => {
 
 off(type: 'error', callback?: ErrorCallback): void
 
-取消订阅WebSocket的Error事件，使用callback异步回调。
+取消订阅WebSocket的Error事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -779,7 +856,7 @@ off(type: 'error', callback?: ErrorCallback): void
 | 参数名   | 类型          | 必填 | 说明                            |
 | -------- | ------------- | ---- | ------------------------------- |
 | type     | string        | 是   | 取消订阅的事件类型。'error'：WebSocket的Error事件。 |
-| callback | ErrorCallback | 否   | 回调函数。                      |
+| callback | [ErrorCallback](../apis-basic-services-kit/js-apis-base.md#errorcallback) | 否   | 回调函数。                      |
 
 **示例：**
 
@@ -794,7 +871,7 @@ ws.off('error');
 
 on(type: 'dataEnd', callback: Callback\<void\>): void
 
-订阅WebSocket的数据接收结束事件，使用callback异步回调。
+订阅WebSocket的数据接收结束事件。使用callback异步回调。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -820,7 +897,7 @@ ws.on('dataEnd', () => {
 
 off(type: 'dataEnd', callback?: Callback\<void\>): void
 
-取消订阅WebSocket的数据接收结束事件，使用callback异步回调。
+取消订阅WebSocket的数据接收结束事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -848,7 +925,7 @@ ws.off('dataEnd');
 
 on(type: 'headerReceive', callback: Callback\<ResponseHeaders\>): void
 
-订阅HTTP Response Header事件，使用callback异步回调。
+订阅HTTP Response Header事件。使用callback异步回调。该回调在WebSocket握手过程中收到服务端返回的HTTP响应头时触发，早于open事件。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -857,7 +934,7 @@ on(type: 'headerReceive', callback: Callback\<ResponseHeaders\>): void
 | 参数名   |        类型       | 必填 |                说明                    |
 | -------- | ---------------- | ---- | -------------------------------------- |
 | type     | string           | 是   | 订阅的事件类型。'headerReceive'：WebSocket的headerReceive事件。|
-| callback | Callback\<ResponseHeaders\> | 是   | 回调函数，返回订阅事件。                             |
+| callback | Callback\<[ResponseHeaders](#responseheaders12)\> | 是   | 回调函数，返回订阅事件。在收到服务端返回的HTTP响应头时触发。                             |
 
 **示例：**
 
@@ -874,7 +951,7 @@ ws.on('headerReceive', (data) => {
 
 off(type: 'headerReceive', callback?: Callback\<ResponseHeaders\>): void
 
-取消订阅HTTP Response Header事件，使用callback异步回调。
+取消订阅HTTP Response Header事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -887,7 +964,7 @@ off(type: 'headerReceive', callback?: Callback\<ResponseHeaders\>): void
 | 参数名   |        类型       | 必填 |                说明                    |
 | -------- | ---------------- | ---- | -------------------------------------- |
 | type     | string           | 是   | 取消订阅的事件类型。'headerReceive'：WebSocket的headerReceive事件。|
-| callback | Callback\<ResponseHeaders\> | 否   | 回调函数，返回订阅事件。                           |
+| callback | Callback\<[ResponseHeaders](#responseheaders12)\> | 否   | 回调函数，返回订阅事件。                           |
 
 **示例：**
 
@@ -908,7 +985,7 @@ createWebSocketServer(): WebSocketServer
 >
 > 从API version 23开始支持全设备使用，之前仅支持TV设备使用。
 
-**系统能力**: SystemCapability.Communication.NetStack
+**系统能力**：SystemCapability.Communication.NetStack
 
 **返回值：**
 
@@ -924,7 +1001,7 @@ let ws: webSocket.WebSocketServer = webSocket.createWebSocketServer();
 
 ## WebSocketServer<sup>19+</sup>
 
-在调用WebSocketServer方法前，需要先通过[webSocket.createWebSocketServer](#websocketcreatewebsocketserver19)创建一个WebSocketServer。
+在调用WebSocketServer方法前，需要先通过[webSocket.createWebSocketServer()](#websocketcreatewebsocketserver19)创建一个WebSocketServer。
 
 ### start<sup>19+</sup>
 
@@ -936,9 +1013,9 @@ start(config: WebSocketServerConfig): Promise\<boolean\>
 >
 > 在多次调用该接口时，应避免监听同一端口。
 
-**需要权限**: ohos.permission.INTERNET
+**需要权限**：ohos.permission.INTERNET
 
-**系统能力**: SystemCapability.Communication.NetStack
+**系统能力**：SystemCapability.Communication.NetStack
 
 **参数：**
 
@@ -950,7 +1027,7 @@ start(config: WebSocketServerConfig): Promise\<boolean\>
 
 | 类型               | 说明                              |
 | :----------------- | :-------------------------------- |
-| Promise\<boolean\> | promise对象。返回true表示服务器启动成功；返回false表示服务启动失败。 |
+| Promise\<boolean\> | Promise对象。返回true表示服务器启动成功；返回false表示服务启动失败。 |
 
 **错误码：**
 
@@ -962,7 +1039,7 @@ start(config: WebSocketServerConfig): Promise\<boolean\>
 | 2302002   | Websocket certificate file does not exist. |
 | 2302004   | Can't listen on the given NIC.            |
 | 2302005   | Can't listen on the given Port.           |
-| 2302007   | Websocket port already occupied.           |
+| 2302007   | Websocket port already occupied. <br>适用版本：24+ |
 | 2302999   | Websocket other unknown error.             |
 
 **示例：**
@@ -1000,9 +1077,9 @@ send(data: string \| ArrayBuffer, connection: WebSocketConnection): Promise\<boo
 >
 > send接口必须在监听到connect事件后才可以调用。
 
-**需要权限**: ohos.permission.INTERNET
+**需要权限**：ohos.permission.INTERNET
 
-**系统能力**: SystemCapability.Communication.NetStack
+**系统能力**：SystemCapability.Communication.NetStack
 
 **参数：**
 
@@ -1015,7 +1092,7 @@ send(data: string \| ArrayBuffer, connection: WebSocketConnection): Promise\<boo
 
 | 类型               | 说明                              |
 | :----------------- | :-------------------------------- |
-| Promise\<boolean\> | promise对象。返回true表示发送请求创建成功；返回false表示发送请求创建失败。 |
+| Promise\<boolean\> | Promise对象。返回true表示发送请求创建成功；返回false表示发送请求创建失败。 |
 
 **错误码：**
 
@@ -1071,9 +1148,9 @@ listAllConnections(): WebSocketConnection[]
 
 获取与服务端连接的所有客户端信息。
 
-**需要权限**: ohos.permission.INTERNET
+**需要权限**：ohos.permission.INTERNET
 
-**系统能力**：SystemCapability.Communication.NetStack 
+**系统能力**：SystemCapability.Communication.NetStack
 
 >**说明：**
 >
@@ -1082,7 +1159,7 @@ listAllConnections(): WebSocketConnection[]
 **返回值：**
 | 类型                                        | 说明                         |
 | ------------------------------------------- | ---------------------------- |
-| [WebSocketConnection[]](#websocketconnection19) | 以字符串数组形式返回所有客户端的信息。|
+| [WebSocketConnection](#websocketconnection19)[] | 以字符串数组形式返回所有客户端的信息。|
 
 **错误码：**
 
@@ -1152,7 +1229,7 @@ close(connection: WebSocketConnection, options?: webSocket.WebSocketCloseOptions
 
 | 类型               | 说明                                                                       |
 | :----------------- | :------------------------------------------------------------------------- |
-| Promise\<boolean\> | promise对象。返回true表示关闭请求创建成功；返回false表示关闭请求创建失败。      |
+| Promise\<boolean\> | Promise对象。返回true表示关闭请求创建成功；返回false表示关闭请求创建失败。      |
 
 **错误码：**
 
@@ -1213,7 +1290,7 @@ stop(): Promise\<boolean\>
 
 | 类型               | 说明                                                                       |
 | :----------------- | :------------------------------------------------------------------------- |
-| Promise\<boolean\> | promise对象。返回true表示停止服务端service请求创建成功；返回false表示停止服务端service请求创建失败。 |
+| Promise\<boolean\> | Promise对象。返回true表示停止服务端service请求创建成功；返回false表示停止服务端service请求创建失败。 |
 
 **错误码：**
 
@@ -1260,7 +1337,7 @@ localServer.stop().then((success: boolean) => {
 
 on(type: 'connect', callback: Callback\<WebSocketConnection\>): void
 
-订阅WebSocketServer的连接事件（客户端与服务端建链成功），使用callback异步回调。
+订阅WebSocketServer的连接事件（客户端与服务端建链成功）。使用callback异步回调。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1287,7 +1364,7 @@ localServer.on('connect', (connection: webSocket.WebSocketConnection) => {
 
 off(type: 'connect', callback?: Callback\<WebSocketConnection\>): void
 
-取消订阅WebSocketServer的连接事件（客户端与服务端建链成功），使用callback异步回调。
+取消订阅WebSocketServer的连接事件（客户端与服务端建链成功）。使用callback异步回调。
 
 > **说明：**
 >
@@ -1316,7 +1393,7 @@ localServer.off('connect');
 
 on(type: 'messageReceive', callback: Callback\<WebSocketMessage\>): void
 
-订阅WebSocketServer的接收客户端消息的事件，使用callback异步回调。
+订阅WebSocketServer的接收客户端消息的事件。使用callback异步回调。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1343,7 +1420,7 @@ localServer.on('messageReceive', (message: webSocket.WebSocketMessage) => {
 
 off(type: 'messageReceive', callback?: Callback\<WebSocketMessage\>): void
 
-取消订阅WebSocketServer的接收到客户端消息事件，使用callback异步回调。
+取消订阅WebSocketServer的接收到客户端消息事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -1372,7 +1449,7 @@ localServer.off('messageReceive');
 
 on(type: 'close', callback: ClientConnectionCloseCallback): void
 
-订阅WebSocketServer的关闭事件，使用callback异步回调。
+订阅WebSocketServer的关闭事件。使用callback异步回调。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1399,7 +1476,7 @@ localServer.on('close', (clientConnection: webSocket.WebSocketConnection, closeR
 
 off(type: 'close', callback?: ClientConnectionCloseCallback): void
 
-取消订阅WebSocketServer的关闭事件，使用callback异步回调。
+取消订阅WebSocketServer的关闭事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -1428,7 +1505,7 @@ localServer.off('close');
 
 on(type: 'error', callback: ErrorCallback): void
 
-订阅WebSocketServer的Error事件，使用callback异步回调。
+订阅WebSocketServer的Error事件。使用callback异步回调。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1455,7 +1532,7 @@ wsServer.on('error', (err: BusinessError) => {
 
 off(type: 'error', callback?: ErrorCallback): void
 
-取消订阅WebSocketServer的Error事件，使用callback异步回调。
+取消订阅WebSocketServer的Error事件。使用callback异步回调。
 
 > **说明：**
 >
@@ -1492,11 +1569,13 @@ localServer.off('error');
 | caPath<sup>11+</sup> | string |  否  |  是  | 如果设置了此参数，系统将使用用户指定路径的CA证书，(开发者需保证该路径下CA证书的可访问性)，否则将使用系统预设CA证书，系统预设CA证书位置：/etc/ssl/certs/cacert.pem。证书路径为沙箱映射路径（开发者可通过UIAbilityContext提供的能力获取应用沙箱路径）。目前仅支持格式为pem的文本证书。 |
 | clientCert<sup>11+</sup> | [ClientCert](#clientcert11) |   否  |  是   | 支持传输客户端证书。 |
 | proxy<sup>12+</sup> | [ProxyConfiguration](#proxyconfiguration12) |  否  | 是 | 通信过程中的代理信息，默认使用系统网络代理。 |
-| protocol<sup>12+</sup> | string |  否  | 是 | 自定义Sec-WebSocket-Protocol字段，默认为""。              |
+| protocol<sup>12+</sup> | string |  否  | 是 | 自定义Sec-WebSocket-Protocol字段，默认为空字符串。              |
 | skipServerCertVerification<sup>20+</sup> | boolean | 否 | 是 | 是否跳过服务器证书验证。true表示跳过服务器证书验证，false表示不跳过服务器证书验证。默认为false。 |
 | pingInterval<sup>21+</sup> | number | 否 | 是 | 自定义[心跳检测](../../network/websocket-connection.md#场景介绍)时间，默认为30s。每pingInterval周期会发起心跳检测，设置为0则表示关闭心跳检测。最大值：30000s，最小值：0s。 |
 | pongTimeout<sup>21+</sup> | number | 否 | 是 | 自定义发起心跳检测后，超时断开时间，默认为30s。发起心跳检测后若pongTimeout时间未响应则断开连接。最大值：30000s，最小值：0s。pongTimeout须小于等于pingInterval。|
-| minSupportTlsProtocol<sup>26+</sup> | [TlsProtocol](#tlsprotocol26) | 否 | 是 | 自定义支持的最低TLS协议版本。例如：设置该参数为TLS_V_1_1，则客户端可支持TLS协议版本有TLS1.1、TLS1.2、TLS1.3。|
+| minSupportTlsProtocol | [TlsProtocol](#tlsprotocol) | 否 | 是 | 自定义支持的最低TLS协议版本。例如：设置该参数为TLS_V_1_1，则客户端可支持TLS协议版本有TLS1.1、TLS1.2、TLS1.3。<br/>**起始版本：** 26.0.0 <br/>**模型约束：** 此接口仅可在Stage模型下使用。|
+| supportOriginPort | boolean | 否 | 是 | Origin是WebSocket握手请求中的HTTP请求头字段，用于标识请求来源，服务端可据此进行来源校验。该参数用于控制Origin字段是否携带自定义端口号。默认值为false。设置为true时：<br/>- 调用[connect()](#connect)接口后，若其第一个参数url中指定的协议为ws，且显式指定的端口号不是80，则Origin字段中会携带对应的端口；其他情况不携带端口号。<br/>- 调用[connect()](#connect)接口后，若其第一个参数url中指定的协议为wss，且显式指定的端口号不是443，则Origin字段中会携带对应的端口号；其他情况不携带端口号。<br/>设置为false时，Origin字段不会携带端口号。<br/>**起始版本：** 26.0.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
+| serverName | string | 否 | 是 | WSS（通过TLS加密的WebSocket连接）建连场景下，TLS握手时的SNI（Server Name Indication）服务名称，仅支持域名，用于IP直连场景下显式指定SNI，供服务端选择相应的证书。<br/>- 设置后，TLS握手使用该参数作为SNI，握手请求Host头的主机名也使用该域名。Host头沿用原有端口规则。header中自定义的Host头将被删除，其他请求头保留。<br/>- 未设置时，SNI与Host头均使用[url](#connect-2)中的主机名（即域名或IP的部分，不含端口）。<br/>- 本参数在调用[WebSocket.connect()](#connect-2)时读取并生效。连接建立后修改该参数不影响当前连接。若要使修改生效，需关闭当前连接后重新调用WebSocket.connect()。<br/>- 仅对加密的WSS连接生效，明文WebSocket连接忽略该参数。<br/>- 取值非法（如IP地址、非法域名、超过127字节）时忽略该参数，按未设置处理。最大长度为127字节。默认值为undefined。<br/>**起始版本：** 26.1.0<br/>**模型约束：** 此接口仅可在Stage模型下使用。 |
 
 ## ClientCert<sup>11+</sup>
 
@@ -1534,7 +1613,7 @@ type ProxyConfiguration = 'system' | 'no-proxy' | HttpProxy
 | 名称 | 类型   | 只读 |可选| 说明                                                         |
 | ------ | ------ | ---- | -----|------------------------------------------------------- |
 | code   | number | 否   |是 |错误码，关闭WebSocket连接时的可选参数，可根据实际情况来填。传入值必须为正整数，取值范围为[1000,1015]。如果未指定错误码或传入值不在上述范围内，code将会被设置为默认值1000。 |
-| reason | string | 否   | 是|原因值，关闭WebSocket连接时的可选参数，可根据实际情况来填。如果未指定原因值，则原因值将会被设置为默认值"CLOSE_NORMAL"。 |
+| reason | string | 否   | 是|原因值，关闭WebSocket连接时的可选参数，可根据实际情况来填。如果未指定原因值，则原因值将会被设置为默认值`CLOSE_NORMAL`。 |
 
 ## CloseResult<sup>10+</sup>
 
@@ -1563,7 +1642,7 @@ type ResponseHeaders = { [k: string]: string | string[] | undefined; }
 
 ## close错误码说明
 
-发送给服务端的错误码必须为正整数，取值范围为[1000,1015],可以自行定义，如果未指定错误码或传入值不在上述范围内，错误码将会被设置为默认值1000。下面的列表仅供参考。
+发送给服务端的错误码必须为正整数，取值范围为[1000, 1015]，可以自行定义，如果未指定错误码或传入值不在上述范围内，错误码将会被设置为默认值1000。下面的列表仅供参考。
 
 **系统能力**：SystemCapability.Communication.NetStack
 
@@ -1595,7 +1674,7 @@ type HttpProxy = connection.HttpProxy
 
 | 名称 | 类型   | 只读 | 可选 | 说明                                                         |
 | ---------- | ------ | ---- | ---- | ----------------------------------------------------- |
-| serverIP   | string | 否   | 是   |  服务端监听特定ip地址，默认是"0.0.0.0"。 |
+| serverIP   | string | 否   | 是   |  服务端监听特定ip地址，默认是`0.0.0.0`。 |
 | serverPort | number | 否   | 否   | 服务端监听的端口号。                   |
 | serverCert | [ServerCert](#servercert19) | 否  | 是   | 指定服务端证书的信息，包括服务端证书文件路径和服务端证书的私钥文件路径。 |
 | protocol   | string | 否   | 是   | 自定义协议。 |
@@ -1649,11 +1728,15 @@ type ClientConnectionCloseCallback = (clientConnection: WebSocketConnection, clo
 | clientConnection | [WebSocketConnection](#websocketconnection19) | 是 | 客户端信息，包括客户端的ip地址和端口号port。             |
 | closeReason | [CloseResult](#closeresult10)  | 是 | 关闭WebSocket连接时，订阅close事件得到的关闭结果。 |
 
-## TlsProtocol<sup>26+</sup>
+## TlsProtocol
 
 TLS协议类型。
 
-**系统能力**：SystemCapability.Communication.NetStack
+**起始版本：** 26.0.0
+
+**系统能力：** SystemCapability.Communication.NetStack
+
+**模型约束：** 此接口仅可在Stage模型下使用。
 
 |            名称         | 值   | 说明        |
 | :----------------------- | :---- | :---------- |
@@ -1661,3 +1744,19 @@ TLS协议类型。
 | TLS_V_1_1  | 1    | TLS版本号1.1。 |
 | TLS_V_1_2 | 2    | TLS版本号1.2。 |
 | TLS_V_1_3 | 3    | TLS版本号1.3。 |
+
+## WebSocketOpenInfo
+
+WebSocket连接成功后的详细信息。
+
+**起始版本：** 26.0.0
+
+**系统能力：** SystemCapability.Communication.NetStack
+
+**模型约束：** 此接口仅可在Stage模型下使用。
+
+| 名称 | 类型   | 只读 | 可选 | 说明                                                         |
+| ------ | ------ | ---- | ---- | ------------------------------------------------------------ |
+| status | number | 否 | 否 | 服务器返回的状态码。例如：101表示建链成功并升级为websocket协议。 |
+| message | string | 否 | 否 | 服务器返回的状态信息。与status字段对应，例如：status=101时，该字段返回`Switching Protocols`。 |
+| protocol | string | 否 | 是 | 服务器返回的协商后的协议。 |

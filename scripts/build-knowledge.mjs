@@ -1,6 +1,6 @@
 // Maintainer tool: builds the Tier-1 bundled official knowledge layer.
 // Downloads VERBATIM excerpts (zh-CN) from the OpenHarmony documentation
-// project (gitee.com/openharmony/docs, licensed CC-BY-4.0) and writes them
+// project (gitcode.com/openharmony/docs, licensed CC-BY-4.0) and writes them
 // under knowledge/ together with an auditable index.
 //
 // Requires outbound network access. The DSH sandboxed pwsh shell blocks
@@ -19,8 +19,8 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO = 'openharmony/docs'
-const API = 'https://gitee.com/api/v5/repos/' + REPO
-const RAW = 'https://gitee.com/' + REPO + '/raw'
+const API = 'https://api.gitcode.com/api/v5/repos/' + REPO
+const RAW = 'https://raw.gitcode.com/' + REPO + '/raw'
 const BRANCH = 'master'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_DIR = join(ROOT, 'knowledge')
@@ -267,7 +267,7 @@ export async function main() {
   const index = {
     format: 1,
     name: 'dsh-hdc-bridge Tier-1 bundled official knowledge excerpts',
-    source: 'https://gitee.com/openharmony/docs',
+    source: 'https://gitcode.com/openharmony/docs',
     branch: BRANCH,
     sourceSha,
     language: 'zh-CN',
@@ -282,7 +282,7 @@ export async function main() {
   writeFileSync(join(OUT_DIR, 'meta.json'), JSON.stringify({
     name: 'openharmony/docs verbatim excerpts (Tier-1 bundled knowledge)',
     license: 'CC-BY-4.0',
-    source: 'https://gitee.com/openharmony/docs',
+    source: 'https://gitcode.com/openharmony/docs',
   }, null, 2) + '\n')
   console.log('[build-knowledge] wrote ' + entries.length + ' files, ' + totalBytes + ' bytes -> ' + OUT_DIR)
   return index

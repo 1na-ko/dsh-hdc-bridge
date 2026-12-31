@@ -1,4 +1,4 @@
-> **节选说明 / Excerpt note**：本文件为官方文档节选（CC-BY-4.0）：仅保留以下小节，未修改任何文字。原文：https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-core-file-kit/js-apis-file-fs.md
+> **节选说明 / Excerpt note**：本文件为官方文档节选（CC-BY-4.0）：仅保留以下小节，未修改任何文字。原文：https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-core-file-kit/js-apis-file-fs.md
 
 ## 导入模块
 
@@ -8,27 +8,13 @@ import { fileIo } from '@kit.CoreFileKit';
 
 ## 使用说明
 
-使用该功能模块对文件/目录进行操作前，需要先获取其应用沙箱路径，获取方式及其接口用法请参考：
-
-  ```ts
-  import { UIAbility } from '@kit.AbilityKit';
-  import { window } from '@kit.ArkUI';
-
-  export default class EntryAbility extends UIAbility {
-    onWindowStageCreate(windowStage: window.WindowStage) {
-      let context = this.context;
-      let pathDir = context.filesDir;
-    }
-  }
-  ```
-
-获取沙箱路径的方式及其接口用法也可参考：[应用上下文Context-获取应用文件路径](../../application-models/application-context-stage.md#获取应用文件路径)。<br/>将指向资源的字符串称为URI。对于只支持沙箱路径作为入参的接口，可以使用构造fileUri对象并获取其沙箱路径的属性的方式将URI转换为沙箱路径，然后使用文件接口。URI定义解及其转换方式请参考：[文件URI](../../../application-dev/reference/apis-core-file-kit/js-apis-file-fileuri.md)。
+使用该功能模块对文件/目录进行操作前，需要先获取其应用沙箱路径pathDir，获取沙箱路径的方式及其接口用法可参考：[应用上下文Context-获取应用文件路径](../../application-models/application-context-stage.md#获取应用文件路径)。<br/>指向资源的字符串称为URI。对于只支持沙箱路径作为入参的接口，可以使用构造fileUri对象并获取其沙箱路径的属性的方式将URI转换为沙箱路径，然后使用文件接口。URI定义及其转换方式请参考：[文件URI](../../../application-dev/reference/apis-core-file-kit/js-apis-file-fileuri.md)。
 
 ## fileIo.stat
 
 stat(file: string | number): Promise&lt;Stat&gt;
 
-获取文件或目录详细属性信息，使用promise异步回调。
+获取文件或目录详细属性信息，返回包含文件大小、权限模式、访问时间、修改时间等属性的Stat对象。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -36,15 +22,15 @@ stat(file: string | number): Promise&lt;Stat&gt;
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                       |
-| ------ | ------ | ---- | -------------------------- |
-| file   | string \| number | 是   | 文件或目录的应用沙箱路径path、URI或已打开的文件描述符fd。<br>**说明**：从API version 22开始，支持传入URI。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | string \| number | 是 | 文件或目录的应用沙箱路径path、URI或已打开的文件描述符fd。<br>**说明**：从API version 22开始，支持传入URI。 |
 
 **返回值：**
 
-  | 类型                           | 说明         |
-  | ---------------------------- | ---------- |
-  | Promise&lt;[Stat](#stat)&gt; | Promise对象。返回文件或目录的具体信息。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;[Stat](#stat)&gt; | Promise对象，返回文件或目录的具体信息。 |
 
 **错误码：**
 
@@ -67,7 +53,7 @@ stat(file: string | number): Promise&lt;Stat&gt;
 
 stat(file: string | number, callback: AsyncCallback&lt;Stat&gt;): void
 
-获取文件或目录的详细属性信息，使用callback异步回调。
+获取文件或目录的详细属性信息，返回包含文件大小、权限模式、访问时间、修改时间等属性的Stat对象。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -75,10 +61,10 @@ stat(file: string | number, callback: AsyncCallback&lt;Stat&gt;): void
 
 **参数：**
 
-| 参数名   | 类型                               | 必填 | 说明                           |
-| -------- | ---------------------------------- | ---- | ------------------------------ |
-| file     | string \| number                   | 是   | 文件或目录的应用沙箱路径path、URI或已打开的文件描述符fd。<br>**说明**：从API version 22开始，支持传入URI。 |
-| callback | AsyncCallback&lt;[Stat](#stat)&gt; | 是   | 异步获取文件或目录的信息之后的回调。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | string \| number | 是 | 文件或目录的应用沙箱路径path、URI或已打开的文件描述符fd。<br>**说明**：从API version 22开始，支持传入URI。 |
+| callback | AsyncCallback&lt;[Stat](#stat)&gt; | 是 | 异步获取文件或目录的信息之后的回调。 |
 
 **错误码：**
 
@@ -102,7 +88,7 @@ stat(file: string | number, callback: AsyncCallback&lt;Stat&gt;): void
 
 statSync(file: string | number): Stat
 
-以同步方法获取文件或目录详细属性信息。
+以同步方法获取文件或目录详细属性信息，返回包含文件大小、权限模式、访问时间、修改时间等属性的Stat对象。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -110,15 +96,15 @@ statSync(file: string | number): Stat
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                       |
-| ------ | ------ | ---- | -------------------------- |
-| file   | string \| number | 是   | 文件或目录的应用沙箱路径path、URI或已打开的文件描述符fd。<br>**说明**：从API version 22开始，支持传入URI。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | string \| number | 是 | 文件或目录的应用沙箱路径path、URI或已打开的文件描述符fd。<br>**说明**：从API version 22开始，支持传入URI。 |
 
 **返回值：**
 
-  | 类型            | 说明         |
-  | ------------- | ---------- |
-  | [Stat](#stat) | 表示文件或目录的具体信息。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| [Stat](#stat) | 表示文件或目录的具体信息。 |
 
 **错误码：**
 
@@ -135,7 +121,7 @@ statSync(file: string | number): Stat
 
 access(path: string, mode?: AccessModeType): Promise&lt;boolean&gt;
 
-检查文件或目录是否存在，或校验操作权限，使用promise异步回调。<br>校验读、写或读写权限不通过会抛出13900012（Permission denied）错误码。
+检查文件或目录是否存在，或校验操作权限。使用Promise异步回调。<br>校验读、写或读写权限不通过会抛出13900012（Permission denied）错误码。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -143,16 +129,16 @@ access(path: string, mode?: AccessModeType): Promise&lt;boolean&gt;
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path   | string | 是   | 文件或目录应用沙箱路径。                                   |
-| mode<sup>12+</sup>   | [AccessModeType](#accessmodetype12) | 否   | 文件或目录校验的权限。不填该参数则默认校验文件是否存在。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件或目录的应用沙箱路径。 |
+| mode<sup>12+</sup> | [AccessModeType](#accessmodetype12) | 否 | 文件或目录校验的权限。不填该参数则默认校验文件是否存在。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;boolean&gt; | Promise对象。返回布尔值。返回true，表示文件存在；返回false，表示文件不存在。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;boolean&gt; | Promise对象。返回true表示文件或目录存在；返回false表示文件或目录不存在。 |
 
 **错误码：**
 
@@ -180,23 +166,23 @@ access(path: string, mode?: AccessModeType): Promise&lt;boolean&gt;
 
 access(path: string, mode: AccessModeType, flag: AccessFlagType): Promise&lt;boolean&gt;
 
-检查文件或目录是否在本地，或校验操作权限，使用promise异步回调。<br>校验读、写或读写权限不通过会抛出13900012（Permission denied）错误码。
+检查文件或目录是否在本地，或校验操作权限。使用Promise异步回调。<br>校验读、写或读写权限不通过会抛出13900012（Permission denied）错误码。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path | string | 是   | 文件或目录应用沙箱路径。                                   |
-| mode | [AccessModeType](#accessmodetype12) | 是   | 文件或目录校验的权限。|
-| flag | [AccessFlagType](#accessflagtype12) | 是| 文件或目录校验的位置。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件或目录的应用沙箱路径。 |
+| mode | [AccessModeType](#accessmodetype12) | 是 | 文件或目录校验的权限。 |
+| flag | [AccessFlagType](#accessflagtype12) | 是 | 文件或目录校验的位置。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;boolean&gt; | Promise对象。返回布尔值。返回true，表示文件或目录在本地且校验权限存在；返回false，表示文件或目录不存在或者文件或目录在云端或其他分布式设备上。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;boolean&gt; | Promise对象。返回true表示文件或目录在本地且校验权限存在；返回false表示文件或目录不存在或者文件或目录在云端或其他分布式设备上。 |
 
 **错误码：**
 
@@ -223,7 +209,7 @@ access(path: string, mode: AccessModeType, flag: AccessFlagType): Promise&lt;boo
 
 access(path: string, callback: AsyncCallback&lt;boolean&gt;): void
 
-检查文件或目录是否存在，使用callback异步回调。
+检查文件或目录是否存在。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -231,10 +217,10 @@ access(path: string, callback: AsyncCallback&lt;boolean&gt;): void
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                                                         |
-| -------- | ------------------------- | ---- | ------------------------------------------------------------ |
-| path     | string                    | 是   | 文件或目录应用沙箱路径。                                   |
-| callback | AsyncCallback&lt;boolean&gt; | 是   | 异步检查文件或目录是否存在的回调。如果存在，回调返回true；否则返回false。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件或目录的应用沙箱路径。 |
+| callback | AsyncCallback&lt;boolean&gt; | 是 | 异步检查文件或目录是否存在的回调。如果存在，回调返回true；否则返回false。 |
 
 **错误码：**
 
@@ -272,16 +258,16 @@ accessSync(path: string, mode?: AccessModeType): boolean
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path   | string | 是   | 文件或目录应用沙箱路径。                                   |
-| mode<sup>12+</sup>   | [AccessModeType](#accessmodetype12) | 否   | 文件或目录校验的权限。不填该参数则默认校验文件或目录是否存在。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件或目录的应用沙箱路径。 |
+| mode<sup>12+</sup> | [AccessModeType](#accessmodetype12) | 否 | 文件或目录校验的权限。不填该参数则默认校验文件或目录是否存在。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | boolean | 返回true，表示文件存在；返回false，表示文件不存在。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| boolean | 返回true，表示文件或目录存在；返回false，表示文件或目录不存在。 |
 
 **错误码：**
 
@@ -300,7 +286,7 @@ accessSync(path: string, mode?: AccessModeType): boolean
     } else {
       console.info(`Succeeded in checking file, file does not exist.`);
     }
-  } catch(error) {
+  } catch (error) {
     let err: BusinessError = error as BusinessError;
     console.error(`Failed to accessSync. Code: ${err.code}, message: ${err.message}`);
   }
@@ -316,17 +302,17 @@ accessSync(path: string, mode: AccessModeType, flag: AccessFlagType): boolean
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path  | string | 是   | 文件应用沙箱路径。                                   |
-| mode | [AccessModeType](#accessmodetype12) | 是   | 文件或目录校验的权限。|
-| flag | [AccessFlagType](#accessflagtype12) | 是   | 文件或目录校验的位置。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件或目录的应用沙箱路径。 |
+| mode | [AccessModeType](#accessmodetype12) | 是 | 文件或目录校验的权限。 |
+| flag | [AccessFlagType](#accessflagtype12) | 是 | 文件或目录校验的位置。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | boolean | 返回true，表示文件在本地且校验权限存在；返回false，表示文件不存在或者文件在云端或其他分布式设备上。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| boolean | 返回true，表示文件或目录在本地且校验权限存在；返回false，表示文件或目录不存在或者文件或目录在云端或其他分布式设备上。 |
 
 **错误码：**
 
@@ -345,7 +331,7 @@ accessSync(path: string, mode: AccessModeType, flag: AccessFlagType): boolean
     } else {
       console.info(`Succeeded in checking file, file does not exist.`);
     }
-  } catch(error) {
+  } catch (error) {
     let err: BusinessError = error as BusinessError;
     console.error(`Failed to accessSync. Code: ${err.code}, message: ${err.message}`);
   }
@@ -355,7 +341,7 @@ accessSync(path: string, mode: AccessModeType, flag: AccessFlagType): boolean
 
 close(file: number | File): Promise&lt;void&gt;
 
-关闭文件或目录，使用promise异步回调。
+关闭文件或目录，关闭后文件描述符fd失效，不可再用于读写等操作。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -363,15 +349,15 @@ close(file: number | File): Promise&lt;void&gt;
 
 **参数：**
 
-  | 参数名  | 类型     | 必填   | 说明           |
-  | ---- | ------ | ---- | ------------ |
-  | file   | number \| [File](#file) | 是    | 已打开的File对象或已打开的文件描述符fd。关闭后file对象或文件描述符fd不再具备实际意义，不可再用于进行读写等操作。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | number \| [File](#file) | 是 | 已打开的File对象或已打开的文件描述符fd。关闭后File对象或文件描述符fd不可再用于读写等操作，继续使用可能导致错误或操作失败。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -395,7 +381,7 @@ close(file: number | File): Promise&lt;void&gt;
 
 close(file: number | File, callback: AsyncCallback&lt;void&gt;): void
 
-关闭文件或目录，使用callback异步回调。
+关闭文件或目录，关闭后文件描述符fd失效，不可再用于读写等操作。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -403,10 +389,10 @@ close(file: number | File, callback: AsyncCallback&lt;void&gt;): void
 
 **参数：**
 
-  | 参数名      | 类型                        | 必填   | 说明           |
-  | -------- | ------------------------- | ---- | ------------ |
-  | file       | number \| [File](#file)        | 是    | 已打开的File对象或已打开的文件描述符fd。关闭后file对象或文件描述符fd不再具备实际意义，不可再用于进行读写等操作。 |
-  | callback | AsyncCallback&lt;void&gt; | 是    | 异步关闭文件或目录之后的回调。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | number \| [File](#file) | 是 | 已打开的File对象或已打开的文件描述符fd。关闭后File对象或文件描述符fd不可再用于读写等操作，继续使用可能导致错误或操作失败。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当异步关闭文件或目录成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -432,7 +418,7 @@ close(file: number | File, callback: AsyncCallback&lt;void&gt;): void
 
 closeSync(file: number | File): void
 
-以同步方法关闭文件或目录。
+以同步方法关闭文件或目录，关闭后文件描述符fd失效，不可再用于读写等操作。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -440,9 +426,9 @@ closeSync(file: number | File): void
 
 **参数：**
 
-  | 参数名  | 类型     | 必填   | 说明           |
-  | ---- | ------ | ---- | ------------ |
-  | file   | number \| [File](#file) | 是    | 已打开的File对象或已打开的文件描述符fd。关闭后file对象或文件描述符fd不再具备实际意义，不可再用于进行读写等操作。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | number \| [File](#file) | 是 | 已打开的File对象或已打开的文件描述符fd。关闭后File对象或文件描述符fd不可再用于读写等操作，继续使用可能导致错误或操作失败。 |
 
 **错误码：**
 
@@ -460,7 +446,7 @@ closeSync(file: number | File): void
 
 copy(srcUri: string, destUri: string, options?: CopyOptions): Promise\<void>
 
-拷贝文件或目录，使用promise异步回调。
+拷贝文件或目录。使用Promise异步回调。
 
 支持跨设备拷贝。强制覆盖拷贝。入参支持文件或目录URI。<br/>
 跨端拷贝时，最多同时存在10个拷贝任务；单次拷贝的文件数量不得超过500个。
@@ -469,17 +455,17 @@ copy(srcUri: string, destUri: string, options?: CopyOptions): Promise\<void>
 
 **参数：**
 
-  | 参数名  | 类型                         | 必填   | 说明                                       |
-  | ---- | -------------------------- | ---- | ---------------------------------------- |
-  | srcUri  | string | 是    | 待复制文件或目录的URI。                      |
-  | destUri | string | 是    | 目标文件或目录的URI。                          |
-  | options | [CopyOptions](#copyoptions11)| 否| options中提供拷贝进度回调。不填该参数则无拷贝进度回调。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| srcUri | string | 是 | 待复制文件或目录的URI。 |
+| destUri | string | 是 | 目标文件或目录的URI。 |
+| options | [CopyOptions](#copyoptions11)| 否| options中提供拷贝进度回调。不填该参数则无拷贝进度回调。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise\<void> | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise\<void> | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -498,7 +484,7 @@ let srcDirUriLocal: string = fileUri.getUriFromPath(srcDirPathLocal);
 let dstDirUriLocal: string = fileUri.getUriFromPath(dstDirPathLocal);
 
 let progressListener: fileIo.ProgressListener = (progress: fileIo.Progress) => {
-  console.info(`progressSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
+  console.info(`processedSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
 };
 let copyOption: fileIo.CopyOptions = {
   "progressListener" : progressListener
@@ -509,7 +495,7 @@ try {
   }).catch((err: BusinessError)=>{
     console.error(`Failed to copy. Code: ${err.code}, message: ${err.message}`);
   })
-} catch(err) {
+} catch (err) {
   console.error(`Failed to copy.Code: ${err.code}, message: ${err.message}`);
 }
 ```
@@ -518,7 +504,7 @@ try {
 
 copy(srcUri: string, destUri: string, callback: AsyncCallback\<void>): void
 
-拷贝文件或者目录，使用callback异步回调。
+拷贝文件或者目录。使用callback异步回调。
 
 支持跨设备拷贝。强制覆盖拷贝。入参支持文件或目录URI。<br/>
 跨端拷贝时，最多同时存在10个拷贝任务；单次拷贝的文件数量不得超过500个。
@@ -527,11 +513,11 @@ copy(srcUri: string, destUri: string, callback: AsyncCallback\<void>): void
 
 **参数：**
 
-  | 参数名  | 类型    | 必填   | 说明          |
-  | ---- | ------------------ | ---- | ----------------------------|
-  | srcUri  | string | 是    | 待复制文件或目录的URI。                      |
-  | destUri | string | 是    | 目标文件或目录的URI。                          |
-  | callback | AsyncCallback\<void>| 是| 异步拷贝之后的回调。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| srcUri | string | 是 | 待复制文件或目录的URI。 |
+| destUri | string | 是 | 目标文件或目录的URI。 |
+| callback | AsyncCallback\<void>| 是 | 回调函数。当拷贝成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -557,7 +543,7 @@ try {
     }
     console.info("Succeeded in copying.");
   })
-} catch(err) {
+} catch (err) {
   console.error(`Failed to copy. Code: ${err.code}, message: ${err.message}`);
 }
 ```
@@ -566,7 +552,7 @@ try {
 
 copy(srcUri: string, destUri: string, options: CopyOptions, callback: AsyncCallback\<void>): void
 
-拷贝文件或者目录，使用callback异步回调。
+拷贝文件或者目录。使用callback异步回调。
 
 支持跨设备拷贝。强制覆盖拷贝。入参支持文件或目录URI。<br/>
 跨端拷贝时，最多同时存在10个拷贝任务；单次拷贝的文件数量不得超过500个。
@@ -575,12 +561,12 @@ copy(srcUri: string, destUri: string, options: CopyOptions, callback: AsyncCallb
 
 **参数：**
 
-  | 参数名  | 类型                         | 必填   | 说明                                       |
-  | ---- | -------------------------- | ---- | ---------------------------------------- |
-  | srcUri  | string | 是    | 待复制文件或目录的URI。                      |
-  | destUri | string | 是    | 目标文件或目录的URI。                          |
-  | options | [CopyOptions](#copyoptions11) |是| 拷贝进度回调。                          |
-  | callback | AsyncCallback\<void>| 是| 异步拷贝之后的回调。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| srcUri | string | 是 | 待复制文件或目录的URI。 |
+| destUri | string | 是 | 目标文件或目录的URI。 |
+| options | [CopyOptions](#copyoptions11) |是 | 拷贝进度回调。 |
+| callback | AsyncCallback\<void>| 是 | 回调函数。当拷贝成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -600,7 +586,7 @@ let dstDirUriLocal: string = fileUri.getUriFromPath(dstDirPathLocal);
 
 try {
   let progressListener: fileIo.ProgressListener = (progress: fileIo.Progress) => {
-    console.info(`progressSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
+    console.info(`processedSize: ${progress.processedSize}, totalSize: ${progress.totalSize}`);
   };
   let copyOption: fileIo.CopyOptions = {
     "progressListener" : progressListener
@@ -612,7 +598,7 @@ try {
     }
     console.info("Succeeded in copying.");
   })
-} catch(err) {
+} catch (err) {
   console.error(`Failed to copy. Code: ${err.code}, message: ${err.message}`);
 }
 ```
@@ -621,7 +607,7 @@ try {
 
 copyFile(src: string | number, dest: string | number, mode?: number): Promise&lt;void&gt;
 
-复制文件，使用promise异步回调。
+复制文件。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -629,17 +615,17 @@ copyFile(src: string | number, dest: string | number, mode?: number): Promise&lt
 
 **参数：**
 
-  | 参数名  | 类型                         | 必填   | 说明                                       |
-  | ---- | -------------------------- | ---- | ---------------------------------------- |
-  | src  | string \| number | 是    | 待复制文件的路径或待复制文件的文件描述符。                      |
-  | dest | string \| number | 是    | 目标文件路径或目标文件的文件描述符。                          |
-  | mode | number                     | 否    | mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁切掉。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string \| number | 是 | 待复制文件的路径或待复制文件的文件描述符。 |
+| dest | string \| number | 是 | 目标文件路径或目标文件的文件描述符。 |
+| mode | number | 否 | mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -663,7 +649,7 @@ copyFile(src: string | number, dest: string | number, mode?: number): Promise&lt
 
 copyFile(src: string | number, dest: string | number, mode: number, callback: AsyncCallback&lt;void&gt;): void
 
-复制文件，可设置覆盖文件的方式，使用callback异步回调。
+复制文件，可设置覆盖文件的方式。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -671,12 +657,12 @@ copyFile(src: string | number, dest: string | number, mode: number, callback: As
 
 **参数：**
 
-  | 参数名      | 类型                         | 必填   | 说明                                       |
-  | -------- | -------------------------- | ---- | ---------------------------------------- |
-  | src      | string \| number | 是    | 待复制文件的路径或待复制文件的文件描述符。                      |
-  | dest     | string \| number | 是    | 目标文件路径或目标文件的文件描述符。                          |
-  | mode     | number                     | 是    | mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁切掉。 |
-  | callback | AsyncCallback&lt;void&gt;  | 是    | 异步复制文件之后的回调。                             |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string \| number | 是 | 待复制文件的路径或待复制文件的文件描述符。 |
+| dest | string \| number | 是 | 目标文件路径或目标文件的文件描述符。 |
+| mode | number | 是 | mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当复制文件成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -702,7 +688,7 @@ copyFile(src: string | number, dest: string | number, mode: number, callback: As
 
 copyFile(src: string | number, dest: string | number, callback: AsyncCallback&lt;void&gt;): void
 
-复制文件，覆盖方式为完全覆盖目标文件，未覆盖部分将被裁切。使用callback异步回调。
+复制文件，覆盖方式为完全覆盖目标文件，未覆盖部分将被裁剪。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -710,11 +696,11 @@ copyFile(src: string | number, dest: string | number, callback: AsyncCallback&lt
 
 **参数：**
 
-  | 参数名      | 类型                         | 必填   | 说明                                       |
-  | -------- | -------------------------- | ---- | ---------------------------------------- |
-  | src      | string \| number | 是    | 待复制文件的路径或待复制文件的文件描述符。                      |
-  | dest     | string \| number | 是    | 目标文件路径或目标文件的文件描述符。                          |
-  | callback | AsyncCallback&lt;void&gt;  | 是    | 异步复制文件之后的回调。                             |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string \| number | 是 | 待复制文件的路径或待复制文件的文件描述符。 |
+| dest | string \| number | 是 | 目标文件路径或目标文件的文件描述符。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当复制文件成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -749,11 +735,11 @@ copyFileSync(src: string | number, dest: string | number, mode?: number): void
 
 **参数：**
 
-  | 参数名  | 类型                         | 必填   | 说明                                       |
-  | ---- | -------------------------- | ---- | ---------------------------------------- |
-  | src  | string \| number | 是    | 待复制文件的路径或待复制文件的文件描述符。                      |
-  | dest | string \| number | 是    | 目标文件路径或目标文件的文件描述符。                          |
-  | mode | number                     | 否    | mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁切掉。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string \| number | 是 | 待复制文件的路径或待复制文件的文件描述符。 |
+| dest | string \| number | 是 | 目标文件路径或目标文件的文件描述符。 |
+| mode | number | 否 | mode提供覆盖文件的选项，当前仅支持0，且默认为0。<br/>0：完全覆盖目标文件，未覆盖部分将被裁剪掉。 |
 
 **错误码：**
 
@@ -771,23 +757,23 @@ copyFileSync(src: string | number, dest: string | number, mode?: number): void
 
 copyDir(src: string, dest: string, mode?: number): Promise\<void>
 
-复制源目录至目标路径下，使用promise异步回调。
+复制源目录及其内容至目标路径下，可设置冲突处理模式。使用Promise异步回调。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | src | string | 是    | 源目录的应用沙箱路径。 |
-  | dest | string | 是    | 目标目录的应用沙箱路径。 |
-  | mode | number | 否    | 复制模式，默认值为0。<br/>-&nbsp; mode为0，文件级别抛异常。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则抛出异常。源目录下未冲突的文件全部移动至目标目录下，目标目录下未冲突文件将继续保留，且冲突文件信息将在抛出异常的data属性中以Array\<[ConflictFiles](#conflictfiles10)>形式提供。<br/>-&nbsp; mode为1，文件级别强制覆盖。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则强制覆盖冲突目录下所有同名文件，未冲突文件将继续保留。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源目录的应用沙箱路径。 |
+| dest | string | 是 | 目标目录的应用沙箱路径。 |
+| mode | number | 否 | 复制模式，默认值为0。<br/>-&nbsp; mode为0，文件级别抛异常。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则抛出异常。源目录下未冲突的文件全部拷贝至目标目录下，目标目录下未冲突文件将继续保留，且冲突文件信息将在抛出异常的data属性中以Array\<[ConflictFiles](#conflictfiles10)>形式提供。<br/>-&nbsp; mode为1，文件级别强制覆盖。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则强制覆盖冲突目录下所有同名文件，未冲突文件将继续保留。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -810,20 +796,58 @@ copyDir(src: string, dest: string, mode?: number): Promise\<void>
 
 ## fileIo.copyDir<sup>10+</sup>
 
-copyDir(src: string, dest: string, mode: number, callback: AsyncCallback\<void, Array\<ConflictFiles>>): void
+copyDir(src: string, dest: string, mode: number, callback: AsyncCallback\<void>): void
 
-复制源目录至目标路径下，可设置复制模式。使用callback异步回调。
+复制源目录及其内容至目标路径下，可设置冲突处理模式。使用callback异步回调。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | src | string | 是    | 源目录的应用沙箱路径。 |
-  | dest | string | 是    | 目标目录的应用沙箱路径。 |
-  | mode | number | 是    | 复制模式，默认值为0。<br/>-&nbsp; mode为0，文件级别抛异常。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则抛出异常。源目录下未冲突的文件全部移动至目标目录下，目标目录下未冲突文件将继续保留，且冲突文件信息将在抛出异常的data属性中以Array\<[ConflictFiles](#conflictfiles10)>形式提供。<br/>-&nbsp; mode为1，文件级别强制覆盖。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则强制覆盖冲突目录下所有同名文件，未冲突文件将继续保留。|
-  | callback | AsyncCallback&lt;void, Array&lt;[ConflictFiles](#conflictfiles10)&gt;&gt; | 是    | 异步复制目录之后的回调。              |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源目录的应用沙箱路径。 |
+| dest | string | 是 | 目标目录的应用沙箱路径。 |
+| mode | number | 是 | 复制模式。<br/>-&nbsp; mode为0，文件级别抛异常。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则抛出异常。源目录下未冲突的文件全部拷贝至目标目录下，目标目录下未冲突文件将继续保留。<br/>-&nbsp; mode为1，文件级别强制覆盖。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则强制覆盖冲突目录下所有同名文件，未冲突文件将继续保留。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当复制目录成功，err为undefined，否则为错误对象。 |
+
+**错误码：**
+
+接口抛出错误码的详细介绍请参见[基础文件IO错误码](errorcode-filemanagement.md#基础文件io错误码)。
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// copy directory from srcPath to destPath
+let srcPath = pathDir + "/srcDir/";
+let destPath = pathDir + "/destDir/";
+fileIo.copyDir(srcPath, destPath, 0, (err: BusinessError) => {
+  if (err) {
+    console.error(`Failed to copy directory. Code: ${err.code}, message: ${err.message}`);
+  } else {
+    console.info(`Succeeded in copying directory.`);
+  }
+});
+```
+
+## fileIo.copyDir<sup>10+</sup>
+
+copyDir(src: string, dest: string, mode: number, callback: AsyncCallback\<void, Array\<ConflictFiles>>): void
+
+复制源目录及其内容至目标路径下，可设置冲突处理模式。使用callback异步回调。
+
+**系统能力**：SystemCapability.FileManagement.File.FileIO
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源目录的应用沙箱路径。 |
+| dest | string | 是 | 目标目录的应用沙箱路径。 |
+| mode | number | 是 | 复制模式。<br/>-&nbsp; mode为0，文件级别抛异常。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则抛出异常。源目录下未冲突的文件全部拷贝至目标目录下，目标目录下未冲突文件将继续保留，且冲突文件信息将在抛出异常的data属性中以Array\<[ConflictFiles](#conflictfiles10)>形式提供。<br/>-&nbsp; mode为1，文件级别强制覆盖。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则强制覆盖冲突目录下所有同名文件，未冲突文件将继续保留。 |
+| callback | AsyncCallback&lt;void, Array&lt;[ConflictFiles](#conflictfiles10)&gt;&gt; | 是 | 回调函数。当复制目录成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -853,21 +877,60 @@ copyDir(src: string, dest: string, mode: number, callback: AsyncCallback\<void, 
 
 ## fileIo.copyDir<sup>10+</sup>
 
-copyDir(src: string, dest: string, callback: AsyncCallback\<void, Array\<ConflictFiles>>): void
+copyDir(src: string, dest: string, callback: AsyncCallback\<void>): void
 
-复制源目录至目标路径下，使用callback异步回调。
+复制源目录及其内容至目标路径下。使用callback异步回调。
 
-如果目标目录下有与源目录名冲突的目录，且冲突目录下有同名文件，则抛出异常。源目录下未冲突的文件全部移动至目标目录下，目标目录下未冲突文件将继续保留，且冲突文件信息将在抛出异常的data属性中以Array\<[ConflictFiles](#conflictfiles10)>形式提供。
+如果目标目录下有与源目录名冲突的目录，且冲突目录下有同名文件，则抛出异常。源目录下未冲突的文件全部拷贝至目标目录下，目标目录下未冲突文件将继续保留。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | src | string | 是    | 源目录的应用沙箱路径。 |
-  | dest | string | 是    | 目标目录的应用沙箱路径。 |
-  | callback | AsyncCallback&lt;void, Array&lt;[ConflictFiles](#conflictfiles10)&gt;&gt; | 是    | 异步复制目录之后的回调。              |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源目录的应用沙箱路径。 |
+| dest | string | 是 | 目标目录的应用沙箱路径。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当复制目录成功，err为undefined，否则为错误对象。 |
+
+**错误码：**
+
+接口抛出错误码的详细介绍请参见[基础文件IO错误码](errorcode-filemanagement.md#基础文件io错误码)。
+
+**示例：**
+
+```ts
+import { BusinessError } from '@kit.BasicServicesKit';
+
+// copy directory from srcPath to destPath
+let srcPath = pathDir + "/srcDir/";
+let destPath = pathDir + "/destDir/";
+fileIo.copyDir(srcPath, destPath, (err: BusinessError) => {
+  if (err) {
+    console.error(`Failed to copy directory. Code: ${err.code}, message: ${err.message}`);
+  } else {
+    console.info(`Succeeded in copying directory.`);
+  }
+});
+```
+
+## fileIo.copyDir<sup>10+</sup>
+
+copyDir(src: string, dest: string, callback: AsyncCallback\<void, Array\<ConflictFiles>>): void
+
+复制源目录至目标路径下。使用callback异步回调。
+
+如果目标目录下有与源目录名冲突的目录，且冲突目录下有同名文件，则抛出异常。源目录下未冲突的文件全部拷贝至目标目录下，目标目录下未冲突文件将继续保留，且冲突文件信息将在抛出异常的data属性中以Array\<[ConflictFiles](#conflictfiles10)>形式提供。
+
+**系统能力**：SystemCapability.FileManagement.File.FileIO
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源目录的应用沙箱路径。 |
+| dest | string | 是 | 目标目录的应用沙箱路径。 |
+| callback | AsyncCallback&lt;void, Array&lt;[ConflictFiles](#conflictfiles10)&gt;&gt; | 是 | 异步复制目录之后的回调。 |
 
 **错误码：**
 
@@ -905,11 +968,11 @@ copyDirSync(src: string, dest: string, mode?: number): void
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | src | string | 是    | 源目录的应用沙箱路径。 |
-  | dest | string | 是    | 目标目录的应用沙箱路径。 |
-  | mode | number | 否    | 复制模式，默认值为0。<br/>-&nbsp; mode为0，文件级别抛异常。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则抛出异常。源目录下未冲突的文件全部移动至目标目录下，目标目录下未冲突文件将继续保留，且冲突文件信息将在抛出异常的data属性中以Array\<[ConflictFiles](#conflictfiles10)>形式提供。<br/>-&nbsp; mode为1，文件级别强制覆盖。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则强制覆盖冲突目录下所有同名文件，未冲突文件将继续保留。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源目录的应用沙箱路径。 |
+| dest | string | 是 | 目标目录的应用沙箱路径。 |
+| mode | number | 否 | 复制模式，默认值为0。<br/>-&nbsp; mode为0，文件级别抛异常。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则抛出异常。源目录下未冲突的文件全部拷贝至目标目录下，目标目录下未冲突文件将继续保留，且冲突文件信息将在抛出异常的data属性中以Array\<[ConflictFiles](#conflictfiles10)>形式提供。<br/>-&nbsp; mode为1，文件级别强制覆盖。目标目录下存在与源目录名冲突的目录，若冲突目录下存在同名文件，则强制覆盖冲突目录下所有同名文件，未冲突文件将继续保留。 |
 
 **错误码：**
 
@@ -936,7 +999,7 @@ copyDirSync(src: string, dest: string, mode?: number): void
 
 mkdir(path: string): Promise&lt;void&gt;
 
-创建目录，使用promise异步回调。
+创建单层目录，若父目录不存在则会报错。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -944,15 +1007,15 @@ mkdir(path: string): Promise&lt;void&gt;
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path   | string | 是   | 目录的应用沙箱路径。                                   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -975,7 +1038,7 @@ mkdir(path: string): Promise&lt;void&gt;
 
 mkdir(path: string, recursion: boolean): Promise\<void>
 
-创建目录，使用promise异步回调。当recursion指定为true时，可递归创建目录。
+创建目录。使用Promise异步回调。当recursion指定为true时，可递归创建目录。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -983,16 +1046,16 @@ mkdir(path: string, recursion: boolean): Promise\<void>
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path   | string | 是   | 目录的应用沙箱路径。                                   |
-| recursion   | boolean | 是   | 是否递归创建目录。recursion指定为true时，可递归创建目录。recursion指定为false时，仅可创建单层目录。   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
+| recursion | boolean | 是 | 是否递归创建目录。recursion指定为true时，可递归创建目录。recursion指定为false时，仅可创建单层目录。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1015,7 +1078,7 @@ mkdir(path: string, recursion: boolean): Promise\<void>
 
 mkdir(path: string, callback: AsyncCallback&lt;void&gt;): void
 
-创建目录，使用callback异步回调。
+创建单层目录，若父目录不存在则会报错。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1023,10 +1086,10 @@ mkdir(path: string, callback: AsyncCallback&lt;void&gt;): void
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                                                         |
-| -------- | ------------------------- | ---- | ------------------------------------------------------------ |
-| path     | string                    | 是   | 目录的应用沙箱路径。                                   |
-| callback | AsyncCallback&lt;void&gt; | 是   | 异步创建目录操作完成之后的回调。                             |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当创建目录成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -1051,7 +1114,7 @@ mkdir(path: string, callback: AsyncCallback&lt;void&gt;): void
 
 mkdir(path: string, recursion: boolean, callback: AsyncCallback&lt;void&gt;): void
 
-创建目录，使用callback异步回调。当recursion指定为true，可递归创建目录。
+创建目录，当recursion指定为true，可递归创建目录。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1059,11 +1122,11 @@ mkdir(path: string, recursion: boolean, callback: AsyncCallback&lt;void&gt;): vo
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                                                         |
-| -------- | ------------------------- | ---- | ------------------------------------------------------------ |
-| path     | string                    | 是   | 目录的应用沙箱路径。                                   |
-| recursion   | boolean | 是   | 是否递归创建目录。recursion指定为true时，可递归创建目录。recursion指定为false时，仅可创建单层目录。   |
-| callback | AsyncCallback&lt;void&gt; | 是   | 异步创建目录操作完成之后的回调。                             |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
+| recursion | boolean | 是 | 是否递归创建目录。recursion指定为true时，可递归创建目录。recursion指定为false时，仅可创建单层目录。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当创建目录成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -1088,7 +1151,7 @@ mkdir(path: string, recursion: boolean, callback: AsyncCallback&lt;void&gt;): vo
 
 mkdirSync(path: string): void
 
-以同步方法创建目录。
+以同步方法创建单层目录，若父目录不存在则会报错。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1096,9 +1159,9 @@ mkdirSync(path: string): void
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path   | string | 是   | 目录的应用沙箱路径。                                   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
 
 **错误码：**
 
@@ -1123,10 +1186,10 @@ mkdirSync(path: string, recursion: boolean): void
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path   | string | 是   | 目录的应用沙箱路径。                                   |
-| recursion   | boolean | 是   | 是否递归创建目录。recursion指定为true时，可递归创建目录。recursion指定为false时，仅可创建单层目录。   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
+| recursion | boolean | 是 | 是否递归创建目录。recursion指定为true时，可递归创建目录。recursion指定为false时，仅可创建单层目录。 |
 
 **错误码：**
 
@@ -1143,7 +1206,7 @@ mkdirSync(path: string, recursion: boolean): void
 
 open(path: string, mode?: number): Promise&lt;File&gt;
 
-打开文件或目录，使用promise异步回调。支持使用URI打开文件。
+打开文件或目录，支持使用URI打开文件。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1151,16 +1214,16 @@ open(path: string, mode?: number): Promise&lt;File&gt;
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path   | string | 是   | 文件或目录的应用沙箱路径或文件URI。                                   |
-| mode  | number | 否   | 打开文件或目录的[选项](#openmode)，必须指定如下选项中的一个，默认以只读方式打开：<br/>-&nbsp;OpenMode.READ_ONLY(0o0)：只读打开。<br/>-&nbsp;OpenMode.WRITE_ONLY(0o1)：只写打开。<br/>-&nbsp;OpenMode.READ_WRITE(0o2)：读写打开。<br/>可以追加以下功能选项，以按位或的方式组合，默认情况下不追加任何额外选项。<br/>-&nbsp;OpenMode.CREATE(0o100)：如果文件不存在，则创建文件。<br/>-&nbsp;OpenMode.TRUNC(0o1000)：如果文件存在且文件具有写权限，则将其长度裁剪为零。<br/>-&nbsp;OpenMode.APPEND(0o2000)：以追加方式打开，后续写将追加到文件末尾。<br/>-&nbsp;OpenMode.NONBLOCK(0o4000)：如果path指向FIFO、块特殊文件或字符特殊文件，则本次打开及后续&nbsp;IO&nbsp;进行非阻塞操作。<br/>-&nbsp;OpenMode.DIR(0o200000)：如果path不指向目录，则出错。不允许附加写权限。<br/>-&nbsp;OpenMode.NOFOLLOW(0o400000)：如果path指向符号链接，则出错。<br/>-&nbsp;OpenMode.SYNC(0o4010000)：以同步IO方式打开文件。<br/>- OpenMode.UNCACHE(0o10000000000)：读写文件不进行页缓存。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件或目录的应用沙箱路径或文件URI。 |
+| mode | number | 否 | 打开文件或目录的[OpenMode](#openmode)，必须指定如下选项中的一个，默认以只读方式打开：<br/>-&nbsp;OpenMode.READ_ONLY(0o0)：只读打开。<br/>-&nbsp;OpenMode.WRITE_ONLY(0o1)：只写打开。<br/>-&nbsp;OpenMode.READ_WRITE(0o2)：读写打开。<br/>可以追加以下功能选项，以按位或的方式组合，默认情况下不追加任何额外选项。<br/>-&nbsp;OpenMode.CREATE(0o100)：如果文件不存在，则创建文件。<br/>-&nbsp;OpenMode.TRUNC(0o1000)：如果文件存在且文件具有写权限，则将其长度裁剪为零。<br/>-&nbsp;OpenMode.APPEND(0o2000)：以追加方式打开，后续写将追加到文件末尾。<br/>-&nbsp;OpenMode.NONBLOCK(0o4000)：如果path指向FIFO、块特殊文件或字符特殊文件，则本次打开及后续&nbsp;IO&nbsp;进行非阻塞操作。<br/>-&nbsp;OpenMode.DIR(0o200000)：如果path不指向目录，则出错。不允许附加写权限。<br/>-&nbsp;OpenMode.NOFOLLOW(0o400000)：如果path指向符号链接，则出错。<br/>-&nbsp;OpenMode.SYNC(0o4010000)：以同步IO方式打开文件。<br/>- OpenMode.UNCACHE(0o10000000000)：读写文件不进行页缓存，从API版本26.0.0开始支持此选项。 |
 
 **返回值：**
 
-  | 类型                    | 说明          |
-  | --------------------- | ----------- |
-  | Promise&lt;[File](#file)&gt; | Promise对象。返回File对象。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;[File](#file)&gt; | Promise对象，返回File对象。 |
 
 **错误码：**
 
@@ -1195,11 +1258,11 @@ open(path: string, mode: number, callback: AsyncCallback&lt;File&gt;): void
 
 **参数：**
 
-| 参数名   | 类型                            | 必填 | 说明                                                         |
-| -------- | ------------------------------- | ---- | ------------------------------------------------------------ |
-| path     | string                          | 是   | 文件或目录的应用沙箱路径或URI。                                   |
-| mode  | number | 是   | 打开文件或目录的[选项](#openmode)，必须指定如下选项中的一个，默认以只读方式打开：<br/>-&nbsp;OpenMode.READ_ONLY(0o0)：只读打开。<br/>-&nbsp;OpenMode.WRITE_ONLY(0o1)：只写打开。<br/>-&nbsp;OpenMode.READ_WRITE(0o2)：读写打开。<br/>给定如下功能选项，以按位或的方式追加，默认不给定任何额外选项：<br/>-&nbsp;OpenMode.CREATE(0o100)：若文件不存在，则创建文件。<br/>-&nbsp;OpenMode.TRUNC(0o1000)：如果文件存在且文件具有写权限，则将其长度裁剪为零。<br/>-&nbsp;OpenMode.APPEND(0o2000)：以追加方式打开，后续写将追加到文件末尾。<br/>-&nbsp;OpenMode.NONBLOCK(0o4000)：如果path指向FIFO、块特殊文件或字符特殊文件，则本次打开及后续&nbsp;IO&nbsp;进行非阻塞操作。<br/>-&nbsp;OpenMode.DIR(0o200000)：如果path不指向目录，则出错。不允许附加写权限。<br/>-&nbsp;OpenMode.NOFOLLOW(0o400000)：如果path指向符号链接，则出错。<br/>-&nbsp;OpenMode.SYNC(0o4010000)：以同步IO的方式打开文件。<br/>- OpenMode.UNCACHE(0o10000000000)：读写文件不进行页缓存。|
-| callback     | AsyncCallback&lt;[File](#file)&gt;                          | 是   | 异步打开文件之后的回调。                                   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件或目录的应用沙箱路径或URI。 |
+| mode | number | 是 | 打开文件或目录的[OpenMode](#openmode)，必须指定如下选项中的一个，默认以只读方式打开：<br/>-&nbsp;OpenMode.READ_ONLY(0o0)：只读打开。<br/>-&nbsp;OpenMode.WRITE_ONLY(0o1)：只写打开。<br/>-&nbsp;OpenMode.READ_WRITE(0o2)：读写打开。<br/>给定如下功能选项，以按位或的方式追加，默认不给定任何额外选项：<br/>-&nbsp;OpenMode.CREATE(0o100)：若文件不存在，则创建文件。<br/>-&nbsp;OpenMode.TRUNC(0o1000)：如果文件存在且文件具有写权限，则将其长度裁剪为零。<br/>-&nbsp;OpenMode.APPEND(0o2000)：以追加方式打开，后续写将追加到文件末尾。<br/>-&nbsp;OpenMode.NONBLOCK(0o4000)：如果path指向FIFO、块特殊文件或字符特殊文件，则本次打开及后续&nbsp;IO&nbsp;进行非阻塞操作。<br/>-&nbsp;OpenMode.DIR(0o200000)：如果path不指向目录，则出错。不允许附加写权限。<br/>-&nbsp;OpenMode.NOFOLLOW(0o400000)：如果path指向符号链接，则出错。<br/>-&nbsp;OpenMode.SYNC(0o4010000)：以同步IO的方式打开文件。<br/>- OpenMode.UNCACHE(0o10000000000)：读写文件不进行页缓存，从API版本26.0.0开始支持此选项。 |
+| callback | AsyncCallback&lt;[File](#file)&gt; | 是 | 回调函数，返回File对象。 |
 
 **错误码：**
 
@@ -1225,7 +1288,7 @@ open(path: string, mode: number, callback: AsyncCallback&lt;File&gt;): void
 
 open(path: string, callback: AsyncCallback&lt;File&gt;): void
 
-打开文件或目录，使用callback异步回调。支持使用URI打开文件。
+打开文件或目录，支持使用URI打开文件。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1233,10 +1296,10 @@ open(path: string, callback: AsyncCallback&lt;File&gt;): void
 
 **参数：**
 
-| 参数名   | 类型                            | 必填 | 说明                                                         |
-| -------- | ------------------------------- | ---- | ------------------------------------------------------------ |
-| path     | string                          | 是   | 文件或目录的应用沙箱路径或URI。                                   |
-| callback     | AsyncCallback&lt;[File](#file)&gt;                          | 是   | 异步打开文件之后的回调。                                   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件或目录的应用沙箱路径或URI。 |
+| callback | AsyncCallback&lt;[File](#file)&gt; | 是 | 回调函数，返回File对象。 |
 
 **错误码：**
 
@@ -1270,16 +1333,16 @@ openSync(path: string, mode?: number): File
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                                                         |
-| ------ | ------ | ---- | ------------------------------------------------------------ |
-| path   | string | 是   | 打开文件或目录的应用沙箱路径或URI。                                   |
-| mode  | number | 否   | 打开文件或目录的[选项](#openmode)，必须指定如下选项中的一个，默认以只读方式打开：<br/>-&nbsp;OpenMode.READ_ONLY(0o0)：只读打开。<br/>-&nbsp;OpenMode.WRITE_ONLY(0o1)：只写打开。<br/>-&nbsp;OpenMode.READ_WRITE(0o2)：读写打开。<br/>给定如下功能选项，以按位或的方式追加，默认不给定任何额外选项：<br/>-&nbsp;OpenMode.CREATE(0o100)：若文件不存在，则创建文件。<br/>-&nbsp;OpenMode.TRUNC(0o1000)：如果文件存在且文件具有写权限，则将其长度裁剪为零。<br/>-&nbsp;OpenMode.APPEND(0o2000)：以追加方式打开，后续写将追加到文件末尾。<br/>-&nbsp;OpenMode.NONBLOCK(0o4000)：如果path指向FIFO、块特殊文件或字符特殊文件，则本次打开及后续&nbsp;IO&nbsp;进行非阻塞操作。<br/>-&nbsp;OpenMode.DIR(0o200000)：如果path不指向目录，则出错。不允许附加写权限。<br/>-&nbsp;OpenMode.NOFOLLOW(0o400000)：如果path指向符号链接，则出错。<br/>-&nbsp;OpenMode.SYNC(0o4010000)：以同步IO的方式打开文件。<br/>- OpenMode.UNCACHE(0o10000000000)：读写文件不进行页缓存。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 打开文件或目录的应用沙箱路径或URI。 |
+| mode | number | 否 | 打开文件或目录的[OpenMode](#openmode)，必须指定如下选项中的一个，默认以只读方式打开：<br/>-&nbsp;OpenMode.READ_ONLY(0o0)：只读打开。<br/>-&nbsp;OpenMode.WRITE_ONLY(0o1)：只写打开。<br/>-&nbsp;OpenMode.READ_WRITE(0o2)：读写打开。<br/>给定如下功能选项，以按位或的方式追加，默认不给定任何额外选项：<br/>-&nbsp;OpenMode.CREATE(0o100)：若文件不存在，则创建文件。<br/>-&nbsp;OpenMode.TRUNC(0o1000)：如果文件存在且文件具有写权限，则将其长度裁剪为零。<br/>-&nbsp;OpenMode.APPEND(0o2000)：以追加方式打开，后续写将追加到文件末尾。<br/>-&nbsp;OpenMode.NONBLOCK(0o4000)：如果path指向FIFO、块特殊文件或字符特殊文件，则本次打开及后续&nbsp;IO&nbsp;进行非阻塞操作。<br/>-&nbsp;OpenMode.DIR(0o200000)：如果path不指向目录，则出错。不允许附加写权限。<br/>-&nbsp;OpenMode.NOFOLLOW(0o400000)：如果path指向符号链接，则出错。<br/>-&nbsp;OpenMode.SYNC(0o4010000)：以同步IO的方式打开文件。<br/>- OpenMode.UNCACHE(0o10000000000)：读写文件不进行页缓存，从API版本26.0.0开始支持此选项。 |
 
 **返回值：**
 
-  | 类型     | 说明          |
-  | ------ | ----------- |
-  | [File](#file) | 打开的File对象。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| [File](#file) | 打开的File对象。 |
 
 **错误码：**
 
@@ -1298,7 +1361,7 @@ openSync(path: string, mode?: number): File
 
 read(fd: number, buffer: ArrayBuffer, options?: ReadOptions): Promise&lt;number&gt;
 
-读取文件数据，使用promise异步回调。
+从文件读取数据，返回实际读取的字节数。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1306,17 +1369,17 @@ read(fd: number, buffer: ArrayBuffer, options?: ReadOptions): Promise&lt;number&
 
 **参数：**
 
-| 参数名  | 类型        | 必填 | 说明                                                         |
-| ------- | ----------- | ---- | ------------------------------------------------------------ |
-| fd      | number      | 是   | 已打开的文件描述符。                                     |
-| buffer  | ArrayBuffer | 是   | 用于保存读取到的文件数据的缓冲区。                           |
-| options | [ReadOptions](#readoptions11)      | 否   | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读。<br/>-&nbsp;length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认缓冲区长度。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
+| buffer | ArrayBuffer | 是 | 用于保存读取到的文件数据的缓冲区。 |
+| options | [ReadOptions](#readoptions11) | 否 | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读。<br/>-&nbsp;length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认缓冲区长度。 |
 
 **返回值：**
 
-  | 类型                                 | 说明     |
-  | ---------------------------------- | ------ |
-  | Promise&lt;number&gt; | Promise对象。返回实际读取的数据长度，单位为Byte。|
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;number&gt; | Promise对象，返回实际读取的数据长度，单位为Byte。 |
 
 **错误码：**
 
@@ -1343,9 +1406,9 @@ read(fd: number, buffer: ArrayBuffer, options?: ReadOptions): Promise&lt;number&
 
 ## fileIo.read
 
-read(fd: number, buffer: ArrayBuffer, options?: ReadOptions, callback: AsyncCallback&lt;number&gt;): void
+read(fd: number, buffer: ArrayBuffer, callback: AsyncCallback&lt;number&gt;): void
 
-从文件读取数据，使用callback异步回调。
+从文件读取数据，返回实际读取的字节数。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1353,12 +1416,11 @@ read(fd: number, buffer: ArrayBuffer, options?: ReadOptions, callback: AsyncCall
 
 **参数：**
 
-  | 参数名      | 类型                                       | 必填   | 说明                                       |
-  | -------- | ---------------------------------------- | ---- | ---------------------------------------- |
-  | fd       | number                                   | 是    | 已打开的文件描述符。                             |
-  | buffer   | ArrayBuffer                              | 是    | 用于保存读取到的文件数据的缓冲区。                        |
-  | options | [ReadOptions](#readoptions11)      | 否   | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读。<br/>-&nbsp;length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认缓冲区长度。|
-  | callback | AsyncCallback&lt;number&gt; | 是    | 异步读取数据之后的回调。返回实际读取的数据长度，单位为Byte。                             |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
+| buffer | ArrayBuffer | 是 | 用于保存读取到的文件数据的缓冲区。 |
+| callback | AsyncCallback&lt;number&gt; | 是 | 回调函数。返回实际读取的数据长度，单位为Byte。 |
 
 **错误码：**
 
@@ -1384,11 +1446,11 @@ read(fd: number, buffer: ArrayBuffer, options?: ReadOptions, callback: AsyncCall
   });
   ```
 
-## fileIo.readSync
+## fileIo.read
 
-readSync(fd: number, buffer: ArrayBuffer, options?: ReadOptions): number
+read(fd: number, buffer: ArrayBuffer, options: ReadOptions, callback: AsyncCallback&lt;number&gt;): void
 
-以同步方法从文件读取数据。
+从文件读取数据，支持配置读取选项（如偏移位置和读取长度），返回实际读取的字节数。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1396,17 +1458,65 @@ readSync(fd: number, buffer: ArrayBuffer, options?: ReadOptions): number
 
 **参数：**
 
-  | 参数名     | 类型          | 必填   | 说明                                       |
-  | ------- | ----------- | ---- | ---------------------------------------- |
-  | fd      | number      | 是    | 已打开的文件描述符。                             |
-  | buffer  | ArrayBuffer | 是    | 用于保存读取到的文件数据的缓冲区。                        |
-  | options | [ReadOptions](#readoptions11)      | 否   | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读。<br/>-&nbsp;length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认缓冲区长度。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
+| buffer | ArrayBuffer | 是 | 用于保存读取到的文件数据的缓冲区。 |
+| options | [ReadOptions](#readoptions11) | 是 | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读。<br/>-&nbsp;length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认缓冲区长度。 |
+| callback | AsyncCallback&lt;number&gt; | 是 | 回调函数，返回实际读取的数据长度，单位为Byte。 |
+
+**错误码：**
+
+接口抛出错误码的详细介绍请参见[基础文件IO错误码](errorcode-filemanagement.md#基础文件io错误码)。
+
+**示例：**
+
+  ```ts
+  import { BusinessError } from '@kit.BasicServicesKit';
+  import { buffer } from '@kit.ArkTS';
+  import { ReadOptions } from '@kit.CoreFileKit';
+
+  let filePath = pathDir + "/test.txt";
+  let file = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE);
+  let arrayBuffer = new ArrayBuffer(4096);
+  let readOption: ReadOptions = {
+    offset: 1,
+    length: 5
+  };
+  fileIo.read(file.fd, arrayBuffer, readOption, (err: BusinessError, readLen: number) => {
+    if (err) {
+      console.error(`Failed to read. Code: ${err.code}, message: ${err.message}`);
+    } else {
+      let buf = buffer.from(arrayBuffer, 0, readLen);
+      console.info(`Succeeded in reading file data. The content of file: ${buf.toString()}`);
+    }
+    fileIo.closeSync(file);
+  });
+  ```
+
+## fileIo.readSync
+
+readSync(fd: number, buffer: ArrayBuffer, options?: ReadOptions): number
+
+以同步方法从文件读取数据，返回实际读取的字节数。
+
+**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.FileManagement.File.FileIO
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
+| buffer | ArrayBuffer | 是 | 用于保存读取到的文件数据的缓冲区。 |
+| options | [ReadOptions](#readoptions11) | 否 | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读。<br/>-&nbsp;length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认缓冲区长度。 |
 
 **返回值：**
 
-  | 类型     | 说明       |
-  | ------ | -------- |
-  | number | 返回实际读取的数据长度，单位为Byte。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| number | 返回实际读取的数据长度，单位为Byte。 |
 
 **错误码：**
 
@@ -1426,7 +1536,7 @@ readSync(fd: number, buffer: ArrayBuffer, options?: ReadOptions): number
 
 rmdir(path: string): Promise&lt;void&gt;
 
-删除目录及其所有子目录和文件，使用promise异步回调。
+删除目录及其所有子目录和文件。使用Promise异步回调。
 
 > **说明：**
 >
@@ -1438,15 +1548,15 @@ rmdir(path: string): Promise&lt;void&gt;
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                       |
-| ------ | ------ | ---- | -------------------------- |
-| path   | string | 是   | 目录的应用沙箱路径。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1469,7 +1579,7 @@ rmdir(path: string): Promise&lt;void&gt;
 
 rmdir(path: string, callback: AsyncCallback&lt;void&gt;): void
 
-删除目录及其所有子目录和文件，使用callback异步回调。
+删除目录及其所有子目录和文件。使用callback异步回调。
 
 > **说明：**
 >
@@ -1481,10 +1591,10 @@ rmdir(path: string, callback: AsyncCallback&lt;void&gt;): void
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                       |
-| -------- | ------------------------- | ---- | -------------------------- |
-| path     | string                    | 是   | 目录的应用沙箱路径。 |
-| callback | AsyncCallback&lt;void&gt; | 是   | 异步删除目录之后的回调。   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当删除目录成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -1521,9 +1631,9 @@ rmdirSync(path: string): void
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                       |
-| ------ | ------ | ---- | -------------------------- |
-| path   | string | 是   | 目录的应用沙箱路径。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
 
 **错误码：**
 
@@ -1540,7 +1650,7 @@ rmdirSync(path: string): void
 
 unlink(path: string): Promise&lt;void&gt;
 
-删除单个文件，使用promise异步回调。
+删除单个文件，仅适用于文件，不可用于删除目录。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1548,15 +1658,15 @@ unlink(path: string): Promise&lt;void&gt;
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                       |
-| ------ | ------ | ---- | -------------------------- |
-| path   | string | 是   | 文件的应用沙箱路径。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件的应用沙箱路径。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1579,7 +1689,7 @@ unlink(path: string): Promise&lt;void&gt;
 
 unlink(path: string, callback: AsyncCallback&lt;void&gt;): void
 
-删除文件，使用callback异步回调。
+删除单个文件，仅适用于文件，不可用于删除目录。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1587,10 +1697,10 @@ unlink(path: string, callback: AsyncCallback&lt;void&gt;): void
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                       |
-| -------- | ------------------------- | ---- | -------------------------- |
-| path     | string                    | 是   | 文件的应用沙箱路径。 |
-| callback | AsyncCallback&lt;void&gt; | 是   | 异步删除文件之后的回调。   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件的应用沙箱路径。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当删除文件成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -1615,7 +1725,7 @@ unlink(path: string, callback: AsyncCallback&lt;void&gt;): void
 
 unlinkSync(path: string): void
 
-以同步方法删除文件。
+以同步方法删除单个文件，仅适用于文件，不可用于删除目录。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1623,9 +1733,9 @@ unlinkSync(path: string): void
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                       |
-| ------ | ------ | ---- | -------------------------- |
-| path   | string | 是   | 文件的应用沙箱路径。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 文件的应用沙箱路径。 |
 
 **错误码：**
 
@@ -1643,7 +1753,7 @@ unlinkSync(path: string): void
 
 write(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions): Promise&lt;number&gt;
 
-将数据写入文件，使用promise异步回调。
+将数据写入文件，返回实际写入的字节数。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1651,17 +1761,17 @@ write(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions): Promise
 
 **参数：**
 
-  | 参数名     | 类型                              | 必填   | 说明                                       |
-  | ------- | ------------------------------- | ---- | ---------------------------------------- |
-  | fd      | number                          | 是    | 已打开的文件描述符。                             |
-  | buffer  | ArrayBuffer \| string | 是    | 待写入文件的数据，可来自缓冲区或字符串。                     |
-  | options | [WriteOptions](#writeoptions11)                          | 否    | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望写入文件的位置，单位为Byte。可选，默认从当前位置开始写入。<br/>-&nbsp;length，number类型，表示期望写入数据的长度，单位为Byte。可选，默认缓冲区长度。<br/>-&nbsp;encoding，string类型，当数据是string类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'。当前仅支持&nbsp;'utf-8'。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
+| buffer | ArrayBuffer \| string | 是 | 待写入文件的数据，可来自缓冲区或字符串。 |
+| options | [WriteOptions](#writeoptions11) | 否 | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望写入文件的位置，单位为Byte。可选，默认从当前位置开始写入。<br/>-&nbsp;length，number类型，表示期望写入数据的长度，单位为Byte。可选，默认缓冲区长度。<br/>-&nbsp;encoding，string类型，当数据是string类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'。当前仅支持&nbsp;'utf-8'。 |
 
 **返回值：**
 
-  | 类型                    | 说明       |
-  | --------------------- | -------- |
-  | Promise&lt;number&gt; | Promise对象。返回实际写入的数据长度，单位为Byte。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;number&gt; | Promise对象，返回实际写入的数据长度，单位为Byte。 |
 
 **错误码：**
 
@@ -1686,9 +1796,9 @@ write(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions): Promise
 
 ## fileIo.write
 
-write(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions, callback: AsyncCallback&lt;number&gt;): void
+write(fd: number, buffer: ArrayBuffer | string, callback: AsyncCallback&lt;number&gt;): void
 
-将数据写入文件，使用callback异步回调。
+将数据写入文件，返回实际写入的字节数。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1696,12 +1806,11 @@ write(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions, callback
 
 **参数：**
 
-  | 参数名      | 类型                              | 必填   | 说明                                       |
-  | -------- | ------------------------------- | ---- | ---------------------------------------- |
-  | fd       | number                          | 是    | 已打开的文件描述符。                             |
-  | buffer   | ArrayBuffer \| string | 是    | 待写入文件的数据，可来自缓冲区或字符串。                     |
-  | options | [WriteOptions](#writeoptions11)                          | 否    | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望写入文件的位置，单位为Byte。可选，默认从当前位置开始写。<br/>-&nbsp;length，number类型，表示期望写入数据的长度，单位为Byte。可选，默认缓冲区长度。<br/>-&nbsp;encoding，string类型，当数据是string类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'。当前仅支持&nbsp;'utf-8'。|
-  | callback | AsyncCallback&lt;number&gt;     | 是    | 异步将数据写入完成后执行的回调函数。返回实际写入的数据长度，单位为Byte。                       |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
+| buffer | ArrayBuffer \| string | 是 | 待写入文件的数据，可来自缓冲区或字符串。 |
+| callback | AsyncCallback&lt;number&gt; | 是 | 回调函数，返回实际写入的数据长度，单位为Byte。 |
 
 **错误码：**
 
@@ -1725,11 +1834,11 @@ write(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions, callback
   });
   ```
 
-## fileIo.writeSync
+## fileIo.write
 
-writeSync(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions): number
+write(fd: number, buffer: ArrayBuffer | string, options: WriteOptions, callback: AsyncCallback&lt;number&gt;): void
 
-以同步方法将数据写入文件。
+将数据写入文件，支持配置写入选项（如偏移位置和写入长度），返回实际写入的字节数。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1737,17 +1846,63 @@ writeSync(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions): num
 
 **参数：**
 
-  | 参数名     | 类型                              | 必填   | 说明                                       |
-  | ------- | ------------------------------- | ---- | ---------------------------------------- |
-  | fd      | number                          | 是    | 已打开的文件描述符。                             |
-  | buffer  | ArrayBuffer \| string | 是    | 待写入文件的数据，可来自缓冲区或字符串。                     |
-  | options | [WriteOptions](#writeoptions11)                          | 否    | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望写入文件的位置，单位为Byte。可选，默认从当前位置开始写。<br/>-&nbsp;length，number类型，表示期望写入数据的长度，单位为Byte。可选，默认缓冲区长度。<br/>-&nbsp;encoding，string类型，当数据是string类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'。当前仅支持&nbsp;'utf-8'。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
+| buffer | ArrayBuffer \| string | 是 | 待写入文件的数据，可来自缓冲区或字符串。 |
+| options | [WriteOptions](#writeoptions11) | 是 | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望写入文件的位置，单位为Byte。可选，默认从当前位置开始写。<br/>-&nbsp;length，number类型，表示期望写入数据的长度，单位为Byte。可选，默认缓冲区长度。<br/>-&nbsp;encoding，string类型，当数据是string类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'。当前仅支持&nbsp;'utf-8'。 |
+| callback | AsyncCallback&lt;number&gt; | 是 | 回调函数，返回实际写入的数据长度，单位为Byte。 |
+
+**错误码：**
+
+接口抛出错误码的详细介绍请参见[基础文件IO错误码](errorcode-filemanagement.md#基础文件io错误码)。
+
+**示例：**
+
+  ```ts
+  import { BusinessError } from '@kit.BasicServicesKit';
+  import { WriteOptions } from '@kit.CoreFileKit';
+
+  let filePath = pathDir + "/test.txt";
+  let file = fileIo.openSync(filePath, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.CREATE);
+  let str: string = "hello, world";
+  let writeOptions: WriteOptions = {
+    offset: 1,
+    length: 5
+  };
+  fileIo.write(file.fd, str, writeOptions, (err: BusinessError, writeLen: number) => {
+    if (err) {
+      console.error(`Failed to write data to file. Code: ${err.code}, message: ${err.message}`);
+    } else {
+      console.info(`Succeeded in writing data to file, size is: ${writeLen}`);
+    }
+    fileIo.closeSync(file);
+  });
+  ```
+
+## fileIo.writeSync
+
+writeSync(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions): number
+
+以同步方法将数据写入文件，返回实际写入的字节数。
+
+**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.FileManagement.File.FileIO
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
+| buffer | ArrayBuffer \| string | 是 | 待写入文件的数据，可来自缓冲区或字符串。 |
+| options | [WriteOptions](#writeoptions11) | 否 | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望写入文件的位置，单位为Byte。可选，默认从当前位置开始写。<br/>-&nbsp;length，number类型，表示期望写入数据的长度，单位为Byte。可选，默认缓冲区长度。<br/>-&nbsp;encoding，string类型，当数据是string类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'。当前仅支持&nbsp;'utf-8'。 |
 
 **返回值：**
 
-  | 类型     | 说明       |
-  | ------ | -------- |
-  | number | 返回实际写入的数据长度，单位为Byte。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| number | 返回实际写入的数据长度，单位为Byte。 |
 
 **错误码：**
 
@@ -1768,7 +1923,7 @@ writeSync(fd: number, buffer: ArrayBuffer | string, options?: WriteOptions): num
 
 truncate(file: string | number, len?: number): Promise&lt;void&gt;
 
-截断文件，使用promise异步回调。
+截断文件，将文件大小调整为指定长度，超出部分的内容将被删除。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1776,16 +1931,16 @@ truncate(file: string | number, len?: number): Promise&lt;void&gt;
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                             |
-| ------ | ------ | ---- | -------------------------------- |
-| file   | string \| number | 是   | 文件的应用沙箱路径或已打开的文件描述符fd。       |
-| len    | number | 否   | 文件截断后的长度，单位为Byte。默认为0。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | string \| number | 是 | 文件的应用沙箱路径或已打开的文件描述符fd。 |
+| len | number | 否 | 文件截断后的长度，单位为Byte。默认为0。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -1807,9 +1962,9 @@ truncate(file: string | number, len?: number): Promise&lt;void&gt;
 
 ## fileIo.truncate
 
-truncate(file: string | number, len?: number, callback: AsyncCallback&lt;void&gt;): void
+truncate(file: string | number, callback: AsyncCallback&lt;void&gt;): void
 
-截断文件，使用callback异步回调。
+截断文件，删除文件内容。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1817,11 +1972,47 @@ truncate(file: string | number, len?: number, callback: AsyncCallback&lt;void&gt
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                             |
-| -------- | ------------------------- | ---- | -------------------------------- |
-| file     | string \| number                    | 是   | 文件的应用沙箱路径或已打开的文件描述符fd。       |
-| len      | number                    | 否   | 文件截断后的长度，单位为Byte。默认为0。 |
-| callback | AsyncCallback&lt;void&gt; | 是   | 回调函数，本调用无返回值。   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | string \| number | 是 | 文件的应用沙箱路径或已打开的文件描述符fd。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当截断文件成功，err为undefined，否则为错误对象。 |
+
+**错误码：**
+
+接口抛出错误码的详细介绍请参见[基础文件IO错误码](errorcode-filemanagement.md#基础文件io错误码)。
+
+**示例：**
+
+  ```ts
+  import { BusinessError } from '@kit.BasicServicesKit';
+
+  let filePath = pathDir + "/test.txt";
+  fileIo.truncate(filePath, (err: BusinessError) => {
+    if (err) {
+      console.error(`Failed to truncate. Code: ${err.code}, message: ${err.message}`);
+    } else {
+      console.info(`Succeeded in truncating.`);
+    }
+  });
+  ```
+
+## fileIo.truncate
+
+truncate(file: string | number, len: number, callback: AsyncCallback&lt;void&gt;): void
+
+截断文件，将文件大小调整为指定长度，超出部分的内容将被删除。使用callback异步回调。
+
+**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.FileManagement.File.FileIO
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | string \| number | 是 | 文件的应用沙箱路径或已打开的文件描述符fd。 |
+| len | number | 是 | 文件截断后的长度，单位为Byte。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当截断文件成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -1847,7 +2038,7 @@ truncate(file: string | number, len?: number, callback: AsyncCallback&lt;void&gt
 
 truncateSync(file: string | number, len?: number): void
 
-以同步方法截断文件内容。
+以同步方法截断文件内容，将文件大小调整为指定长度，超出部分的内容将被删除。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1855,10 +2046,10 @@ truncateSync(file: string | number, len?: number): void
 
 **参数：**
 
-| 参数名 | 类型   | 必填 | 说明                             |
-| ------ | ------ | ---- | -------------------------------- |
-| file   | string \| number | 是   | 文件的应用沙箱路径或已打开的文件描述符fd。       |
-| len    | number | 否   | 文件截断后的长度，单位为Byte。默认为0。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| file | string \| number | 是 | 文件的应用沙箱路径或已打开的文件描述符fd。 |
+| len | number | 否 | 文件截断后的长度，单位为Byte。默认为0。 |
 
 **错误码：**
 
@@ -1876,7 +2067,7 @@ truncateSync(file: string | number, len?: number): void
 
 readText(filePath: string, options?: ReadTextOptions): Promise&lt;string&gt;
 
-基于文本方式读取文件（即直接读取文件的文本内容），使用promise异步回调。
+基于文本方式读取文件（即直接读取文件的文本内容）。使用Promise异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1884,16 +2075,16 @@ readText(filePath: string, options?: ReadTextOptions): Promise&lt;string&gt;
 
 **参数：**
 
-| 参数名   | 类型   | 必填 | 说明                                                         |
-| -------- | ------ | ---- | ------------------------------------------------------------ |
-| filePath | string | 是   | 文件的应用沙箱路径。                                   |
-| options  | [ReadTextOptions](#readtextoptions11) | 否   | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读取。<br/>-&nbsp;length，number类型，表示期望读取数据，单位为Byte。可选，默认文件长度。<br/>-&nbsp;encoding，string类型，当数据是&nbsp;string&nbsp;类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'，仅支持&nbsp;'utf-8'。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| filePath | string | 是 | 文件的应用沙箱路径。 |
+| options | [ReadTextOptions](#readtextoptions11) | 否 | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读取。<br/>-&nbsp;length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认文件长度。<br/>-&nbsp;encoding，string类型，当数据是&nbsp;string&nbsp;类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'，仅支持&nbsp;'utf-8'。 |
 
 **返回值：**
 
-  | 类型                    | 说明         |
-  | --------------------- | ---------- |
-  | Promise&lt;string&gt; | Promise对象。返回读取文件的内容。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;string&gt; | Promise对象，返回读取文件的内容。 |
 
 **错误码：**
 
@@ -1914,9 +2105,9 @@ readText(filePath: string, options?: ReadTextOptions): Promise&lt;string&gt;
 
 ## fileIo.readText
 
-readText(filePath: string, options?: ReadTextOptions, callback: AsyncCallback&lt;string&gt;): void
+readText(filePath: string, callback: AsyncCallback&lt;string&gt;): void
 
-基于文本方式读取文件内容，使用callback异步回调。
+基于文本方式读取文件内容。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -1924,11 +2115,47 @@ readText(filePath: string, options?: ReadTextOptions, callback: AsyncCallback&lt
 
 **参数：**
 
-| 参数名   | 类型                        | 必填 | 说明                                                         |
-| -------- | --------------------------- | ---- | ------------------------------------------------------------ |
-| filePath | string                      | 是   | 文件的应用沙箱路径。                                   |
-| options  | [ReadTextOptions](#readtextoptions11)                      | 否   | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读取。<br/>-&nbsp;length，number类型，表示期望读取数据，单位为Byte。可选，默认文件长度。<br/>-&nbsp;encoding，string类型，表示数据的编码方式，默认&nbsp;'utf-8'，仅支持&nbsp;'utf-8'。 |
-| callback | AsyncCallback&lt;string&gt; | 是   | 回调函数，返回读取文件的内容。                         |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| filePath | string | 是 | 文件的应用沙箱路径。 |
+| callback | AsyncCallback&lt;string&gt; | 是 | 回调函数，返回读取文件的内容。 |
+
+**错误码：**
+
+接口抛出错误码的详细介绍请参见[基础文件IO错误码](errorcode-filemanagement.md#基础文件io错误码)。
+
+**示例：**
+
+  ```ts
+  import { BusinessError } from '@kit.BasicServicesKit';
+
+  let filePath = pathDir + "/test.txt";
+  fileIo.readText(filePath, (err: BusinessError, str: string) => {
+    if (err) {
+      console.error(`Failed to read text. Code: ${err.code}, message: ${err.message}`);
+    } else {
+      console.info(`Succeeded in reading text, text is: ${str}`);
+    }
+  });
+  ```
+
+## fileIo.readText
+
+readText(filePath: string, options: ReadTextOptions, callback: AsyncCallback&lt;string&gt;): void
+
+基于文本方式读取文件内容，支持配置读取选项。使用callback异步回调。
+
+**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.FileManagement.File.FileIO
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| filePath | string | 是 | 文件的应用沙箱路径。 |
+| options | [ReadTextOptions](#readtextoptions11) | 是 | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读取。<br/>-&nbsp;length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认文件长度。<br/>-&nbsp;encoding，string类型，表示数据的编码方式，默认&nbsp;'utf-8'，仅支持&nbsp;'utf-8'。 |
+| callback | AsyncCallback&lt;string&gt; | 是 | 回调函数，返回读取文件的内容。 |
 
 **错误码：**
 
@@ -1968,16 +2195,16 @@ readTextSync(filePath: string, options?: ReadTextOptions): string
 
 **参数：**
 
-| 参数名   | 类型   | 必填 | 说明                                                         |
-| -------- | ------ | ---- | ------------------------------------------------------------ |
-| filePath | string | 是   | 文件的应用沙箱路径。                                   |
-| options  | [ReadTextOptions](#readtextoptions11) | 否   | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读取。<br/>-&nbsp;length，number类型，表示期望读取数据，单位为Byte。可选，默认文件长度。<br/>-&nbsp;encoding，string类型，当数据是&nbsp;string&nbsp;类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'，仅支持&nbsp;'utf-8'。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| filePath | string | 是 | 文件的应用沙箱路径。 |
+| options | [ReadTextOptions](#readtextoptions11) | 否 | 支持如下选项：<br/>-&nbsp;offset，number类型，表示期望读取文件的位置，单位为Byte。可选，默认从当前位置开始读取。<br/>-&nbsp;length，number类型，表示期望读取数据的长度，单位为Byte。可选，默认文件长度。<br/>-&nbsp;encoding，string类型，当数据是&nbsp;string&nbsp;类型时有效，表示数据的编码方式，默认&nbsp;'utf-8'，仅支持&nbsp;'utf-8'。 |
 
 **返回值：**
 
-  | 类型   | 说明                 |
-  | ------ | -------------------- |
-  | string | 返回读取文件的内容。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| string | 返回读取文件的内容。 |
 
 **错误码：**
 
@@ -2004,7 +2231,7 @@ readTextSync(filePath: string, options?: ReadTextOptions): string
 
 rename(oldPath: string, newPath: string): Promise&lt;void&gt;
 
-重命名文件或目录，使用promise异步回调。
+重命名文件或目录。使用Promise异步回调。
 
 > **说明：**
 > 
@@ -2016,16 +2243,16 @@ rename(oldPath: string, newPath: string): Promise&lt;void&gt;
 
 **参数：**
 
-| 参数名  | 类型   | 必填 | 说明                         |
-| ------- | ------ | ---- | ---------------------------- |
-| oldPath | string | 是   | 文件的应用沙箱原路径。 |
-| newPath | string | 是   | 文件的应用沙箱新路径。   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| oldPath | string | 是 | 文件或目录的应用沙箱原路径。 |
+| newPath | string | 是 | 文件或目录的应用沙箱新路径。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -2049,7 +2276,7 @@ rename(oldPath: string, newPath: string): Promise&lt;void&gt;
 
 rename(oldPath: string, newPath: string, callback: AsyncCallback&lt;void&gt;): void
 
-重命名文件或目录，使用callback异步回调。
+重命名文件或目录。使用callback异步回调。
 
 > **说明：**
 > 
@@ -2061,11 +2288,11 @@ rename(oldPath: string, newPath: string, callback: AsyncCallback&lt;void&gt;): v
 
 **参数：**
 
-| 参数名   | 类型                      | 必填 | 说明                         |
-| -------- | ------------------------- | ---- | ---------------------------- |
-| oldPath | string | 是   | 文件的应用沙箱原路径。 |
-| newPath | string | 是   | 文件的应用沙箱新路径。   |
-| callback | AsyncCallback&lt;void&gt; | 是   | 异步重命名文件之后的回调。   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| oldPath | string | 是 | 文件或目录的应用沙箱原路径。 |
+| newPath | string | 是 | 文件或目录的应用沙箱新路径。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当重命名文件成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -2103,10 +2330,10 @@ renameSync(oldPath: string, newPath: string): void
 
 **参数：**
 
-| 参数名  | 类型   | 必填 | 说明                         |
-| ------- | ------ | ---- | ---------------------------- |
-| oldPath | string | 是   | 文件的应用沙箱原路径。 |
-| newPath | string | 是   | 文件的应用沙箱新路径。   |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| oldPath | string | 是 | 文件或目录的应用沙箱原路径。 |
+| newPath | string | 是 | 文件或目录的应用沙箱新路径。 |
 
 **错误码：**
 
@@ -2124,21 +2351,21 @@ renameSync(oldPath: string, newPath: string): void
 
 fsync(fd: number): Promise&lt;void&gt;
 
-将文件系统缓存数据写入磁盘，使用promise异步回调。
+将文件系统缓存数据写入磁盘。使用Promise异步回调。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
 **参数：**
 
-  | 参数名  | 类型     | 必填   | 说明           |
-  | ---- | ------ | ---- | ------------ |
-  | fd   | number | 是    | 已打开的文件描述符。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -2164,16 +2391,16 @@ fsync(fd: number): Promise&lt;void&gt;
 
 fsync(fd: number, callback: AsyncCallback&lt;void&gt;): void
 
-将文件系统缓存数据写入磁盘，使用callback异步回调。
+将文件系统缓存数据写入磁盘。使用callback异步回调。
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
 **参数：**
 
-  | 参数名      | 类型                        | 必填   | 说明              |
-  | -------- | ------------------------- | ---- | --------------- |
-  | fd       | number                    | 是    | 已打开的文件描述符。    |
-  | callback | AsyncCallback&lt;void&gt; | 是    | 异步将文件数据同步之后的回调。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当文件系统缓存数据写入磁盘成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -2207,9 +2434,9 @@ fsyncSync(fd: number): void
 
 **参数：**
 
-  | 参数名  | 类型     | 必填   | 说明           |
-  | ---- | ------ | ---- | ------------ |
-  | fd   | number | 是    | 已打开的文件描述符。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| fd | number | 是 | 已打开的文件描述符fd。 |
 
 **错误码：**
 
@@ -2227,9 +2454,9 @@ fsyncSync(fd: number): void
 ## fileIo.listFile
 listFile(path: string, options?: ListFileOptions): Promise<string[]>
 
-默认列出当前目录下所有文件名和目录名。支持过滤。使用promise异步回调。
+默认列出当前目录下所有文件名和目录名，返回文件名数组，支持按后缀、文件名等条件过滤。使用Promise异步回调。
 
-可通过配置options中recursion参数实现递归列出所有文件的相对路径，相对路径以“/”开头。
+可通过配置ListFileOptions中recursion参数实现递归列出所有文件的相对路径，相对路径以“/”开头。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2237,17 +2464,17 @@ listFile(path: string, options?: ListFileOptions): Promise<string[]>
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | path | string | 是    | 目录的应用沙箱路径。 |
-  | options | [ListFileOptions](#listfileoptions11) | 否    | 文件过滤选项。默认不进行过滤。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
+| options | [ListFileOptions](#listfileoptions11) | 否 | 文件过滤选项。默认不进行过滤。 |
 
 
 **返回值：**
 
-  | 类型                   | 说明         |
-  | --------------------- | ---------- |
-  | Promise&lt;string[]&gt; | Promise对象。返回文件名数组，默认以'utf-8'编码。|
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;string[]&gt; | Promise对象，返回文件名数组，默认以'utf-8'编码。 |
 
 **错误码：**
 
@@ -2279,11 +2506,9 @@ listFile(path: string, options?: ListFileOptions): Promise<string[]>
   ```
 
 ## fileIo.listFile
-listFile(path: string, options?: ListFileOptions, callback: AsyncCallback<string[]>): void
+listFile(path: string, callback: AsyncCallback<string[]>): void
 
-默认列出当前目录下所有文件名和目录名。支持过滤。使用callback异步回调。
-
-可通过配置options中recursion参数实现递归列出所有文件的相对路径，相对路径以“/”开头。
+默认列出当前目录下所有文件名和目录名，返回文件名数组。使用callback异步回调。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2291,11 +2516,51 @@ listFile(path: string, options?: ListFileOptions, callback: AsyncCallback<string
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | path | string | 是    | 目录的应用沙箱路径。 |
-  | options | [ListFileOptions](#listfileoptions11) | 否    | 文件过滤选项。默认不进行过滤。 |
-  | callback | AsyncCallback&lt;string[]&gt; | 是    | 异步列出文件名数组之后的回调，默认以'utf-8'编码。|
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
+| callback | AsyncCallback&lt;string[]&gt; | 是 | 回调函数，返回文件名数组，默认以'utf-8'编码。 |
+
+
+**错误码：**
+
+接口抛出错误码的详细介绍请参见[基础文件IO错误码](errorcode-filemanagement.md#基础文件io错误码)。
+
+**示例：**
+
+  ```ts
+  import { BusinessError } from '@kit.BasicServicesKit';
+
+  fileIo.listFile(pathDir, (err: BusinessError, filenames: Array<string>) => {
+    if (err) {
+      console.error(`Failed to list file. Code: ${err.code}, message: ${err.message}`);
+    } else {
+      console.info(`Succeeded in listing file.`);
+      for (let i = 0; i < filenames.length; i++) {
+        console.info(`Succeeded in listing file, file name: ${filenames[i]}`);
+      }
+    }
+  });
+  ```
+
+## fileIo.listFile
+listFile(path: string, options: ListFileOptions, callback: AsyncCallback&lt;string[]&gt;): void
+
+默认列出当前目录下所有文件名和目录名，返回文件名数组，支持按后缀、文件名等条件过滤。使用callback异步回调。
+
+可通过配置ListFileOptions中recursion参数实现递归列出所有文件的相对路径，相对路径以“/”开头。
+
+**原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
+
+**系统能力**：SystemCapability.FileManagement.File.FileIO
+
+**参数：**
+
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
+| options | [ListFileOptions](#listfileoptions11) | 是 | 文件过滤选项。 |
+| callback | AsyncCallback&lt;string[]&gt; | 是 | 回调函数，返回文件名数组，默认以'utf-8'编码。 |
 
 
 **错误码：**
@@ -2333,9 +2598,9 @@ listFile(path: string, options?: ListFileOptions, callback: AsyncCallback<string
 
 listFileSync(path: string, options?: ListFileOptions): string[]
 
-默认以同步方式列出当前目录下所有文件名和目录名。支持过滤。
+默认以同步方式列出当前目录下所有文件名和目录名，返回文件名数组，支持按后缀、文件名等条件过滤。
 
-可通过配置options中recursion参数实现递归列出所有文件的相对路径，相对路径以“/”开头。
+可通过配置ListFileOptions中recursion参数实现递归列出所有文件的相对路径，相对路径以“/”开头。
 
 **原子化服务API**：从API version 11开始，该接口支持在原子化服务中使用。
 
@@ -2343,17 +2608,17 @@ listFileSync(path: string, options?: ListFileOptions): string[]
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | path | string | 是    | 目录的应用沙箱路径。 |
-  | options | [ListFileOptions](#listfileoptions11) | 否    | 文件过滤选项。默认不进行过滤。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| path | string | 是 | 目录的应用沙箱路径。 |
+| options | [ListFileOptions](#listfileoptions11) | 否 | 文件过滤选项。默认不进行过滤。 |
 
 
 **返回值：**
 
-  | 类型                   | 说明         |
-  | --------------------- | ---------- |
-  | string[] | 返回文件名数组，默认以'utf-8'编码。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| string[] | 返回文件名数组，默认以'utf-8'编码。 |
 
 **错误码：**
 
@@ -2397,7 +2662,7 @@ listFileExt(path: string, options?: ListFileExtOptions): Promise&lt;string[]&gt;
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
-| ------ | ------ | ---- | ----- |
+| ---- | ---- | ---- | ---- |
 | path | string | 是 | 目录的应用沙箱路径。 |
 | options | [ListFileExtOptions](#listfileextoptions) | 否 | 文件列出选项。默认为空，表示不递归、不限制列出数量、不进行过滤。 |
 
@@ -2410,13 +2675,6 @@ listFileExt(path: string, options?: ListFileExtOptions): Promise&lt;string[]&gt;
 **错误码：**
 
 接口抛出错误码的详细介绍请参见[基础文件IO错误码](errorcode-filemanagement.md#基础文件io错误码)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 13900002 | No such file or directory. |
-| 13900011 | Out of memory. |
-| 13900018 | Not a directory. |
-| 13900020 | Invalid argument. |
 
 **示例：**
 
@@ -2462,7 +2720,7 @@ listFileExtSync(path: string, options?: ListFileExtOptions): string[]
 **参数：**
 
 | 参数名 | 类型 | 必填 | 说明 |
-| ------ | ------ | ---- | ----- |
+| ---- | ---- | ---- | ---- |
 | path | string | 是 | 目录的应用沙箱路径。 |
 | options | [ListFileExtOptions](#listfileextoptions) | 否 | 文件列出选项。默认为空，表示不递归、不限制列出数量、不进行过滤。 |
 
@@ -2475,13 +2733,6 @@ listFileExtSync(path: string, options?: ListFileExtOptions): string[]
 **错误码：**
 
 接口抛出错误码的详细介绍请参见[基础文件IO错误码](errorcode-filemanagement.md#基础文件io错误码)。
-
-| 错误码ID | 错误信息 |
-| -------- | -------- |
-| 13900002 | No such file or directory. |
-| 13900011 | Out of memory. |
-| 13900018 | Not a directory. |
-| 13900020 | Invalid argument. |
 
 **示例：**
 
@@ -2515,7 +2766,7 @@ try {
 
 moveFile(src: string, dest: string, mode?: number): Promise\<void>
 
-移动文件，使用promise异步回调。
+移动文件至目标路径，支持设置冲突处理模式。使用Promise异步回调。
 
 > **说明：**
 >
@@ -2525,17 +2776,17 @@ moveFile(src: string, dest: string, mode?: number): Promise\<void>
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | src | string | 是    | 源文件的应用沙箱路径。 |
-  | dest | string | 是    | 目标文件的应用沙箱路径。 |
-  | mode | number | 否    | 移动模式。若mode为0，移动位置存在同名文件时，强制移动覆盖。若mode为1，移动位置存在同名文件时，抛出异常。默认为0。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源文件的应用沙箱路径。 |
+| dest | string | 是 | 目标文件的应用沙箱路径。 |
+| mode | number | 否 | 移动模式。若mode为0，移动位置存在同名文件时，强制移动覆盖。若mode为1，移动位置存在同名文件时，抛出异常。默认为0。 |
 
 **返回值：**
 
-  | 类型                  | 说明                           |
-  | ------------------- | ---------------------------- |
-  | Promise&lt;void&gt; | Promise对象。无返回值。 |
+| 类型 | 说明 |
+| ---- | ---- |
+| Promise&lt;void&gt; | Promise对象，无返回结果。 |
 
 **错误码：**
 
@@ -2559,7 +2810,7 @@ moveFile(src: string, dest: string, mode?: number): Promise\<void>
 
 moveFile(src: string, dest: string, mode: number, callback: AsyncCallback\<void>): void
 
-移动文件，支持设置移动模式。使用callback异步回调。
+移动文件至目标路径，支持设置冲突处理模式。使用callback异步回调。
 
 > **说明：**
 >
@@ -2569,12 +2820,12 @@ moveFile(src: string, dest: string, mode: number, callback: AsyncCallback\<void>
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | src | string | 是    | 源文件的应用沙箱路径。 |
-  | dest | string | 是    | 目标文件的应用沙箱路径。 |
-  | mode | number | 是    | 移动模式。若mode为0，移动位置存在同名文件时，强制移动覆盖。若mode为1，移动位置存在同名文件时，抛出异常。默认为0。 |
-  | callback | AsyncCallback&lt;void&gt; | 是    | 异步移动文件之后的回调。              |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源文件的应用沙箱路径。 |
+| dest | string | 是 | 目标文件的应用沙箱路径。 |
+| mode | number | 是 | 移动模式。若mode为0，移动位置存在同名文件时，强制移动覆盖。若mode为1，移动位置存在同名文件时，抛出异常。默认为0。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当移动文件成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -2610,11 +2861,11 @@ moveFile(src: string, dest: string, callback: AsyncCallback\<void>): void
 
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | src | string | 是    | 源文件的应用沙箱路径。 |
-  | dest | string | 是    | 目标文件的应用沙箱路径。 |
-  | callback | AsyncCallback&lt;void&gt; | 是    | 异步移动文件之后的回调。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源文件的应用沙箱路径。 |
+| dest | string | 是 | 目标文件的应用沙箱路径。 |
+| callback | AsyncCallback&lt;void&gt; | 是 | 回调函数。当移动文件成功，err为undefined，否则为错误对象。 |
 
 **错误码：**
 
@@ -2640,7 +2891,7 @@ moveFile(src: string, dest: string, callback: AsyncCallback\<void>): void
 
 moveFileSync(src: string, dest: string, mode?: number): void
 
-以同步方式移动文件。
+以同步方式移动文件至目标路径。
 
 > **说明：**
 >
@@ -2648,13 +2899,15 @@ moveFileSync(src: string, dest: string, mode?: number): void
 
 **系统能力**：SystemCapability.FileManagement.File.FileIO
 
+**原子化服务API**：从API版本26.0.1开始，该接口支持在原子化服务中使用。
+
 **参数：**
 
-  | 参数名    | 类型     | 必填   | 说明                          |
-  | ------ | ------ | ---- | --------------------------- |
-  | src | string | 是    | 源文件的应用沙箱路径。 |
-  | dest | string | 是    | 目标文件的应用沙箱路径。 |
-  | mode | number | 否    | 移动模式。若mode为0，移动位置存在同名文件时，强制移动覆盖。若mode为1，移动位置存在同名文件时，抛出异常。默认为0。 |
+| 参数名 | 类型 | 必填 | 说明 |
+| ---- | ---- | ---- | ---- |
+| src | string | 是 | 源文件的应用沙箱路径。 |
+| dest | string | 是 | 目标文件的应用沙箱路径。 |
+| mode | number | 否 | 移动模式。若mode为0，移动位置存在同名文件时，强制移动覆盖。若mode为1，移动位置存在同名文件时，抛出异常。默认为0。 |
 
 **错误码：**
 

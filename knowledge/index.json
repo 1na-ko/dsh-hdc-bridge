@@ -1,15 +1,15 @@
 {
   "format": 1,
   "name": "dsh-hdc-bridge Tier-1 bundled official knowledge excerpts",
-  "source": "https://gitee.com/openharmony/docs",
+  "source": "https://gitcode.com/openharmony/docs",
   "branch": "master",
-  "sourceSha": "b84779874332bd7c2afee0ca3875494fa4793f1f",
+  "sourceSha": "626dee8c623ad24163b27ce202795350e9121152",
   "language": "zh-CN",
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Content excerpted from the OpenHarmony documentation project (openharmony/docs, © OpenHarmony Project Contributors), licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/); text is unmodified — entries marked excerpted retain only selected sections, and each carries an in-file excerpt note.",
-  "generatedAt": "2026-08-16T12:47:29.670Z",
-  "totalBytes": 1687613,
+  "generatedAt": "2026-12-31T16:39:13.279Z",
+  "totalBytes": 1911036,
   "entries": [
     {
       "id": "promptAction",
@@ -17,8 +17,8 @@
       "module": "@ohos.promptAction",
       "title": "@ohos.promptAction (弹窗)",
       "file": "js-apis-promptAction.md",
-      "bytes": 97591,
-      "sha256": "bd6aeefbd1ebb305ff84f12971d0bae6a99d14146220ac7b9c407e3d671f1e25",
+      "bytes": 108440,
+      "sha256": "71ef4225a40f5b90935cdb43aa6ef81344234e697462f0641418b6d9a055cf2b",
       "since": 9,
       "headingCount": 39,
       "tags": [
@@ -27,7 +27,7 @@
         "提示框",
         "ui交互"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkui/js-apis-promptAction.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-arkui/js-apis-promptAction.md"
     },
     {
       "id": "router",
@@ -35,8 +35,8 @@
       "module": "@ohos.router",
       "title": "@ohos.router (页面路由)(不推荐)",
       "file": "js-apis-router.md",
-      "bytes": 76248,
-      "sha256": "64ad10401ade628f6f60dbf46b24788257fc97e600c5a044dc956a0200873903",
+      "bytes": 84663,
+      "sha256": "61df7ba2a503c5cb7e9824cad10a01990e42fc31bcbee4ae75877455f3ae80c3",
       "since": 8,
       "headingCount": 40,
       "tags": [
@@ -44,7 +44,7 @@
         "路由",
         "navigation"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkui/js-apis-router.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-arkui/js-apis-router.md"
     },
     {
       "id": "notificationManager",
@@ -52,15 +52,15 @@
       "module": "@ohos.notificationManager",
       "title": "@ohos.notificationManager (NotificationManager模块)",
       "file": "js-apis-notificationManager.md",
-      "bytes": 91300,
-      "sha256": "93f66f621dc09e15b57c3c57b32b1b7ecb0c01599fff4e32b2a1d9b5ab5acb89",
+      "bytes": 109539,
+      "sha256": "6662e00a36a9c287622679061c99a6e95d6e8364bdea9116160ab6b1dc7e6c33",
       "since": 9,
       "headingCount": 66,
       "tags": [
         "通知",
         "notification"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-notification-kit/js-apis-notificationManager.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-notification-kit/js-apis-notificationManager.md"
     },
     {
       "id": "vibrator",
@@ -68,15 +68,15 @@
       "module": "@ohos.vibrator",
       "title": "@ohos.vibrator (振动)",
       "file": "js-apis-vibrator.md",
-      "bytes": 83299,
-      "sha256": "a2f4d3e0cb0e56830906345befa84c8430ff6f8647d57d3d85fbfacc456b4643",
+      "bytes": 116879,
+      "sha256": "d0cb6c1085c4d56768fc187c682a0db5e9c854c3c372733020fe23f8ecf01206",
       "since": 8,
       "headingCount": 48,
       "tags": [
         "振动",
         "马达"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-sensor-service-kit/js-apis-vibrator.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-sensor-service-kit/js-apis-vibrator.md"
     },
     {
       "id": "batteryInfo",
@@ -84,15 +84,15 @@
       "module": "@ohos.batteryInfo",
       "title": "@ohos.batteryInfo (电量信息)",
       "file": "js-apis-battery-info.md",
-      "bytes": 8095,
-      "sha256": "5ff204129b22dcdd5b90539de7f8d53c0155681735058a5c83d2f699c1cb22d6",
+      "bytes": 9308,
+      "sha256": "ea5542f0b354becded11524858b3137706e2f5ae4d59ff077c65c78fc67f5ab6",
       "since": 6,
       "headingCount": 7,
       "tags": [
         "电量",
         "电池"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-basic-services-kit/js-apis-battery-info.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-basic-services-kit/js-apis-battery-info.md"
     },
     {
       "id": "deviceInfo",
@@ -100,14 +100,14 @@
       "module": "@ohos.deviceInfo",
       "title": "@ohos.deviceInfo (设备信息)",
       "file": "js-apis-device-info.md",
-      "bytes": 22467,
-      "sha256": "84caa2344446d441fe5d94302d081b61343f1ab944deee4a97176373e8a36598",
+      "bytes": 27844,
+      "sha256": "df72f0a62ef2437ada459aefb74f560206c6a1a86e518b78856aaf83d2f034b8",
       "since": 6,
       "headingCount": 5,
       "tags": [
         "设备信息"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-basic-services-kit/js-apis-device-info.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-basic-services-kit/js-apis-device-info.md"
     },
     {
       "id": "http",
@@ -115,15 +115,15 @@
       "module": "@ohos.net.http",
       "title": "@ohos.net.http (数据请求)",
       "file": "js-apis-http.md",
-      "bytes": 150357,
-      "sha256": "e6ad4b8327b1cb20a396489feb71e957448566bd040a018f0d711528be8feb84",
+      "bytes": 171477,
+      "sha256": "a1c111a509d5a17e10651aa2b64e62646e63211780bc8e5832d72d8610efca7b",
       "since": 6,
-      "headingCount": 76,
+      "headingCount": 86,
       "tags": [
         "网络请求",
         "http"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-network-kit/js-apis-http.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-network-kit/js-apis-http.md"
     },
     {
       "id": "webSocket",
@@ -131,15 +131,15 @@
       "module": "@ohos.net.webSocket",
       "title": "@ohos.net.webSocket (WebSocket连接)",
       "file": "js-apis-webSocket.md",
-      "bytes": 65718,
-      "sha256": "ed6209879cbb3cfadf63ca31742ffdf6b64e771c8d2604af80361a1086cb7d6d",
+      "bytes": 72626,
+      "sha256": "773311cb9af72eadbd556b64a83dca3f64cfbc6e455bc128677fa878435bddab",
       "since": 6,
-      "headingCount": 52,
+      "headingCount": 55,
       "tags": [
         "websocket",
         "网络"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-network-kit/js-apis-webSocket.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-network-kit/js-apis-webSocket.md"
     },
     {
       "id": "preferences",
@@ -147,15 +147,15 @@
       "module": "@ohos.data.preferences",
       "title": "@ohos.data.preferences (用户首选项)",
       "file": "js-apis-data-preferences.md",
-      "bytes": 107691,
-      "sha256": "40cc42d652a2e84fed1b388196916f166244b6753cb645944c050ee9401b4908",
+      "bytes": 112325,
+      "sha256": "541527db2a13ce005648abc5d8240b989dd377d91b1609bff7c72e52b4aaae18",
       "since": 9,
       "headingCount": 49,
       "tags": [
         "键值存储",
         "持久化"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkdata/js-apis-data-preferences.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-arkdata/js-apis-data-preferences.md"
     },
     {
       "id": "emitter",
@@ -163,15 +163,15 @@
       "module": "@ohos.events.emitter",
       "title": "@ohos.events.emitter (Emitter)",
       "file": "js-apis-emitter.md",
-      "bytes": 44064,
-      "sha256": "72cc30ae08f8f37452effe6b8b19a67c222c533e3c69cc7d24ca0a444a1f9c32",
+      "bytes": 46810,
+      "sha256": "b30b233da8a4efaff2af92fa32acd475e949bb4030024537213ee5b32daa8ef8",
       "since": 7,
       "headingCount": 37,
       "tags": [
         "事件",
         "event"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-basic-services-kit/js-apis-emitter.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-basic-services-kit/js-apis-emitter.md"
     },
     {
       "id": "process",
@@ -179,14 +179,14 @@
       "module": "@ohos.process",
       "title": "@ohos.process (获取进程相关的信息)",
       "file": "js-apis-process.md",
-      "bytes": 17310,
-      "sha256": "449a75bb1f11e21f5bc3242625949a9267eb6334aad723ed2355ca10d24bf5b4",
+      "bytes": 17046,
+      "sha256": "8b436eebc370be03ec6cc5433115ddefbe5b418bb32b5404b173071617ed9a51",
       "since": 7,
       "headingCount": 24,
       "tags": [
         "进程"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkts/js-apis-process.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-arkts/js-apis-process.md"
     },
     {
       "id": "url",
@@ -194,14 +194,14 @@
       "module": "@ohos.url",
       "title": "@ohos.url (URL字符串解析)",
       "file": "js-apis-url.md",
-      "bytes": 37205,
-      "sha256": "9340a0c25135920f4218604a079ed179d283667a7a52623308aaab3398712e44",
+      "bytes": 40060,
+      "sha256": "7383c0546354f7980481128b2bc7f5d95ba9eec2dc7edbdd419988d41869eab5",
       "since": 7,
-      "headingCount": 38,
+      "headingCount": 40,
       "tags": [
         "url解析"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkts/js-apis-url.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-arkts/js-apis-url.md"
     },
     {
       "id": "util",
@@ -209,16 +209,16 @@
       "module": "@ohos.util",
       "title": "@ohos.util (util工具函数)",
       "file": "js-apis-util.md",
-      "bytes": 210293,
-      "sha256": "f26344a9590530c5885271991ac5e9d793693c91579b572532f5f36397136f5b",
+      "bytes": 217934,
+      "sha256": "2bc3affe7ed96ad08dc72921b95d89118d60b50ba00fc5ba1e10b24149f32b3a",
       "since": 7,
-      "headingCount": 205,
+      "headingCount": 211,
       "tags": [
         "工具",
         "textencoder",
         "base64"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkts/js-apis-util.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-arkts/js-apis-util.md"
     },
     {
       "id": "uiAbility",
@@ -226,8 +226,8 @@
       "module": "@ohos.app.ability.UIAbility",
       "title": "@ohos.app.ability.UIAbility (带界面的应用组件)",
       "file": "js-apis-app-ability-uiAbility.md",
-      "bytes": 60474,
-      "sha256": "cb40908c5b7d2c6d72d5b42c69a2bfaf0f74d1a406d333cbdde91c805efb11ff",
+      "bytes": 63140,
+      "sha256": "fa049cfce91948328a5ffb1e36002bfd1e90efd171d34059161c6443a4b96fde",
       "since": 9,
       "headingCount": 45,
       "tags": [
@@ -235,7 +235,7 @@
         "ability",
         "生命周期"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-app-ability-uiAbility.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-ability-kit/js-apis-app-ability-uiAbility.md"
     },
     {
       "id": "abilityAccessCtrl",
@@ -243,15 +243,15 @@
       "module": "@ohos.abilityAccessCtrl",
       "title": "@ohos.abilityAccessCtrl (程序访问控制管理)",
       "file": "js-apis-abilityAccessCtrl.md",
-      "bytes": 41151,
-      "sha256": "6e4f9661df5a95584bcaa7f80c4ce7de1c01ef8820466c67aeb174a9c048de32",
+      "bytes": 56648,
+      "sha256": "0d779081be813e615e361f25eeb41b61739e4254faeab3ffeef1bc4ac67557f4",
       "since": 8,
-      "headingCount": 24,
+      "headingCount": 30,
       "tags": [
         "权限",
         "permission"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-abilityAccessCtrl.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-ability-kit/js-apis-abilityAccessCtrl.md"
     },
     {
       "id": "commonContext",
@@ -259,15 +259,15 @@
       "module": "@ohos.app.context",
       "title": "Context (Stage模型的上下文基类)",
       "file": "js-apis-inner-application-context.md",
-      "bytes": 17641,
-      "sha256": "276dad507f08aac899746c271e10d9f6fc592980e9392996862665c62c52bfa9",
+      "bytes": 18813,
+      "sha256": "d5801b607085f1b617220b2753b5aeb64573df519ce0ad0c427673df5c17b631",
       "since": 9,
       "headingCount": 11,
       "tags": [
         "context",
         "上下文"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-context.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-context.md"
     },
     {
       "id": "uiability-lifecycle",
@@ -275,16 +275,16 @@
       "module": "",
       "title": "UIAbility组件生命周期",
       "file": "uiability-lifecycle.md",
-      "bytes": 14677,
-      "sha256": "5af5e2e260278e00adce64da1176089d38160d301d308b0c8a6d24afee99280a",
+      "bytes": 18721,
+      "sha256": "d4b07bc64410201e050e81502b35208839cdd8f7ed4f18e22c961fd9d754091a",
       "since": null,
-      "headingCount": 11,
+      "headingCount": 13,
       "tags": [
         "应用模型",
         "生命周期",
         "指南"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/application-models/uiability-lifecycle.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/application-models/uiability-lifecycle.md"
     },
     {
       "id": "uiability-usage",
@@ -292,8 +292,8 @@
       "module": "",
       "title": "UIAbility组件基本用法",
       "file": "uiability-usage.md",
-      "bytes": 11211,
-      "sha256": "ad526c867adfeb204690f74a46fee6f9cbf37232a3e8f127a19e0bd08473fdbc",
+      "bytes": 11751,
+      "sha256": "8a700f7ce09c9efa6060b4ec79e84eddb2310edf316c3a5bc4b3dde2b601f767",
       "since": null,
       "headingCount": 3,
       "tags": [
@@ -301,7 +301,7 @@
         "入口",
         "指南"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/application-models/uiability-usage.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/application-models/uiability-usage.md"
     },
     {
       "id": "state-management-overview",
@@ -309,16 +309,16 @@
       "module": "",
       "title": "状态管理概述",
       "file": "arkts-state-management-overview.md",
-      "bytes": 16979,
-      "sha256": "8312c5a08a14456636159030aee4b7aab8c409856e65bf1f4c145d420449d011",
+      "bytes": 17884,
+      "sha256": "8352ab0ac97f168b1cb519d009b73c9aa4cf77f441dacbaf507770a988cdfcdd",
       "since": null,
-      "headingCount": 9,
+      "headingCount": 10,
       "tags": [
         "arkts",
         "状态管理",
         "指南"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/ui/state-management/arkts-state-management-overview.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/ui/state-management/arkts-state-management-overview.md"
     },
     {
       "id": "custom-components",
@@ -326,33 +326,33 @@
       "module": "",
       "title": "创建自定义组件",
       "file": "arkts-create-custom-components.md",
-      "bytes": 33339,
-      "sha256": "e2625d6b4e5c3ac19fbcbb64b21b6d9b70249483f1ca5cf04d649f1ad16041cc",
+      "bytes": 37587,
+      "sha256": "134e1c4a01fda42e60538478c1595ce1389b1d2b32b9b42714f5bce05ba6012e",
       "since": null,
-      "headingCount": 17,
+      "headingCount": 18,
       "tags": [
         "arkts",
         "自定义组件",
         "指南"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/ui/state-management/arkts-create-custom-components.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/ui/state-management/arkts-create-custom-components.md"
     },
     {
       "id": "uiAbilityContext",
       "kind": "module",
       "module": "@ohos.app.ability.UIAbilityContext",
-      "title": "UIAbilityContext",
+      "title": "UIAbilityContext (UIAbility上下文)",
       "file": "js-apis-inner-application-uiAbilityContext.md",
-      "bytes": 147152,
-      "sha256": "08fc01b1465e67c627096ac5f37578796771af1a28c9c5d595f479828fd19bbb",
+      "bytes": 186192,
+      "sha256": "ff31f031c02a4ec6d85792b291050fa2d84160b1001b5947078bac2b1f6b5436",
       "since": 9,
-      "headingCount": 49,
+      "headingCount": 54,
       "tags": [
         "context",
         "ability",
         "应用上下文"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-ability-kit/js-apis-inner-application-uiAbilityContext.md"
     },
     {
       "id": "sensor",
@@ -360,8 +360,8 @@
       "module": "@ohos.sensor",
       "title": "@ohos.sensor (传感器)",
       "file": "js-apis-sensor.md",
-      "bytes": 35038,
-      "sha256": "93a335e699e88013581f65818a90805091a28bd53d9cb18174178eedfc13c1b7",
+      "bytes": 38825,
+      "sha256": "c9077ea67b8948b538b4ad1b645842e97cbd4f2dcedb6dcb2c12b3c72761080a",
       "since": 8,
       "headingCount": 17,
       "tags": [
@@ -369,9 +369,9 @@
         "加速度计",
         "陀螺仪"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-sensor-service-kit/js-apis-sensor.md",
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-sensor-service-kit/js-apis-sensor.md",
       "excerpted": true,
-      "originalBytes": 461677,
+      "originalBytes": 497328,
       "keptSections": [
         "导入模块",
         "sensor.on('SensorId.ACCELEROMETER')<sup>9+</sup>",
@@ -398,18 +398,18 @@
       "module": "@ohos.file.fs",
       "title": "@ohos.file.fs (文件管理)",
       "file": "js-apis-file-fs.md",
-      "bytes": 104486,
-      "sha256": "046e5ac88488aa5dfa4aeb3be236bbe03077e50cd09bdfa2d81629668402ea37",
+      "bytes": 105291,
+      "sha256": "37dd0615e432036127dbe915d725d1c8083e755863a964cdd3731e5eb903b4a5",
       "since": 9,
-      "headingCount": 67,
+      "headingCount": 74,
       "tags": [
         "文件",
         "读写",
         "目录"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-core-file-kit/js-apis-file-fs.md",
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-core-file-kit/js-apis-file-fs.md",
       "excerpted": true,
-      "originalBytes": 266797,
+      "originalBytes": 288066,
       "keptSections": [
         "导入模块",
         "使用说明",
@@ -434,6 +434,8 @@
         "fileIo.copyDir<sup>10+</sup>",
         "fileIo.copyDir<sup>10+</sup>",
         "fileIo.copyDir<sup>10+</sup>",
+        "fileIo.copyDir<sup>10+</sup>",
+        "fileIo.copyDir<sup>10+</sup>",
         "fileIo.copyDirSync<sup>10+</sup>",
         "fileIo.mkdir",
         "fileIo.mkdir<sup>11+</sup>",
@@ -447,6 +449,7 @@
         "fileIo.openSync",
         "fileIo.read",
         "fileIo.read",
+        "fileIo.read",
         "fileIo.readSync",
         "fileIo.rmdir",
         "fileIo.rmdir",
@@ -456,10 +459,13 @@
         "fileIo.unlinkSync",
         "fileIo.write",
         "fileIo.write",
+        "fileIo.write",
         "fileIo.writeSync",
         "fileIo.truncate",
         "fileIo.truncate",
+        "fileIo.truncate",
         "fileIo.truncateSync",
+        "fileIo.readText",
         "fileIo.readText",
         "fileIo.readText",
         "fileIo.readTextSync",
@@ -469,6 +475,7 @@
         "fileIo.fsync",
         "fileIo.fsync",
         "fileIo.fsyncSync",
+        "fileIo.listFile",
         "fileIo.listFile",
         "fileIo.listFile",
         "fileIo.listFileSync",
@@ -484,18 +491,18 @@
       "id": "hilog",
       "kind": "module",
       "module": "@ohos.hilog",
-      "title": "@ohos.hilog (HiLog日志打印)",
+      "title": "@ohos.hilog (hilog日志打印)",
       "file": "js-apis-hilog.md",
-      "bytes": 21484,
-      "sha256": "eb6c5f9cbde9c68f15a7bcc3535d0bbe4f7b7d8041b1ec119161f457ca2406b1",
+      "bytes": 33229,
+      "sha256": "2991c29185f757afd9ea5b7efb8affcc159b745c8fe7cbf58c260324ab3a2f44",
       "since": 7,
-      "headingCount": 12,
+      "headingCount": 20,
       "tags": [
         "日志",
         "hilog",
         "调试"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-performance-analysis-kit/js-apis-hilog.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-performance-analysis-kit/js-apis-hilog.md"
     },
     {
       "id": "abilityManager",
@@ -503,15 +510,15 @@
       "module": "@ohos.app.ability.abilityManager",
       "title": "@ohos.app.ability.abilityManager (Ability信息管理)",
       "file": "js-apis-app-ability-abilityManager.md",
-      "bytes": 7011,
-      "sha256": "735682a0cbbf02daa87411d12d531bc7ab3a821234d78e693a9a8df8515008b1",
+      "bytes": 7380,
+      "sha256": "207157ded96c077132648a64625ea35927d9918537a3a4885fbedf5b16110609",
       "since": 9,
       "headingCount": 7,
       "tags": [
         "ability管理",
         "拉起应用"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-ability-kit/js-apis-app-ability-abilityManager.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-ability-kit/js-apis-app-ability-abilityManager.md"
     },
     {
       "id": "window",
@@ -519,15 +526,15 @@
       "module": "@ohos.window",
       "title": "模块描述",
       "file": "arkts-apis-window.md",
-      "bytes": 981,
-      "sha256": "34f76bcb567cd37fe411ba0aac3fa1635dc8a115022783579b6d00262a801028",
+      "bytes": 980,
+      "sha256": "e21c065c0107ff841a2537fa506a34b36e874e8967abe224aa1167400de9badf",
       "since": 6,
       "headingCount": 1,
       "tags": [
         "窗口",
         "window"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkui/arkts-apis-window.md"
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-arkui/arkts-apis-window.md"
     },
     {
       "id": "window-Window",
@@ -535,18 +542,18 @@
       "module": "@ohos.window",
       "title": "Interface (Window)",
       "file": "arkts-apis-window-Window.md",
-      "bytes": 132518,
-      "sha256": "3e09bf00b69da80812fc9c457fedb4f80531cab6d8704f9e3b393c5adf9fdce0",
+      "bytes": 143368,
+      "sha256": "be013742e5cd63861c4835549adaa3eb49f560e4a4536fbb95b2854720ec4029",
       "since": null,
-      "headingCount": 50,
+      "headingCount": 51,
       "tags": [
         "窗口",
         "window",
         "Window类"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkui/arkts-apis-window-Window.md",
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-arkui/arkts-apis-window-Window.md",
       "excerpted": true,
-      "originalBytes": 602650,
+      "originalBytes": 666832,
       "keptSections": [
         "showWindow<sup>9+</sup>",
         "showWindow<sup>9+</sup>",
@@ -590,6 +597,7 @@
         "maximize<sup>12+</sup>",
         "maximize<sup>22+</sup>",
         "recover<sup>11+</sup>",
+        "recover",
         "setWindowTitle<sup>15+</sup>",
         "getWindowStatus<sup>12+</sup>",
         "setWindowCornerRadius<sup>17+</sup>",
@@ -606,19 +614,19 @@
       "module": "Navigation",
       "title": "Navigation",
       "file": "ts-basic-components-navigation.md",
-      "bytes": 31833,
-      "sha256": "0486e669e0f872a2894a7e8ff3f6ea7af2dcd834eaf5321151c9f289c5719050",
+      "bytes": 36276,
+      "sha256": "e0d7a8cd9d4609bc5654a8ccc18a6d1b200b3cc014ec31b76591d5a44c192ca4",
       "since": null,
-      "headingCount": 32,
+      "headingCount": 33,
       "tags": [
         "navigation",
         "导航",
         "NavPathStack",
         "NavDestination"
       ],
-      "sourceUrl": "https://gitee.com/openharmony/docs/raw/b84779874332bd7c2afee0ca3875494fa4793f1f/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md",
+      "sourceUrl": "https://raw.gitcode.com/openharmony/docs/raw/626dee8c623ad24163b27ce202795350e9121152/zh-cn/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-navigation.md",
       "excerpted": true,
-      "originalBytes": 219203,
+      "originalBytes": 248122,
       "keptSections": [
         "子组件",
         "接口",
@@ -644,6 +652,7 @@
         "ignoreLayoutSafeArea<sup>12+</sup>",
         "systemBarStyle<sup>12+</sup>",
         "recoverable<sup>14+</sup>",
+        "recoverable",
         "enableDragBar<sup>14+</sup>",
         "subTitle<sup>(deprecated)</sup>",
         "toolBar<sup>(deprecated)</sup>",
